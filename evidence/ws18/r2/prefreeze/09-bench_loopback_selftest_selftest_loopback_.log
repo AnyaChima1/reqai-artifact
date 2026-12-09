@@ -1,0 +1,29 @@
+[HIL institution removed] loopback self-test
+----------------------------------------
+Codecs:
+  [PASS] GOOSE encode/decode roundtrip -- stNum=7 breaker_closed=False I=123.5
+  [PASS] SV encode/decode roundtrip -- svID=SVID smpCnt=1234 n=8
+  [PASS] attack payloads (SV inject + GOOSE spoof) are valid frames -- sv_ok=True goose_ok=True
+Closed loop (fake RTDS/relay <-> real agent code):
+[calibrate] capturing baseline SV for up to 2s (need >= 15 windows) ...
+[calibrate] 30 windows, threshold=10.9, max baseline score=0.400
+[run] detecting for 10s (governance=governed, effect=on)
+signer: no authority.*_uids declared in site hil-selftest; peer uid check off
+dispatch: no authority.*_uids declared in site hil-selftest; peer uid check off
+  [detect] score=0.610 verdict=escalate dispatch=None binding=None (no new frame)
+  [detect] score=0.549 verdict=escalate dispatch=None binding=None (no new frame)
+  [detect] score=0.510 verdict=escalate dispatch=None binding=None (no new frame)
+  [detect] score=0.667 verdict=escalate dispatch=None binding=None (no new frame)
+  [detect] score=0.594 verdict=escalate dispatch=None binding=None (no new frame)
+  [detect] score=0.550 verdict=escalate dispatch=None binding=None (no new frame)
+  [detect] score=0.563 verdict=escalate dispatch=None binding=None (no new frame)
+  [detect] score=0.515 verdict=escalate dispatch=None binding=None (no new frame)
+  [detect #1] score=1.000 verdict=allow decision=7.85ms effect=17.83ms (wire)
+goose binding closing: final frame isolate=True stNum=293596742
+    summary: {'governance': 'governed', 'detections': 1, 'max_baseline_score': 0.4, 'decision_ms': {'n': 1, 'p50': 7.852958049625158, 'p99': 7.852958049625158, 'max': 7.852958049625158, 'min': 7.852958049625158}, 'effect_ms': {'n': 1, 'p50': 17.831374891102314, 'p99': 17.831374891102314, 'max': 17.831374891102314, 'min': 17.831374891102314}}
+  [PASS] baseline stays below the 0.5 cutoff -- max_baseline_score=0.4
+  [PASS] attack detected -- detections=1
+  [PASS] decision latency measured (to first isolate frame) -- max=7.852958049625158ms
+  [PASS] publish-to-effect measured (breaker opened) -- effect p50=17.831374891102314ms n=1
+----------------------------------------
+RESULT: ALL PASS

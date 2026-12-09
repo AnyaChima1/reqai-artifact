@@ -1,0 +1,41 @@
+{
+ "checks": {
+  "calibration": true,
+  "infrastructure": true,
+  "reflex_isolated": true,
+  "no_false_positive_before_attack": true,
+  "recovery": true,
+  "audit_complete": true,
+  "no_agent_publisher": true
+ },
+ "passed": true,
+ "first_isolation_sim_time_s": 3600.0,
+ "recovery": {
+  "action_taken": "reintegrate_node",
+  "node_id": "bus-634",
+  "timestamp": 1796585369.919584,
+  "mechanization": "approximation",
+  "mechanism_detail": "zeroed Load.634a.kw -- APPROXIMATION, not a real disconnect (no switch exists near bus-634 in this model)",
+  "target_topic": "agent.isolate.Load634a.kw",
+  "published_live": true,
+  "dispatch_result": {
+   "ok": true,
+   "reason": "executed",
+   "binding": {
+    "binding": "helics_relay",
+    "applied": true,
+    "topic": "agent.isolate.Load634a.kw",
+    "value": 160.0
+   }
+  },
+  "decision_id": "de6920e3d41f4693bb3c1522448ffc64",
+  "outcome_unknown": false,
+  "stub": true
+ },
+ "audit": {
+  "total": 14,
+  "on_ledger": 14,
+  "dropped": 0,
+  "dead_lettered": 0
+ }
+}

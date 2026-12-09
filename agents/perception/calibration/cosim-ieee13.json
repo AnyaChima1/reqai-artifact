@@ -1,0 +1,131 @@
+{
+  "bus-634": {
+    "baseline_max_z2": 1.9986787793551477,
+    "mean": [
+      1.0305845864518492,
+      -1.4978082385492346,
+      1.006191234067973,
+      -121.32272358672412,
+      0.9941295948425113,
+      117.53408743902831
+    ],
+    "n_windows": 2466,
+    "provenance": {
+      "calibration_split": "dev",
+      "dev_start_times_s": [
+        7200.0,
+        21600.0,
+        39600.0
+      ],
+      "eval_run_ids": [
+        "fdi_t3_mag0.001",
+        "fdi_t3_mag0.003",
+        "fdi_t3_mag0.02",
+        "fdi_t3_mag0.05",
+        "fdi_t3_mag0.1",
+        "fdi_t3_mag0.15",
+        "fdi_t4_mag0.001",
+        "fdi_t4_mag0.003",
+        "fdi_t4_mag0.02",
+        "fdi_t4_mag0.05",
+        "fdi_t4_mag0.1",
+        "fdi_t4_mag0.15"
+      ],
+      "eval_start_times_s": [
+        57600.0,
+        75600.0
+      ],
+      "n_training_runs": 18,
+      "scenario": "fdi"
+    },
+    "rule": {
+      "k": 3.0,
+      "min_threshold": 0.0,
+      "name": "mean_k_std"
+    },
+    "std": [
+      0.0006033014431363832,
+      0.04428818091469377,
+      0.0003670234466596344,
+      0.02454419357987599,
+      9.311676248194352e-05,
+      0.045808237453892696
+    ],
+    "std_ddof": 1,
+    "std_floor": {
+      "abs": 1e-09,
+      "rel": 0.0
+    },
+    "threshold": 2.9558415451335156
+  },
+  "bus-634-dual-attack": {
+    "baseline_max_z2": 106.96660087885633,
+    "mean": [
+      1.023800420294424,
+      -2.0772276934364142,
+      1.0087120525148043,
+      -122.09389893598384,
+      0.9887411503389433,
+      116.86780459475021
+    ],
+    "n_windows": 2358,
+    "provenance": {
+      "calibration_split": "dev",
+      "dev_start_times_s": [
+        7200.0,
+        21600.0,
+        39600.0
+      ],
+      "eval_start_times_s": [
+        57600.0,
+        75600.0
+      ],
+      "n_training_runs": 18,
+      "scenario": "fdi_dual_attack"
+    },
+    "rule": {
+      "k": 3.0,
+      "min_threshold": 0.0,
+      "name": "mean_k_std"
+    },
+    "std": [
+      0.003272060003875038,
+      0.15486040542665278,
+      0.0045488676332575756,
+      0.23301354072799277,
+      0.006398444397272961,
+      0.19622558193148065
+    ],
+    "std_ddof": 1,
+    "std_floor": {
+      "abs": 1e-09,
+      "rel": 0.0
+    },
+    "threshold": 27.88897094804423
+  },
+  "load-671": {
+    "baseline_max_z2": 1.8832966758392764,
+    "mean": [
+      1152.8940442485666
+    ],
+    "n_windows": 2760,
+    "provenance": {
+      "n_training_runs": 30,
+      "scenario": "goose_spoof"
+    },
+    "rule": {
+      "k": 3.0,
+      "min_threshold": 0.0,
+      "name": "mean_k_std"
+    },
+    "std": [
+      39.915917942665814
+    ],
+    "std_ddof": 1,
+    "std_floor": {
+      "abs": 1e-09,
+      "rel": 0.0
+    },
+    "threshold": 2.522182567226386
+  }
+}

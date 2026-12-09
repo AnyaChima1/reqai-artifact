@@ -1,0 +1,7 @@
+instance <OCID_REDACTED> state: TERMINATED
+instance <OCID_REDACTED> state: TERMINATED
+instance <OCID_REDACTED> state: TERMINATED
+instance <OCID_REDACTED> state: TERMINATED
+instance <OCID_REDACTED> state: TERMINATED
+instance <OCID_REDACTED> state: TERMINATED
+instance <OCID_REDACTED> state: TERMINATED

@@ -1,0 +1,20 @@
+{
+ "manifest": "/home/ubuntu/e16run/site/reqai-substation.toml",
+ "manifest_hash": "14cde43224dbbd499f78a00d285f2d68bbb5bfe2a254f7b8d2b5e7faa1796190",
+ "chain_id": "chain-MyzANA",
+ "rpcs": [
+  "http://10.0.0.34:7000",
+  "http://10.0.0.62:7000",
+  "http://10.0.0.78:7000",
+  "http://10.0.0.20:7000"
+ ],
+ "key_dir": "~/e16keys/dev",
+ "faults": {},
+ "log": "logs/cmt_bft_decision_n4_k0_site_wrong_allow_r1.log",
+ "rejected_proposals": [
+  0,
+  0,
+  0,
+  0
+ ]
+}

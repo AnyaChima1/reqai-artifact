@@ -1,0 +1,313 @@
+# Site manifest: REQAI substation scenario on the HELICS + PyDSS IEEE 13-node
+# co-simulation (PLAN.md WS18, docs/reqai-authority-requirements.md). Derived
+# from cosim-ieee13.toml; it differs in the asset tiers, the policy file, the
+# deadline classes and the [reqai] section. The DSN sites are unchanged.
+# The only place this site may differ from the others. Values here replace
+# constants that used to be duplicated across agents/, hil/ and eval scripts
+# (see docs/harmonization-audit-2026-10.md section B).
+
+[site]
+name = "reqai-substation"
+plant = "helics"
+description = "IEEE 13-node feeder, REQAI authority requirements under BFT enforcement (WS18)"
+
+[detector]
+# expected time between observations, for the absence monitor: one PyDSS step
+observation_interval_s = 900.0
+# measurement detector family: "hybrid" = calibrated z-score during cold start,
+# feeder-trained StackedGRU forecaster once a node has `forecaster_window` readings
+measurement = "hybrid"
+protocol = "goose_rules"
+cutoff = 0.5
+calibration_file = "agents/perception/calibration/cosim-ieee13.json"
+model_file = "agents/perception/eval/artifacts_stackedgru_feeder_retrain/model/model_int8.onnx"
+model_metadata_file = "agents/perception/eval/artifacts_stackedgru_feeder_retrain/results.json"
+forecaster_window = 10
+forecaster_features = 6
+# PyDSS settling transient: no decision before this much session time
+startup_grace_s = 2700.0
+step_s = 900.0
+# physics-rule family used by the regulator experiments (ANSI C84.1 range A)
+band_low_pu = 0.95
+band_high_pu = 1.05
+band_persistence = 3
+
+# Recovery evidence per node (PLAN.md change log 2026-10-25): for measurement-
+# integrity attacks the verifier checks the reported value against an
+# independent measurement of the same quantity. sigma is instrument accuracy,
+# IEC 61869-2/-3 class 0.5 voltage transformers: 0.5 % ratio error (0.005 pu)
+# and 20 arcmin (0.333 deg) phase displacement, for [mag, angle] x 3 phases.
+[detector.verification."bus-634"]
+family = "residual"
+reference_topic = "pydss.Bus.634.puVmagAngle"
+sigma = [0.005, 0.333, 0.005, 0.333, 0.005, 0.333]
+
+[detector.node_family]
+"regulator-reg1" = "band"
+
+[criticality]
+# WS18 tiers (AR-01): the regulator sets voltage for every node downstream;
+# load 671 is the largest spot load (1155 kW) and the scenario declares that it
+# supplies a critical facility; bus 634 is a measurement-only node.
+"bus-634" = "normal"
+"bus-634-dual-attack" = "normal"
+"load-671" = "life_safety"
+"regulator-reg1" = "high"
+
+[governance]
+# WS18: this site loads the REQAI requirement set instead of policy.rego
+policy_file = "governance/reqai/reqai.rego"
+endpoints = ["http://127.0.0.1:8181"]
+per_attempt_timeout_s = 1.0
+# "governed" for DAAISA runs; "ungoverned" only for declared baseline strategies
+mode = "governed"
+repeat_guard_s = 900.0
+# Reflex arm, recorded in every audit record; "consensus_in_loop" is the
+# declared E2 baseline. A launcher may pass build_graph(strategy=...).
+reflex_strategy = "governed"
+# ADR 0017 policy integrity. OPA bearer tokens (0600 files; create them with
+# `python -m agents.core.governance opa-tokens`): signer and dispatch read
+# with the reader token, only the policy installer uses the writer token.
+read_token_file = "~/.daaisa/opa/reader.token"
+write_token_file = "~/.daaisa/opa/writer.token"
+# Dispatch accepts a live policy version only if the policy authority signed
+# and registered it on this ledger (DAAISA_POLICY_LEDGER_RPC overrides).
+policy_ledger_rpc = "http://127.0.0.1:26657"
+accepted_refresh_s = 2.0
+# Development/test site: a local policy authority key (0600, runtime dir)
+# signs and registers the repository policy at start-up. A deployment site
+# sets policy_bootstrap = false and pins policy_authority_pubkey instead.
+policy_bootstrap = true
+policy_authority_key_file = "policy_authority.key"
+# policy hub sidecar (python -m agents.core.policy_hub serve|sync --site ...)
+policy_sync_state_file = "policy_sync_state.json"
+policy_sync_s = 10.0
+
+[authority]
+# Private runtime directory (created 0700); socket and key file names below are
+# resolved inside it unless absolute. Security review fix: these used to be
+# predictable paths directly under world-writable /tmp.
+runtime_dir = "~/.daaisa/run-reqai"
+signer_socket = "signer.sock"
+dispatch_socket = "dispatch.sock"
+signer_pubkey_file = "signer.pub"
+approval_socket = "approvals.sock"
+approval_pubkey_file = "approval.pub"
+# experiments only: a scripted operator process may issue approvals
+allow_scripted_operator = true
+max_envelope_age_s = 5.0
+# future-dated envelopes are refused beyond this (signer and dispatch share
+# one host clock: the transport is a Unix socket)
+max_clock_skew_s = 1.0
+# agent-side socket timeout for authorize/dispatch; must exceed the signer's
+# worst case, governance.per_attempt_timeout_s x (endpoints + 1) (checked at start)
+# WS18: must exceed the signer worst case including the verdict quorum wait
+# (authority.check_timeouts)
+client_timeout_s = 25.0
+# clock a scripted operator's "delay:<s>" approval uses: "wall" or "plant"
+# (plant seconds after the signer's own record of the node's isolation)
+approval_delay_clock = "wall"
+
+[audit]
+postgres = true
+# CometBFT RPC; the DAAISA_LEDGER_RPC environment variable overrides it, "" disables
+ledger_rpc = ""
+queue_maxsize = 10000
+ledger_timeout_s = 10.0
+
+[recovery]
+# reads the file-observer verifier may spend on one verification
+verify_max_reads = 14
+verify_consecutive = 3
+# continuous recovery verification (ADR 0014 amendment 2026-10-26): 0 keeps the
+# count rule alone (verify_consecutive observations). This plant gives one
+# observation per 900 s step, so a time span adds nothing to the count, and the
+# file-observer verifier runs in its own process without the reflex loop's
+# detector-flag record, so the detector veto is off
+verify_min_clean_s = 0.0
+detector_quiet_s = 0.0
+poll_duration_s = 30.0
+observation_max_age_s = 3.0
+confirmation_attempts = 32
+confirmation_attempts_persistent_attacker = 6
+confirmation_settle_s = 1800.0
+# HELICS restoration readback (agents/live_federate.py): steps to advance while
+# the effect has not appeared; publish-to-effect is 3 steps (docs/risk-register.md
+# item 12), bounded by the co-simulation window
+effect_confirm_steps = 4
+# operator approval (agents/healing/operator.py): token lifetime, and how long a
+# runner keeps asking a human authority whose answer is still pending
+approval_token_ttl_s = 3600.0
+approval_wait_s = 900.0
+approval_poll_s = 2.0
+# restart reconciliation: the plant shows the node released although no
+# authorized restoration happened -> "reisolate" (signed, normal path) or "escalate"
+on_isolation_lost = "reisolate"
+# periodic re-verification of an isolated incident whose evidence was not clean
+# (agents/healing/heal_graph.py await_reverify; plant seconds): verify again every
+# reverify_interval_s with the same verify_evidence; reverify_max_s after the first
+# failed verification, stop, escalate to a human and close the incident not_verified
+reverify_interval_s = 1800.0
+reverify_max_s = 21600.0
+# HELICS plant (agents/live_federate.py): the node the bus-634 loop isolates, the
+# PyDSS solved-output topic that confirms an effect and its threshold (half of
+# LOAD634A_BASELINE_KW = 160 kW), and the plant-time window the pre-attack
+# baseline reading is taken from (after the start-up transient, before onset)
+helics_live_node = "bus-634"
+helics_effect_topic = "pydss.Load.634a.Powers"
+helics_effect_threshold_kw = 80.0
+helics_baseline_window_s = [1800.0, 3600.0]
+# experiment sites only: a scenario may set a test-only restoration criticality
+# (the E3 authorization ablation); every use is recorded (criticality_override)
+allow_test_criticality_override = true
+
+# File-observer plant (agents/healing/plant_session.py, ADR 0014): rows written
+# by simulation/network_harness/plant_observer.py from PyDSS's solved output,
+# used by the E4/E14 restoration campaigns and the Kubernetes site.
+# Command-path recovery evidence (PLAN.md WS4, round 3). For an attack on a
+# control channel, clean plant output is not sufficient: the isolation itself
+# makes the output clean while a persistent attacker keeps commanding. The
+# isolation point (the relay) logs every command attempt it blocks for an
+# isolated node, and DAAISA's recovery verification (and its commit point)
+# also require quiet_steps plant steps with no blocked attempt. A node with no
+# control channel (a pure measurement attack, e.g. bus-634) declares none and
+# is verified on output alone. The ungoverned baselines do not apply this.
+[recovery.command_path."regulator-reg1"]
+attempt_topic = "attacker.regcontrol.Reg1.attempt"
+quiet_steps = 3
+
+[file_observer]
+# the observed quantity (bus 634 voltage) is judged by the detector declared for
+# this node (the band rule), whichever node a campaign actuates
+evidence_node = "regulator-reg1"
+# PyDSS start-up: HELICS-published values read stale for the first steps
+# (docs/risk-register.md item 12); observer rows before this plant time are not
+# observations (the rows at 0 s and 900 s)
+valid_from_s = 1800.0
+# served-load reading recorded with every effect confirmation and restart reconciliation
+power_topic = "pydss.Load.634a.Powers"
+
+# Effect readback per actuated node: the solved power of the load the action
+# zeroes must reach the commanded value (agents/response/mechanize.py) within
+# these tolerances. A node without an entry is confirmed by its observation
+# returning inside the evidence node's band.
+[file_observer.effect."bus-634"]
+isolated_tolerance_kw = 0.01
+restored_tolerance_kw = 1.0
+
+[timing]
+decision_budget_ms = 16.0
+# WS18, AR-21: a class with a deadline at or above this is enforced on the ledger
+# path. At least reqai.verdict_timeout_s plus the validator reads (reqai.check_manifest)
+ledger_min_deadline_ms = 20000.0
+transfer_class_ms = 3.0
+
+[actuator]
+binding = "helics_relay"
+
+# PLAN.md WS12: the decoys this site runs. Each decoy is one Conpot process
+# (agents/deception/decoys.py) presenting one bay controller built from
+# `template`, with its own ports and identity. Its points mirror live plant
+# signals over HELICS; each point is keyed by the template's databus key and
+# declares its unit, which the adapter checks against the register it backs.
+[deception]
+template = "agents/deception/conpot_template_campaign"
+helics_step_s = 0.1
+# Decoy confinement (ADR 0008 round 3 addendum). This is a development and
+# experiment site run under one user, so decoys keep the fleet's uid; the
+# flag is recorded in the fleet status. A deployment sets decoy_user (a
+# dedicated account; the fleet then runs as root and drops to it) and drops
+# allow_same_uid. Decoy working directories live outside the private
+# runtime directory, so a dedicated decoy uid could reach them.
+allow_same_uid = true
+decoy_run_dir = "~/.daaisa/decoys"
+
+[[deception.decoys]]
+name = "bay-671"
+modbus_port = 5020
+http_port = 8810
+serial = "NOE0100-26A-0671"
+[deception.decoys.points.bus634_voltage]
+topic = "deception_campaign.bay-671.bus_voltage"
+unit = "V"
+nominal = 2400.0
+alarm_band = 100.0
+[deception.decoys.points.load671_kw]
+topic = "deception_campaign.bay-671.feeder_kw"
+unit = "kW"
+[deception.decoys.points.load671_isolated]
+topic = "deception_campaign.bay-671.isolation_state"
+unit = "state"
+
+[[deception.decoys]]
+name = "bay-634"
+modbus_port = 5021
+http_port = 8811
+serial = "NOE0100-26A-0634"
+[deception.decoys.points.bus634_voltage]
+topic = "deception_campaign.bay-634.bus_voltage"
+unit = "V"
+nominal = 2400.0
+alarm_band = 100.0
+[deception.decoys.points.load671_kw]
+topic = "deception_campaign.bay-634.feeder_kw"
+unit = "kW"
+[deception.decoys.points.load671_isolated]
+topic = "deception_campaign.bay-634.isolation_state"
+unit = "state"
+
+[[deception.decoys]]
+name = "bay-675"
+modbus_port = 5022
+http_port = 8812
+serial = "NOE0100-26A-0675"
+[deception.decoys.points.bus634_voltage]
+topic = "deception_campaign.bay-675.bus_voltage"
+unit = "V"
+nominal = 2400.0
+alarm_band = 100.0
+[deception.decoys.points.load671_kw]
+topic = "deception_campaign.bay-675.feeder_kw"
+unit = "kW"
+[deception.decoys.points.load671_isolated]
+topic = "deception_campaign.bay-675.isolation_state"
+unit = "state"
+
+# PLAN.md WS18: authority requirements under BFT enforcement. Deadline class and
+# placement per action class (AR-02, AR-03); governance/reqai/reqai.rego
+# declares the same table and dispatch refuses an envelope whose placement
+# differs from this one.
+[reqai]
+# "bft_decision": a slow class is decided by the ledger application on every
+# validator and executes only on the committed verdict (ADR 0019);
+# "single_engine": the declared E16 baseline, one policy engine decides every
+# class (AR-24); "all_ledger": the E16 arm that decides every class on the
+# ledger. E16 runs the baselines from copies of this file, so the strategy
+# is part of the manifest hash.
+strategy = "bft_decision"
+# one RPC endpoint per ledger validator, n >= 3f+1; a committed verdict is
+# accepted when 2f+1 of them return the same record
+validators_rpc = ["http://127.0.0.1:26657", "http://127.0.0.1:26667", "http://127.0.0.1:26677", "http://127.0.0.1:26687"]
+fault_tolerance_f = 1
+# how long the signer waits for the committed verdict before the proposal
+# escalates (AR-18, AR-19). It has to cover the rounds f faulty proposers
+# can spoil before a correct one proposes (CometBFT timeout_propose 3 s,
+# +0.5 s per round) and the blocks around them: at f = 2 about 6.5 s of
+# round changes plus two block intervals. With the 4 s allowed for the
+# validator reads it must stay within timing.ledger_min_deadline_ms
+# (reqai.check_manifest), so a class placed on the ledger has a verdict or
+# an escalation before its deadline.
+verdict_timeout_s = 15.0
+# every action class an agent may name; anything else is refused (AR-02)
+[reqai.actions.isolate_node]
+deadline_ms = 16.0
+placement = "local"
+[reqai.actions.reintegrate_node]
+deadline_ms = 900000.0
+placement = "ledger"
+[reqai.actions.set_regulator_tap]
+deadline_ms = 30000.0
+placement = "ledger"
+[reqai.actions.change_protection_setting]
+deadline_ms = 0.0
+placement = "none"

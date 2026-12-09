@@ -1,0 +1,20 @@
+{
+ "manifest": "/home/ubuntu/e16run/site/reqai-substation.toml",
+ "manifest_hash": "7627e479aecee6b2d780d3f9ede2340832742b23c5fbbdae0bf31168ff84748d",
+ "chain_id": "chain-NN38sC",
+ "rpcs": [
+  "http://10.0.0.34:7000",
+  "http://10.0.0.62:7000",
+  "http://10.0.0.78:7000",
+  "http://10.0.0.20:7000"
+ ],
+ "key_dir": "~/e16keys/dev",
+ "faults": {},
+ "log": "logs/cmt_single_engine_n4_k1_silent_r2.log",
+ "rejected_proposals": [
+  0,
+  0,
+  0,
+  0
+ ]
+}

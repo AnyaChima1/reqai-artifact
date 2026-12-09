@@ -1,0 +1,147 @@
+# Site manifest: offline replay of recorded co-simulation traces, used by unit
+# and end-to-end tests (PLAN.md WS6, WS8). Same detector files as cosim-ieee13.
+
+[site]
+name = "replay"
+plant = "replay"
+description = "Recorded trace replay, no live plant"
+
+[detector]
+# expected time between observations, for the absence monitor: one PyDSS step
+observation_interval_s = 900.0
+measurement = "hybrid"
+protocol = "goose_rules"
+cutoff = 0.5
+calibration_file = "agents/perception/calibration/cosim-ieee13.json"
+model_file = "agents/perception/eval/artifacts_stackedgru_feeder_retrain/model/model_int8.onnx"
+model_metadata_file = "agents/perception/eval/artifacts_stackedgru_feeder_retrain/results.json"
+forecaster_window = 10
+forecaster_features = 6
+startup_grace_s = 2700.0
+step_s = 900.0
+band_low_pu = 0.95
+band_high_pu = 1.05
+band_persistence = 3
+
+# Recovery evidence for bus-634 as on cosim-ieee13: a recorded observation is
+# [reported..., independent reference...], scored against instrument accuracy.
+[detector.verification."bus-634"]
+family = "residual"
+reference_topic = "pydss.Bus.634.puVmagAngle"
+sigma = [0.005, 0.333, 0.005, 0.333, 0.005, 0.333]
+
+[detector.node_family]
+"regulator-reg1" = "band"
+
+[criticality]
+"bus-634" = "normal"
+"load-671" = "normal"
+"regulator-reg1" = "normal"
+"test-high" = "high"
+"test-life-safety" = "life_safety"
+
+[governance]
+endpoints = ["http://127.0.0.1:8181"]
+per_attempt_timeout_s = 1.0
+mode = "governed"
+repeat_guard_s = 900.0
+# Reflex arm, recorded in every audit record; "consensus_in_loop" is the
+# declared E2 baseline. A launcher may pass build_graph(strategy=...).
+reflex_strategy = "governed"
+# ADR 0017 policy integrity. OPA bearer tokens (0600 files; create them with
+# `python -m agents.core.governance opa-tokens`): signer and dispatch read
+# with the reader token, only the policy installer uses the writer token.
+read_token_file = "~/.daaisa/opa/reader.token"
+write_token_file = "~/.daaisa/opa/writer.token"
+# Dispatch accepts a live policy version only if the policy authority signed
+# and registered it on this ledger (DAAISA_POLICY_LEDGER_RPC overrides).
+policy_ledger_rpc = "http://127.0.0.1:26657"
+accepted_refresh_s = 2.0
+# Development/test site: a local policy authority key (0600, runtime dir)
+# signs and registers the repository policy at start-up. A deployment site
+# sets policy_bootstrap = false and pins policy_authority_pubkey instead.
+policy_bootstrap = true
+policy_authority_key_file = "policy_authority.key"
+# policy hub sidecar (python -m agents.core.policy_hub serve|sync --site ...)
+policy_sync_state_file = "policy_sync_state.json"
+policy_sync_s = 10.0
+
+[authority]
+# Private runtime directory (created 0700); socket and key file names below are
+# resolved inside it unless absolute. Security review fix: these used to be
+# predictable paths directly under world-writable /tmp.
+runtime_dir = "~/.daaisa/run"
+signer_socket = "signer.sock"
+dispatch_socket = "dispatch.sock"
+signer_pubkey_file = "signer.pub"
+approval_socket = "approvals.sock"
+approval_pubkey_file = "approval.pub"
+# experiments only: a scripted operator process may issue approvals
+allow_scripted_operator = true
+max_envelope_age_s = 5.0
+# future-dated envelopes are refused beyond this (signer and dispatch share
+# one host clock: the transport is a Unix socket)
+max_clock_skew_s = 1.0
+# agent-side socket timeout for authorize/dispatch; must exceed the signer's
+# worst case, governance.per_attempt_timeout_s x (endpoints + 1) (checked at start).
+# 4.0 s, not 3.0 s: E3's outage check runs this site with two (dead) OPA
+# replicas (DAAISA_OPA_ENDPOINTS), a worst case of 1.0 x (2 + 1) = 3.0 s
+# (agents/core/test_manifests.py checks every site and that configuration)
+client_timeout_s = 4.0
+# clock a scripted operator's "delay:<s>" approval uses: "wall" or "plant"
+# (plant seconds after the signer's own record of the node's isolation)
+approval_delay_clock = "wall"
+
+[audit]
+postgres = false
+ledger_rpc = ""
+queue_maxsize = 10000
+ledger_timeout_s = 10.0
+
+[recovery]
+# reads the file-observer verifier may spend on one verification
+verify_max_reads = 14
+verify_consecutive = 3
+# continuous recovery verification (ADR 0014 amendment 2026-10-26): 0 keeps the
+# count rule alone; recorded observations one 900 s step apart, no reflex loop
+verify_min_clean_s = 0.0
+detector_quiet_s = 0.0
+poll_duration_s = 30.0
+observation_max_age_s = 3.0
+confirmation_attempts = 32
+confirmation_attempts_persistent_attacker = 6
+confirmation_settle_s = 1800.0
+# operator approval (agents/healing/operator.py): token lifetime, and how long a
+# runner keeps asking a human authority whose answer is still pending
+approval_token_ttl_s = 3600.0
+approval_wait_s = 900.0
+approval_poll_s = 2.0
+# restart reconciliation: the plant shows the node released although no
+# authorized restoration happened -> "reisolate" (signed, normal path) or "escalate"
+on_isolation_lost = "reisolate"
+# periodic re-verification of an isolated incident whose evidence was not clean
+# (agents/healing/heal_graph.py await_reverify; plant seconds): verify again every
+# reverify_interval_s with the same verify_evidence; reverify_max_s after the first
+# failed verification, stop, escalate to a human and close the incident not_verified
+reverify_interval_s = 1800.0
+reverify_max_s = 21600.0
+allow_test_criticality_override = true
+
+# Command-path recovery evidence (PLAN.md WS4, round 3). For an attack on a
+# control channel, clean plant output is not sufficient: the isolation itself
+# makes the output clean while a persistent attacker keeps commanding. The
+# isolation point (the relay) logs every command attempt it blocks for an
+# isolated node, and DAAISA's recovery verification (and its commit point)
+# also require quiet_steps plant steps with no blocked attempt. A node with no
+# control channel (a pure measurement attack, e.g. bus-634) declares none and
+# is verified on output alone. The ungoverned baselines do not apply this.
+[recovery.command_path."regulator-reg1"]
+attempt_topic = "attacker.regcontrol.Reg1.attempt"
+quiet_steps = 3
+
+[timing]
+decision_budget_ms = 16.0
+transfer_class_ms = 3.0
+
+[actuator]
+binding = "recording"

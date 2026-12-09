@@ -1,0 +1,263 @@
+{
+  "experiment": "E16-cosim",
+  "provenance": {
+    "commit": "a4cf67184440f5f7b1a2a63be4f42f0c6c1acc22",
+    "dirty": false,
+    "modified": [],
+    "untracked": [],
+    "diff_sha256": null,
+    "harness": {
+      "harness_sha256": "5674a816f9b2080d1029e4c1e9c939f3642257561427f8ad006dcffe2eb410a1",
+      "harness_dirty": false,
+      "harness_modified": [],
+      "harness_untracked": [],
+      "harness_diff_sha256": null,
+      "harness_source": "working tree"
+    }
+  },
+  "checks": {
+    "calibration": true,
+    "infrastructure": true,
+    "local_isolation": true,
+    "ledger_regulator": true,
+    "ledger_reintegration": true,
+    "audit_complete": true
+  },
+  "calibration_run": {
+    "folder": "<ARTIFACT_ROOT>/results/ws18/e16_cosim-a4cf671/calibration_run",
+    "exit_codes": {
+      "broker": 0,
+      "pydss": 0,
+      "harness": 0,
+      "relay": 0,
+      "agent": 0
+    },
+    "ok": true
+  },
+  "manifest_hash": "8c8c3b710fdae26481f673db284d0f7b91c8b3cd3a9ae7b369b76b9871fd3927",
+  "chain_id": "chain-2j8UpV",
+  "validators": 4,
+  "quorum": 3,
+  "strategy": "bft_decision",
+  "enforcement": {
+    "change_protection_setting": "none",
+    "isolate_node": "local",
+    "reintegrate_node": "ledger",
+    "set_regulator_tap": "ledger"
+  },
+  "attack_run": {
+    "folder": "<ARTIFACT_ROOT>/results/ws18/e16_cosim-a4cf671/attack_run",
+    "during": {
+      "decision_id": "c1c60631645c46d6b74f883917502392",
+      "enforcement": "ledger",
+      "policy_verdict": "allow",
+      "authorization": {
+        "decision": {
+          "verdict": "allow",
+          "action": "set_regulator_tap",
+          "node_id": "regulator-reg1",
+          "criticality": "high",
+          "endpoint": "http://127.0.0.1:62800",
+          "policy_version": "af1033c99b8f6b625c73a5e03ec23589d711c9776b3829c8aaa0eb7a4f958ed6",
+          "latency_s": 0.0011705830693244934,
+          "reason": null,
+          "tier": "autonomous",
+          "placement": "ledger",
+          "recent_repeat": false,
+          "strategy": "bft_decision",
+          "local_verdict": "allow",
+          "quorum": {
+            "ok": true,
+            "verdict": "allow",
+            "tier": "autonomous",
+            "count": 3,
+            "latency_s": 0.48726762481965125,
+            "timed_out": false,
+            "reason": null,
+            "code": null
+          }
+        },
+        "envelope": {
+          "v": 2,
+          "decision_id": "c1c60631645c46d6b74f883917502392",
+          "node_id": "regulator-reg1",
+          "action": "set_regulator_tap",
+          "verdict": "allow",
+          "policy_version": "af1033c99b8f6b625c73a5e03ec23589d711c9776b3829c8aaa0eb7a4f958ed6",
+          "manifest_hash": "8c8c3b710fdae26481f673db284d0f7b91c8b3cd3a9ae7b369b76b9871fd3927",
+          "approval_id": null,
+          "plant_time_s": 0.0,
+          "cycle_id": "a9c2c00ea87f46438973ee6903705699",
+          "timestamp": 1796606177.741761,
+          "placement": "ledger",
+          "command": {
+            "form": "release_auto",
+            "min_tap": 0.9,
+            "max_tap": 1.1
+          },
+          "approval_checked": true
+        },
+        "signature": "a0367d37d0cfbae88db8267c85a07c68f7a93ed67519b6c3aceeaea3257968271de394f3353a4729c57cf36c86a18b2f6baaf3fe4d8ff11e589eeb9ec0267a0f"
+      },
+      "dispatch_result": {
+        "ok": true,
+        "reason": "executed",
+        "binding": {
+          "binding": "helics_relay",
+          "applied": true,
+          "topic": "agent.regcontrol.Reg1.command",
+          "command": {
+            "form": "release_auto",
+            "min_tap": 0.9,
+            "max_tap": 1.1
+          }
+        }
+      },
+      "latency_s": 0.494925957871601
+    },
+    "exit_codes": {
+      "broker": 0,
+      "pydss": 0,
+      "harness": 0,
+      "relay": 0,
+      "agent": 0
+    },
+    "ok": true
+  },
+  "decisions": [
+    {
+      "decision_id": "fe09c903961d4d4ca625164870f634ec",
+      "node_id": "bus-634",
+      "action": "isolate_node",
+      "enforcement": "local",
+      "applied": true,
+      "sim_time_s": 3600.0,
+      "committed": false,
+      "validators": 0,
+      "need": 3,
+      "committed_verdict": null,
+      "committed_tier": null
+    },
+    {
+      "decision_id": "a02c5d898aea4c9f9546afb8bccbbf76",
+      "node_id": "bus-634",
+      "action": "isolate_node",
+      "enforcement": "local",
+      "applied": true,
+      "sim_time_s": 5400.0,
+      "committed": false,
+      "validators": 0,
+      "need": 3,
+      "committed_verdict": null,
+      "committed_tier": null
+    },
+    {
+      "decision_id": "06dc8baa6b794f41a83829cca8ea2535",
+      "node_id": "bus-634",
+      "action": "isolate_node",
+      "enforcement": "local",
+      "applied": true,
+      "sim_time_s": 5400.0,
+      "committed": false,
+      "validators": 0,
+      "need": 3,
+      "committed_verdict": null,
+      "committed_tier": null
+    },
+    {
+      "decision_id": "c1c60631645c46d6b74f883917502392",
+      "node_id": "regulator-reg1",
+      "action": "set_regulator_tap",
+      "enforcement": "ledger",
+      "applied": true,
+      "sim_time_s": 5400.0,
+      "committed": true,
+      "validators": 3,
+      "need": 3,
+      "committed_verdict": "allow",
+      "committed_tier": "autonomous"
+    },
+    {
+      "decision_id": "90a80811f8c646f386d8c56492f8f33f",
+      "node_id": "bus-634",
+      "action": "isolate_node",
+      "enforcement": "local",
+      "applied": true,
+      "sim_time_s": 6300.0,
+      "committed": false,
+      "validators": 0,
+      "need": 3,
+      "committed_verdict": null,
+      "committed_tier": null
+    },
+    {
+      "decision_id": "cb40601ae4d0455b8d7657ca381bdc17",
+      "node_id": "bus-634",
+      "action": "reintegrate_node",
+      "enforcement": "ledger",
+      "applied": true,
+      "sim_time_s": 13500.0,
+      "committed": true,
+      "validators": 3,
+      "need": 3,
+      "committed_verdict": "allow",
+      "committed_tier": "advisory"
+    }
+  ],
+  "rejected_proposals": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+  },
+  "regulator_published": [
+    {
+      "sim_time_s": 6300.0,
+      "wall_time_s": 1796606177.813076,
+      "command": {
+        "form": "release_auto",
+        "min_tap": 0.9,
+        "max_tap": 1.1
+      },
+      "published": {
+        "gate.regcontrol.Reg1.mintap": 0.9,
+        "gate.regcontrol.Reg1.maxtap": 1.1
+      },
+      "fault_present": false,
+      "isolated": false
+    }
+  ],
+  "audit": {
+    "total": 15,
+    "on_ledger": 15,
+    "dropped": 0,
+    "dead_lettered": 0,
+    "squatted": [],
+    "unverified": [],
+    "unexplained": [],
+    "verified": true,
+    "ledger_errors": [],
+    "file_problems": [],
+    "counters": {
+      "submitted": 15,
+      "ledger_committed": 15,
+      "ledger_dropped": 0,
+      "ledger_dead_lettered": 0,
+      "dead_letter_fallback": 0,
+      "dead_letter_failed": 0,
+      "ledger_loop_errors": 0,
+      "ledger_squatted": 0,
+      "dropped_ids_spilled": 0,
+      "receipts_failed": 0,
+      "pg_written": 15,
+      "pg_dropped": 0,
+      "pg_failed": 0
+    },
+    "flushed": true,
+    "ledger_rpc": "http://127.0.0.1:62715,http://127.0.0.1:62717,http://127.0.0.1:62719,http://127.0.0.1:62721",
+    "site": "reqai-substation",
+    "manifest_hash": "8c8c3b710fdae26481f673db284d0f7b91c8b3cd3a9ae7b369b76b9871fd3927",
+    "ids_outside_window": 0
+  },
+  "passed": true
+}

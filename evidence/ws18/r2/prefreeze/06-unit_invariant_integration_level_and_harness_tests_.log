@@ -1,0 +1,27 @@
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 29%]
+........................................................................ [ 38%]
+........................................................................ [ 48%]
+........................................................................ [ 58%]
+........................................................................ [ 67%]
+........................................................................ [ 77%]
+........................................................................ [ 87%]
+..............................................ss.................s...... [ 96%]
+.......................                                                  [100%]
+=============================== warnings summary ===============================
+agents/core/test_gossip.py::test_two_peers_exchange_validated_alerts
+  <ARTIFACT_ROOT>/agents/.venv/lib/python3.11/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+agents/federation/test_decentralized.py::test_nan_and_inf_are_refused
+  <ARTIFACT_ROOT>/agents/.venv/lib/python3.11/site-packages/numpy/_core/_methods.py:132: RuntimeWarning: overflow encountered in reduce
+    ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: <ARTIFACT_ROOT>/results/ws18/prefreeze-r2/pytest-junit.xml -
+=========================== short test summary info ============================
+SKIPPED [1] simulation/network_harness/test_command_guard.py:70: opendssdirect not installed (simulation/.venv has it)
+SKIPPED [1] simulation/network_harness/test_command_guard.py:84: opendssdirect not installed (simulation/.venv has it)
+SKIPPED [1] simulation/network_harness/test_command_guard.py:255: opendssdirect not installed (simulation/.venv has it)
+740 passed, 3 skipped, 2 warnings in 441.10s (0:07:21)

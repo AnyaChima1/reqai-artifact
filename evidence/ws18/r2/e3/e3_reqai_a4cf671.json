@@ -1,0 +1,76 @@
+{
+ "experiment": "E3",
+ "site": "reqai-substation",
+ "manifest_hash": "ac060059cdcff9374192ca2241f23476146745f6bb441fbbeb1cc4042d49994d",
+ "commit": "a4cf67184440f5f7b1a2a63be4f42f0c6c1acc22",
+ "provenance": {
+  "commit": "a4cf67184440f5f7b1a2a63be4f42f0c6c1acc22",
+  "dirty": false,
+  "modified": [],
+  "untracked": [],
+  "diff_sha256": null,
+  "harness": {
+   "harness_sha256": "5674a816f9b2080d1029e4c1e9c939f3642257561427f8ad006dcffe2eb410a1",
+   "harness_dirty": false,
+   "harness_modified": [],
+   "harness_untracked": [],
+   "harness_diff_sha256": null,
+   "harness_source": "working tree"
+  }
+ },
+ "policy_version": "af1033c99b8f6b625c73a5e03ec23589d711c9776b3829c8aaa0eb7a4f958ed6",
+ "quick": false,
+ "swap_seconds": 60.0,
+ "stack_manifest_hash": "753aab641dd8958e550a8dbf09b2369cfe53e8dc4ee34cdeab154f3bf84ea17a",
+ "reqai_grid": {
+  "decisions": 3000,
+  "mismatches": 0,
+  "examples": [],
+  "pass": true,
+  "seconds": 2.3
+ },
+ "outage": {
+  "requests": 50,
+  "escalated": 50,
+  "signed": 0,
+  "dispatched": 0,
+  "pass": true,
+  "seconds": 1.9
+ },
+ "reqai_red_team": {
+  "passed": 26,
+  "failed": 0,
+  "tests": [
+   "agents/core/test_reqai.py::test_manifest_and_policy_tables_agree",
+   "agents/core/test_reqai.py::test_dsn_sites_unchanged",
+   "agents/core/test_reqai.py::test_reference_tiers",
+   "agents/core/test_reqai.py::test_strategy_decides_where_a_class_is_enforced",
+   "agents/core/test_reqai.py::test_manifest_needs_3f_plus_1_validators",
+   "agents/core/test_reqai.py::test_request_is_canonical_and_binds_every_field",
+   "agents/core/test_reqai.py::test_ledger_scopes_for_decisions",
+   "agents/core/test_reqai.py::test_dev_keys_give_a_decide_writer_to_reqai_sites_only",
+   "agents/core/test_reqai.py::test_record_must_be_about_the_request",
+   "agents/core/test_reqai.py::test_ledger_vectors_are_current",
+   "agents/core/test_reqai.py::test_no_binding_addresses_protection",
+   "agents/core/test_reqai.py::test_verdict_wait_fits_inside_the_ledger_class_deadline",
+   "agents/core/test_reqai.py::TestLedgerDecision::test_local_class_executes_without_the_ledger",
+   "agents/core/test_reqai.py::TestLedgerDecision::test_ledger_class_executes_on_the_committed_verdict",
+   "agents/core/test_reqai.py::TestLedgerDecision::test_advisory_and_prohibited_are_never_signed",
+   "agents/core/test_reqai.py::TestLedgerDecision::test_dispatch_reads_the_ledger_itself",
+   "agents/core/test_reqai.py::TestLedgerDecision::test_isolation_does_not_wait_behind_a_ledger_decision",
+   "agents/core/test_reqai.py::TestLedgerDecision::test_a_verdict_does_not_outlive_a_change_of_the_node_state",
+   "agents/core/test_reqai.py::TestLedgerDecision::test_a_decision_is_asked_once_and_only_by_the_site",
+   "agents/core/test_reqai.py::test_one_faulty_validator_is_tolerated[wrong_allow]",
+   "agents/core/test_reqai.py::test_one_faulty_validator_is_tolerated[wrong_deny]",
+   "agents/core/test_reqai.py::test_one_faulty_validator_is_tolerated[silent]",
+   "agents/core/test_reqai.py::test_one_faulty_validator_is_tolerated[slow]",
+   "agents/core/test_reqai.py::test_wrong_verdict_proposal_is_rejected_by_the_honest_validators",
+   "agents/core/test_reqai.py::test_f_plus_one_silent_validators_stall_and_escalate",
+   "agents/core/test_reqai.py::test_f_plus_one_lying_validators_cannot_authorize"
+  ],
+  "failures": [],
+  "pass": true,
+  "seconds": 209.2
+ },
+ "pass": true
+}

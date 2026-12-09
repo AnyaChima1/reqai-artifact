@@ -1,0 +1,97 @@
+{
+  "fullstack-bus634": {
+    "baseline_max_z2": 8.100000000000062,
+    "mean": [
+      0.981386661770937,
+      -3.3044610616123036,
+      1.0150771473731015,
+      -122.25432989914248,
+      0.9823697097784315,
+      117.27411026396722
+    ],
+    "n_windows": 10,
+    "provenance": {
+      "capture": "<ARTIFACT_ROOT>/results/ws18/e16_cosim-a4cf671/capture.jsonl",
+      "procedure": "full_stack_integration_test"
+    },
+    "rule": {
+      "k": 3.0,
+      "min_threshold": 9.0,
+      "name": "mean_k_std"
+    },
+    "std": [
+      0.01812487895371931,
+      0.04911861666039103,
+      0.0010150771473731014,
+      0.12225432989914248,
+      0.0009823697097784316,
+      0.11727411026396722
+    ],
+    "std_ddof": 1,
+    "std_floor": {
+      "abs": 1e-09,
+      "rel": 0.001
+    },
+    "threshold": 9.0
+  },
+  "fullstack-bus634-isolated": {
+    "baseline_max_z2": 4.63448275862156,
+    "mean": [
+      1.0151740285559534,
+      -2.2801635767229245,
+      1.0086413459504022,
+      -122.09832693978373,
+      0.9826677960566934,
+      116.91925284369295
+    ],
+    "n_windows": 29,
+    "provenance": {
+      "capture": "<ARTIFACT_ROOT>/results/ws18/e16_cosim-a4cf671/capture.jsonl",
+      "procedure": "full_stack_integration_test"
+    },
+    "rule": {
+      "k": 3.0,
+      "min_threshold": 9.0,
+      "name": "mean_k_std"
+    },
+    "std": [
+      0.013032317845112107,
+      0.4685859803801769,
+      0.0030185970998399016,
+      0.12209832693978373,
+      0.0009826677960566934,
+      0.16534828229694176
+    ],
+    "std_ddof": 1,
+    "std_floor": {
+      "abs": 1e-09,
+      "rel": 0.001
+    },
+    "threshold": 9.0
+  },
+  "load-671": {
+    "baseline_max_z2": 0.0,
+    "mean": [
+      1155.0
+    ],
+    "n_windows": 10,
+    "provenance": {
+      "capture": "<ARTIFACT_ROOT>/results/ws18/e16_cosim-a4cf671/capture.jsonl",
+      "procedure": "full_stack_integration_test"
+    },
+    "rule": {
+      "k": 3.0,
+      "min_threshold": 9.0,
+      "name": "mean_k_std"
+    },
+    "std": [
+      1.155
+    ],
+    "std_ddof": 1,
+    "std_floor": {
+      "abs": 1e-09,
+      "rel": 0.001
+    },
+    "threshold": 9.0
+  }
+}

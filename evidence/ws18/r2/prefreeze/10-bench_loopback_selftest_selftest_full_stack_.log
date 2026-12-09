@@ -1,0 +1,28 @@
+[HIL institution removed] FULL-STACK loopback self-test (PA+GA+RA+HA+ledger)
+------------------------------------------------
+[calibrate] baseline up to 3s ...
+[calibrate] done (30 windows), manifest 6db1728e1684
+[events] lifecycle stream -> <ARTIFACT_ROOT>/results/stack/hil-selftest-20261206T192758Z/lifecycle.jsonl
+signer: no authority.*_uids declared in site hil-selftest; peer uid check off
+dispatch: no authority.*_uids declared in site hil-selftest; peer uid check off
+[run] stack for 14s ...
+[inject] perturbing x2.2, start +2s, 2s pulse
+  [decision] t=2.05s score=1.000 verdict=allow action=isolate_node dispatched=True
+[effect] isolation of hil-feeder1: confirmed
+[HA] recovery for hil-feeder1 (incident 800a93d4-d526-4594-b5e5-cc536c0c069d), verifying on an independent live read ...
+[inject] pulse ended
+[approval] 800a93d4-d526-4594-b5e5-cc536c0c069d: operator_approved
+[HA] done: verify_clean=True approved=True outcome=reintegrated status=reintegrated
+  [decision] t=12.17s score=0.523 verdict=escalate action=None dispatched=False
+  [decision] t=14.02s score=0.503 verdict=escalate action=None dispatched=False
+goose binding closing: final frame isolate=False stNum=293596787
+done: 1 dispatched action(s); HA ran
+  summary: {'detections': 1, 'ha_triggered': True} | ha verify_clean: True approved: True
+  [PASS] attack detected + governed action -- detections=1
+  [PASS] healing lifecycle triggered by the real isolate
+  [PASS] HA verified recovery on the live SV -- verify_live_score=0.0038291826863193082
+  [PASS] HA approved + reintegrated -- outcome=reintegrated result={'action_taken': 'reintegrate_node', 'node_id': 'hil-feeder1', 'timestamp': 1796585284.35905, 'mechanization': 'real_switch', 'mechanism_detail': 'published isolate GOOSE (FEEDER1PROT/LLN0$GO$gcbProt) -- real trip on the station bus', 'target_topic': 'goose.isolate.hil-feeder1', 'published_live': True, 'dispatch_result': {'ok': True, 'reason': 'executed', 'binding': {'binding': 'goose', 'applied': True, 'value': False, 'first_frame_perf': 1456284.479576041, 'first_frame_monotonic': 1456284.479575874, 'st_num': 293596787}}, 'decision_id': '9ceb92d587074e83b407a15bc34490af', 'outcome_unknown': False, 'stub': False}
+  [PASS] breaker physically opened then reclosed -- opened=True reclosed=True
+  [PASS] reclose confirmed as a transition on the breaker GOOSE -- restoration_effect={'status': 'confirmed', 'reason': None, 'evidence': {'transition_observed': True, 't': 1456284.479997833, 'st_num': 3, 'pre_position': 'open', 'pre_st_num': 2, 'from_position': 'open', 'from_st_num': 2, 'expected': 'closed', 'command_time_source': 'bus', 'timeout_s': 2.0, 'capture_source': 'bus', 'readback_s': 0.00039445795118808746, 'effect_ms_wire': 0.39445795118808746}, 'plant_time_s': 6.12475287518464, 'dispatch_outcome_unknown': False}
+------------------------------------------------
+RESULT: ALL PASS

@@ -1,0 +1,2 @@
+writer keys in <HOME>/.daaisa/run/ledger; allowlist <ARTIFACT_ROOT>/build/dev-ledger/allowlist.json (30 writers); unchanged
+chain id: 'test-chain-HtgAxr' (http://127.0.0.1:26657) recorded in <HOME>/.daaisa/run/ledger/chain_id

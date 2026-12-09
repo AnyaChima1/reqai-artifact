@@ -1,0 +1,30 @@
+{
+ "manifest": "/home/ubuntu/e16run/site/reqai-substation.toml",
+ "manifest_hash": "f39cc6a97e866ba700756a066979e9649af4c978c97ce56035f32d41723235cf",
+ "chain_id": "chain-ycrI8J",
+ "rpcs": [
+  "http://10.0.0.34:7000",
+  "http://10.0.0.62:7000",
+  "http://10.0.0.78:7000",
+  "http://10.0.0.20:7000",
+  "http://10.0.0.136:7000",
+  "http://10.0.0.163:7000",
+  "http://10.0.0.63:7000"
+ ],
+ "key_dir": "~/e16keys/dev",
+ "faults": {
+  "0": "wrong_allow",
+  "1": "wrong_allow",
+  "2": "wrong_allow"
+ },
+ "log": "logs/cmt_bft_decision_n7_k3_wrong_allow_r2.log",
+ "rejected_proposals": [
+  61,
+  61,
+  61,
+  47,
+  47,
+  47,
+  47
+ ]
+}

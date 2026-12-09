@@ -1,0 +1,69 @@
+logs: results/ws18/prefreeze-r2
+== policy is version-stamped
+ok 5bda01e2ef57ad7d
+== live OPA serves the stamped policy
+ok
+== ledger writer keys and allowlist (ensured)
+chain id: 'test-chain-HtgAxr' (http://127.0.0.1:26657) recorded in <HOME>/.daaisa/run/ledger/chain_id
+== manifests load and pass the start-up timeout check
+cosim-ieee13 ab3d6c45a8b3
+replay 904242d4eb12
+reqai-substation ac060059cdcf
+hil-rtds 8ae330dbff17
+hil-selftest 883679f2ec43
+== integration services up (OPA, CometBFT, Postgres)
+OPA ok
+CometBFT ok
+Postgres ok
+== unit, invariant, integration-level and harness tests
+SKIPPED [1] simulation/network_harness/test_command_guard.py:84: opendssdirect not installed (simulation/.venv has it)
+SKIPPED [1] simulation/network_harness/test_command_guard.py:255: opendssdirect not installed (simulation/.venv has it)
+740 passed, 3 skipped, 2 warnings in 441.10s (0:07:21)
+== no test skipped outside the allowlist
+3 skipped, 3 on the allowlist [('simulation/network_harness/test_command_guard.py', 'opendssdirect not installed')]
+== privilege separation (docker)
+ "peer_check_enforced": true,
+ "passed": true
+}
+== bench loopback selftest selftest_loopback
+RESULT: ALL PASS
+== bench loopback selftest selftest_full_stack
+RESULT: ALL PASS
+== bench loopback selftest selftest_evasion
+RESULT: ALL PASS
+== bench loopback selftest selftest_sv_bridge
+RESULT: ALL PASS
+== bench session scripts, loopback dry run (WS11: a bench slot only runs experiments)
+== session day complete
+== full-stack co-simulation run
+  },
+  "decision_id": "de6920e3d41f4693bb3c1522448ffc64",
+  "outcome_unknown": false,
+  "stub": true
+ },
+ "audit": {
+  "total": 14,
+  "on_ledger": 14,
+  "dropped": 0,
+  "dead_lettered": 0
+ }
+}
+== smoke episodes: one per declared strategy, actuator-side metrics
+== E7 rows parse from their data files
+dry run: 19 E7 rows, nothing copied or recorded
+== harness smoke (every experiment harness, minimal configuration)
+   ok E16 co-simulation, both placements (25 s)
+== E7 rows parse (--dry-run)
+   ok E7 rows parse (--dry-run) (0 s)
+== E14 image from the working tree, loaded into kind
+   ok E14 image from the working tree, loaded into kind (29 s)
+== E14 control (--trials 1)
+   ok E14 control (--trials 1) (20 s)
+== E14 agent at boundary restoration_dispatched (--trials 1)
+   ok E14 agent at boundary restoration_dispatched (--trials 1) (21 s)
+== E14 agent after restoration_effect_confirmed (--trials 1)
+   ok E14 agent after restoration_effect_confirmed (--trials 1) (22 s)
+
+passed:  E3 governance (--quick), E4 restoration (--count 1), E5 detector ablation (co-sim, HAI z-score), E6 ledger scale, local (1 agent, 5 s), E10 supervisor injection (--trials 1, claude-haiku-5-5), E10b supervisor usefulness (--limit 4, claude-haiku-5-5), E12 deception liveness (--trials 1), E12b decoy fleet (--trials 1), E13 decentralized FL (1 seed, 1 round, 1 epoch), E15 gossip scale (size 10), E15b agents at scale (process runner, 4 agents, 20 s), REQAI stack binaries present, E3 governance, REQAI site (--quick), E16 bft_decision (n 4, 1 wrong_allow, 8 decisions), E16 single_engine (8 decisions), E16 all_ledger (n 4, 8 decisions), E16 co-simulation, both placements, E7 rows parse (--dry-run), E14 image from the working tree, loaded into kind, E14 control (--trials 1), E14 agent at boundary restoration_dispatched (--trials 1), E14 agent after restoration_effect_confirmed (--trials 1)
+HARNESS SMOKE PASSED
+PRE-FREEZE CHECK PASSED

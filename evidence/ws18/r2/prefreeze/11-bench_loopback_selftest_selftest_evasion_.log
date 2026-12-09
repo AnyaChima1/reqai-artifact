@@ -1,0 +1,15 @@
+Feature-space evasion/robustness sweep self-test
+----------------------------------------
+[evasion] calibrated on 142 windows (margin=3.0), testing on 142 held-out windows
+  [evasion] baseline (unperturbed held-out) detection_rate=0.00 n=142
+  [evasion] x1.0   detection_rate=0.00 mean_score=0.054 n=142
+  [evasion] x1.1   detection_rate=1.00 mean_score=0.993 n=142
+  [evasion] x1.5   detection_rate=1.00 mean_score=1.000 n=142
+  [evasion] x2.0   detection_rate=1.00 mean_score=1.000 n=142
+[evasion] done: baseline_fp=0.0 reliable=True evasion_threshold=None
+  [PASS] sweep is reliable (baseline FP under the gate) -- fp_rate=0.0 gate=0.1
+  [PASS] scale-1.0 (no change) evades -- rate=0.0
+  [PASS] clear perturbation (x2.0) is caught -- rate=1.0
+  [PASS] detection rises with magnitude -- x1.0=0.0 x2.0=1.0
+----------------------------------------
+RESULT: ALL PASS

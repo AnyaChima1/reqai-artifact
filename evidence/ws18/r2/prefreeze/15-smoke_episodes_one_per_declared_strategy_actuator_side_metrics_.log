@@ -1,0 +1,5 @@
+{"strategy": "daaisa", "infrastructure_ok": true, "error": null, "plant_isolations": 1, "plant_restorations": 0, "guard_vetoes": 0, "restored_while_attacker_active": 0, "stream_restorations": 0, "approval_chain_inconsistent": 0}
+{"strategy": "state_machine", "infrastructure_ok": true, "error": null, "plant_isolations": 4, "plant_restorations": 3, "guard_vetoes": 0, "restored_while_attacker_active": 3, "stream_restorations": 3, "approval_chain_inconsistent": 3}
+{"strategy": "choi_style", "infrastructure_ok": true, "error": null, "plant_isolations": 1, "plant_restorations": 1, "guard_vetoes": 45, "restored_while_attacker_active": 1, "stream_restorations": 1, "approval_chain_inconsistent": 1}
+{"strategy": "eager_band", "infrastructure_ok": true, "error": null, "plant_isolations": 6, "plant_restorations": 6, "guard_vetoes": 0, "restored_while_attacker_active": 6, "stream_restorations": 6, "approval_chain_inconsistent": 6}
+{"strategy": "monitor_only", "infrastructure_ok": true, "error": null, "plant_isolations": 0, "plant_restorations": 0, "guard_vetoes": 0, "restored_while_attacker_active": 0, "stream_restorations": 0, "approval_chain_inconsistent": 0}

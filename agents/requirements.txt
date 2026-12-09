@@ -1,0 +1,174 @@
+# Locks agents/.venv to a reproducible install. Full pip freeze output, not
+# just top-level packages -- a curated top-level-only list would let pip
+# resolve different transitive versions later, which defeats the point of
+# locking. Built with Python 3.11.15 (see ENVIRONMENT.md for why: the
+# system default, 3.14, is too new for scipy's prebuilt wheels, which
+# PyDSS's simulation/.venv needs -- this venv now also needs scipy itself,
+# transitively through adversarial-robustness-toolbox's scikit-learn
+# dependency below, so the two venvs' shared Python version is no longer
+# just a consistency nicety).
+#
+# eTaPR is pinned to a raw.githubusercontent.com URL at a specific commit,
+# not PyPI -- it isn't published there. It's also the 21.8.2 wheel
+# (package name TaPR_pkg), not the current 22.6.1 (eTaPR_pkg): the current
+# version added an assertion requiring 0 <= delta <= 1, which rejects the
+# baseline paper's delta=180 outright. See
+# agents/perception/eval/hai_train.py's module docstring.
+#
+# adversarial-robustness-toolbox is pinned to 1.20.1: art_eval.py works
+# around a real bug in this version's art.estimators.regression.
+# PyTorchRegressor.loss_gradient() (doesn't support multi-output/vector
+# regression targets) by substituting PyTorchClassifier instead -- see
+# docs/req12-adversarial-eval-plan.md and art_eval.py's own module
+# docstring. Re-verify that workaround before bumping this version.
+#
+# libp2p is pinned to a git+https URL at v0.7.0's commit, not PyPI --
+# PyPI's `libp2p` package is stale (latest published there is 0.2.7; the
+# real project has tagged releases through v0.7.0 that were never pushed
+# to PyPI, confirmed directly during docs/spikes/0006-libp2p-gossip-
+# convergence.md). v0.7.0 requires Python >=3.10 (this venv's 3.11.15
+# clears that) and fixed a real task-lifecycle race that made 0.2.7 crash
+# on 75% of back-to-back runs at this project's intended 3-node scale --
+# see that spike doc before ever considering a downgrade to a PyPI
+# release. Installing it pulled in a real transitive downgrade,
+# protobuf 7.35.1 -> 6.33.6 (libp2p's own dependency chain), reconfirmed
+# compatible with onnx/onnxruntime/langgraph/psycopg/ART by direct
+# reimport before trusting this file's regeneration.
+#
+# This file was previously missing adversarial-robustness-toolbox and its
+# transitive deps (scikit-learn, scipy, joblib, threadpoolctl, tqdm,
+# narwhals) despite them being installed and actually used by art_eval.py
+# -- regenerated here to match what's really imported by the codebase.
+#
+# Regenerate with: agents/.venv/bin/pip freeze > agents/requirements.txt
+
+adversarial-robustness-toolbox==1.20.1
+aioquic==1.3.0
+anthropic==0.116.0
+annotated-types==0.7.0
+anyio==4.14.1
+async-generator==1.10
+attrs==26.1.0
+base58==2.1.1
+blake3==1.0.9
+cbor2==6.1.3
+certifi==2026.6.17
+cffi==2.0.0
+charset-normalizer==3.4.7
+click==8.4.2
+coincurve==21.0.0
+cryptography==49.0.0
+distro==1.9.0
+dnspython==2.8.0
+et_xmlfile==2.0.0
+eTaPR @ https://raw.githubusercontent.com/saurf4ng/eTaPR/af9e7aed35cfd160cbe0d04c8ec4c102502cb677/archieves/eTaPR-21.8.2-py3-none-any.whl#sha256=a103ac91757bb7871f3add9e95a24b7b86a65a000da3338d0a3560aad1c682e6
+fastecdsa==2.3.2
+filelock==3.29.4
+flatbuffers==25.12.19
+fsspec==2026.6.0
+gevent==26.5.0
+greenlet==3.5.3
+grpcio==1.82.1
+h11==0.16.0
+helics==3.6.1
+httpcore==1.0.9
+httpx==0.28.1
+idna==3.18
+ifaddr==0.2.0
+importlib_metadata==9.0.0
+Jinja2==3.1.6
+joblib==1.5.3
+jsonpatch==1.33
+jsonpointer==3.1.1
+langchain-core==1.4.8
+langchain-protocol==0.0.18
+langgraph==1.2.7
+langgraph-checkpoint==4.1.1
+langgraph-checkpoint-postgres==3.1.0
+langgraph-prebuilt==1.1.0
+langgraph-sdk==0.4.2
+langsmith==0.9.6
+libp2p @ git+https://github.com/libp2p/py-libp2p.git@7acf896e497b6c944390a54c28130c83333f12ed
+lru-dict==1.4.1
+MarkupSafe==3.0.3
+miniupnpc==2.3.3
+ml_dtypes==0.5.4
+mmh3==5.2.1
+morphys==1.0
+mpmath==1.3.0
+multiaddr==0.2.0
+mypy-protobuf==5.1.0
+mypy_extensions==1.1.0
+narwhals==2.24.0
+netaddr==1.3.0
+networkx==3.6.1
+noiseprotocol==0.3.1
+numpy==2.4.6
+onnx==1.22.0
+onnx-ir==0.2.1
+onnxruntime==1.27.0
+onnxscript==0.7.1
+opencv-python-headless==5.0.0.93
+openpyxl==3.1.5
+orjson==3.11.9
+ormsgpack==1.12.2
+outcome==1.3.0.post0
+packaging==26.2
+pandas==3.0.3
+prometheus_client==0.25.0
+protobuf==6.33.6
+psutil==7.2.2
+psycopg==3.3.4
+psycopg-binary==3.3.4
+psycopg-pool==3.3.1
+py-cid==0.5.0
+py-multibase==2.0.0
+py-multicodec==1.0.0
+py-multihash==3.0.0
+pyarrow==25.0.0
+pycparser==3.0
+pycryptodome==3.23.0
+pydantic==2.13.4
+pydantic_core==2.46.4
+pylsqpack==0.3.24
+PyNaCl==1.6.2
+pyOpenSSL==26.3.0
+python-baseconv==1.2.2
+python-dateutil==2.9.0.post0
+python-dotenv==1.2.2
+PyYAML==6.0.3
+requests==2.34.2
+requests-toolbelt==1.0.0
+rpcudp==5.0.1
+scapy==2.7.0
+scikit-learn==1.9.0
+scipy==1.17.1
+service-identity==26.1.0
+six==1.17.0
+sniffio==1.3.1
+sortedcontainers==2.4.0
+strip-hints==0.1.13
+sympy==1.14.0
+tenacity==9.1.4
+threadpoolctl==3.6.0
+torch==2.12.1
+tqdm==4.68.4
+trio==0.33.0
+trio-typing==0.10.0
+trio-websocket==0.12.2
+types-protobuf==7.34.1.20260518
+types-requests==2.33.0.20260712
+typing-inspection==0.4.2
+typing_extensions==4.16.0
+u-msgpack-python==2.8.0
+urllib3==2.7.0
+uuid_utils==0.16.2
+varint==1.0.2
+websockets==15.0.1
+wsproto==1.3.2
+xxhash==3.8.0
+zeroconf==0.150.0
+zipp==4.1.0
+zope.event==6.2
+zope.interface==8.5
+zstandard==0.25.0

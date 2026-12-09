@@ -1,0 +1,63 @@
+{
+  "CAVEAT": "Detection-quality numbers (precision/recall/f1) are an INDICATIVE UPPER BOUND only -- this corpus has an established simulation-fidelity gap (EX-14: 0/4 statistics inside the real EPIC band, ~63x easier than real telemetry). Do not present as validated real-world accuracy. The latency figure is a real measurement, not subject to this caveat: real inference on real, unpadded, native-shape (10x6) feeder windows, not the earlier zero-padded 89x79 hack.",
+  "window": 10,
+  "n_features": 6,
+  "n_train_runs": 24,
+  "n_holdout_runs": 6,
+  "n_fit_windows": 2830,
+  "n_calib_windows": 314,
+  "n_holdout_windows": 804,
+  "n_holdout_positive": 18,
+  "train_elapsed_s": 80.6261899471283,
+  "normalization": {
+    "mean": [
+      1.031427371414987,
+      -1.5214836661777926,
+      1.006513639691217,
+      -121.30963737301703,
+      0.9940164910019113,
+      117.5481184581476
+    ],
+    "std": [
+      0.010644841883230774,
+      0.04762873009246372,
+      0.000489705264034783,
+      0.021992919274127824,
+      0.00030278210598468194,
+      0.045545294852576725
+    ]
+  },
+  "float": {
+    "threshold": 0.00930691882967949,
+    "tp": 18,
+    "fp": 6,
+    "fn": 0,
+    "tn": 780,
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.8571428571428571
+  },
+  "int8": {
+    "threshold": 0.00958847813308239,
+    "etapr_f1": 0.9627811843479801,
+    "etapr_params": {
+      "theta_p": 0.7,
+      "theta_r": 0.1,
+      "delta": 180
+    },
+    "tp": 18,
+    "fp": 6,
+    "fn": 0,
+    "tn": 780,
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.8571428571428571
+  },
+  "latency_ms": {
+    "p50": 0.0716,
+    "p99": 0.0846,
+    "min": 0.0702,
+    "max": 0.0915,
+    "n_inferences": 500
+  }
+}

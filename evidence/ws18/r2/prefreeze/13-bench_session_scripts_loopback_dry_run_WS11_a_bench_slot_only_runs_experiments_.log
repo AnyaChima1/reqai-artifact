@@ -1,0 +1,129 @@
+[HIL institution removed] bench preflight (site=hil-selftest, backend=inproc, iface=preflight-35617, loopback)
+----------------------------------------
+  [PASS] python deps + agent modules import (numpy, langgraph, cryptography, core)
+  [PASS] build clean and pinned -- commit a4cf67184440 manifest 3a692ec60b11
+  [PASS] in-process bus 'preflight-35617' (loopback)
+  [PASS] raw frame access for backend 'inproc' -- inproc backend needs no raw access
+  [PASS] in-code selftest lab configuration
+  [PASS] runtime files outside the system-under-test paths -- lab_config=none (in-code config) calibration=<ARTIFACT_ROOT>/results/site-runtime/hil-selftest/calibration.json
+  [PASS] SV stream filter complete -- appid=0x4000 svID='SESSION_SELFTEST_SV' src=00:aa:bb:cc:dd:01 dst=not checked; sv_dst_mac unset, so a second stream with the same APPID, svID and source MAC would be accepted too (set it when discover lists one)
+  [WARN] SV rate differs from sv_window_samples x 50 Hz -- 1808 frames/s accepted (window 20 -> expected ~1000/s at 50 Hz), dropped {'foreign_appid': 3615}, smpCnt gaps 0, smpSynch {'1': 3616}; rerun discover --write
+  [PASS] signer/dispatch GOOSE binding builds -- binding=goose node=hil-feeder1
+  [PASS] calibration path -- <ARTIFACT_ROOT>/results/site-runtime/hil-selftest/calibration.json (written live at every session, copied into each run record)
+  [PASS] signer identity not pinned -- dispatch trusts the signer key file in the private runtime dir <HOME>/.daaisa/run-selftest (set DAAISA_SIGNER_IDENTITY_PUBKEY to pin it)
+  [PASS] OPA governance reachable -- http://127.0.0.1:8181/health
+  [PASS] policy integrity: live version registered by the authority -- live 5bda01e2ef57 ledger http://127.0.0.1:26657 height=258277 authority ff720421b04c
+  [PASS] breaker reads 'closed' (1 frames, decode-filtered)
+  [PASS] isolate control block -- FEEDER1PROT/LLN0$GO$gcbProt appid=0x0002
+  [PASS] Postgres reachable (recovery graph checkpoints)
+  [WARN] CometBFT ledger -- no ledger RPC set (DAAISA_LEDGER_RPC); audit stays local
+  [PASS] ledger writer keys present -- policy
+  [PASS] approval authority -- scripted operator, started by each session (experiment site)
+  [PASS] verification reference flowing, scale agrees -- kind=sv main appid=0x4000 svID='SESSION_SELFTEST_SV' src=00:aa:bb:cc:dd:01 dst=not checked; reference appid=0x4001 svID='SESSION_SELFTEST_REF' src=00:aa:bb:cc:dd:03 dst=not checked; measured main/reference = [0.9998, 0.9999, 1.0] over 180 windows, declared 1.0
+  [PASS] phasor scaling -- nominal 32000.0 V rms, 1.0 V/count, N=20; voltage channels [4, 5, 6] (4=Va, 5=Vb, 6=Vc) from the manifest default
+----------------------------------------
+Go / no-go by mode:
+ * detect   GO
+ * inject   GO
+ * reflex   GO
+ * actuate  GO
+ * full     GO
+ * restore  GO
+ * capture  GO
+ * phasor   GO
+all requested modes GO (actuate, capture, detect, full, inject, phasor, reflex, restore)
+== preflight
+
+== session s1
+[calibrate] capturing baseline SV for up to 2s (need >= 15 windows) ...
+[calibrate] 30 windows, threshold=9.34, max baseline score=0.400
+signer: no authority.*_uids declared in site hil-selftest; peer uid check off
+dispatch: no authority.*_uids declared in site hil-selftest; peer uid check off
+goose binding closing: final frame isolate=False stNum=293597082
+  [trial 1/3] completed decision=11.130750179290771 effect=0.3054579719901085 (wire) reclose=confirmed
+signer: no authority.*_uids declared in site hil-selftest; peer uid check off
+dispatch: no authority.*_uids declared in site hil-selftest; peer uid check off
+goose binding closing: final frame isolate=False stNum=293597101
+  [trial 2/3] completed decision=10.754334041848779 effect=1.0018341708928347 (wire) reclose=confirmed
+signer: no authority.*_uids declared in site hil-selftest; peer uid check off
+dispatch: no authority.*_uids declared in site hil-selftest; peer uid check off
+goose binding closing: final frame isolate=False stNum=293597119
+  [trial 3/3] completed decision=13.282832922413945 effect=0.6803339347243309 (wire) reclose=confirmed
+[audit] hil-selftest: 0 on ledger, 0 dead-lettered, 0 dropped, 3 unexplained of 3 (flushed=True)
+[runrecord] ok: results/hil/loopback/adhoc/20261206T192827Z-s1_closed_loop-ff2e2a
+[registry] not recorded: loopback dry run
+S1 loopback trials=3/3 decision_p50=11.130750179290771 decision_within_budget=1.0 isolate_to_open_p50=0.6803339347243309 (wire) outcomes={'completed': 3}
+
+== session s3
+[calibrate] capturing baseline SV for up to 2s (need >= 15 windows) ...
+[calibrate] 30 windows, threshold=14.9, max baseline score=0.400
+[run] detecting for 6s (governance=governed (detect-only, nothing dispatched), effect=off)
+signer: no authority.*_uids declared in site hil-selftest; peer uid check off
+dispatch: no authority.*_uids declared in site hil-selftest; peer uid check off
+[audit] hil-selftest: 0 on ledger, 0 dead-lettered, 0 dropped, 3 unexplained of 3 (flushed=True)
+[runrecord] ok: results/hil/loopback/adhoc/20261206T192833Z-s3_fp_quiet-f7cebd
+[registry] not recorded: loopback dry run
+S3 FP loopback detections=0 max_baseline_score=0.4 windows=491 dropped=10419 smp_gaps=0
+[calibrate] baseline SV up to 2s ...
+[calibrate] 30 windows, key=hil-sv-injtest, threshold=32.2, cutoff=0.5
+[run] PRE 3s (quiet) ...
+  [PRE] 0 detections, peak score=0.281, windows=268
+[run] INJECT 4s (scale x2.0 @ ~3000/s, src=distinct) ...
+  [INJECT] 779 detections, peak score=1.000, windows=780
+[run] POST 3s (quiet) ...
+  [POST] 1 detections, peak score=0.999, windows=267
+
+=== RESULT ===
+  PRE detections=0 (want 0)  INJECT detections=779 peak=1.000 (want >=1)  POST detections=1
+  PASS: detector caught the injected anomaly and was quiet otherwise
+[audit] hil-selftest: 0 on ledger, 0 dead-lettered, 0 dropped, 3 unexplained of 3 (flushed=True)
+[runrecord] ok: results/hil/loopback/adhoc/20261206T192840Z-s3_detect_attack-82549a
+[registry] not recorded: loopback dry run
+S3 attack loopback PRE=0 INJECT=779 POST=1 pass=True
+
+== session s4
+[calibrate] baseline up to 3s ...
+[calibrate] done (30 windows), manifest c3850f2fd128
+[events] lifecycle stream -> <ARTIFACT_ROOT>/results/hil/loopback/adhoc/20261206T192851Z-s4_restoration-21bd1a/lifecycle.jsonl
+signer: no authority.*_uids declared in site hil-selftest; peer uid check off
+dispatch: no authority.*_uids declared in site hil-selftest; peer uid check off
+[run] stack for 14s ...
+[inject] perturbing x2.2, start +2s, 2s pulse
+  [decision] t=1.88s score=0.999 verdict=allow action=isolate_node dispatched=True
+[effect] isolation of hil-feeder1: confirmed
+[HA] recovery for hil-feeder1 (incident 6dbe6bfd-a08a-4288-9a7f-34190cb8da97), verifying on an independent live read ...
+[inject] pulse ended
+[approval] 6dbe6bfd-a08a-4288-9a7f-34190cb8da97: operator_approved
+[HA] done: verify_clean=True approved=True outcome=reintegrated status=reintegrated
+goose binding closing: final frame isolate=False stNum=293597323
+done: 1 dispatched action(s); HA ran
+[audit] hil-selftest: 0 on ledger, 0 dead-lettered, 0 dropped, 493 unexplained of 493 (flushed=True)
+[runrecord] ok: results/hil/loopback/adhoc/20261206T192851Z-s4_restoration-21bd1a
+[registry] not recorded: loopback dry run
+[capture] 284 windows in 3.0s (94.611/s), 1 file(s)
+[runrecord] ok: results/hil/loopback/adhoc/20261206T192906Z-capture_sv-76575a
+capture written to results/hil/loopback/adhoc/20261206T192906Z-capture_sv-76575a
+[train] std floor max(s, 0.001 |mean|, 1e-06): 6 of 6 features floored
+[train] 284 windows, 6 features; fit (247, 10, 6), calib (27, 10, 6)
+<ARTIFACT_ROOT>/hil/train_forecaster.py:141: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(cpu, torch.randn(1, window, n_features), str(fp32),
+<ARTIFACT_ROOT>/agents/.venv/lib/python3.11/site-packages/torch/onnx/_internal/torchscript_exporter/symbolic_opset9.py:4570: UserWarning: Exporting a model to ONNX with a batch_size other than 1, with a variable length with GRU can cause an error when running the ONNX model with a different batch size. Make sure to save the model with a batch size of 1, or define the initial states (h0/c0) as inputs of the model. 
+  return _generic_rnn(
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+    epoch 0: loss=0.099611  peak_rss=0.49GB
+    epoch 1: loss=0.098324  peak_rss=0.49GB
+[train] threshold=0.20288, model results/hil/loopback/adhoc/20261206T192910Z-train_forecaster-9dedb0/model/model_int8.onnx
+[train] register it before the manifest switches to hybrid:
+  agents/.venv/bin/python -m agents.core.model_registry register \
+    --ledger $DAAISA_LEDGER_RPC --model results/hil/loopback/adhoc/20261206T192910Z-train_forecaster-9dedb0/model/model_int8.onnx \
+    --kind forecaster --site hil-rtds
+[runrecord] ok: results/hil/loopback/adhoc/20261206T192910Z-train_forecaster-9dedb0
+S4 loopback detections=1 ha_triggered=True verify_clean=True outcome=reintegrated reclose=confirmed transition=True
+
+== session s5
+S5 capture (<ARTIFACT_ROOT>/results/hil/loopback/adhoc/20261206T192906Z-capture_sv-76575a) + train done. On the bench, register the model next:
+  agents/.venv/bin/python -m agents.core.model_registry register --ledger $DAAISA_LEDGER_RPC \
+    --model <results/hil/<session>/<train run>/model/model_int8.onnx> --kind forecaster --site hil-rtds
+then switch sites/hil-rtds.toml to measurement=hybrid (see the commented block there).
+
+== session day complete

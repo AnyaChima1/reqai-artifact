@@ -1,0 +1,9 @@
+SV -> HELICS bridge self-test
+----------------------------------------
+[bridge] publishing Va RMS on 'hil.sv.va_rms.selftest' (double) via broker 127.0.0.1; initial=0.0
+[bridge] done: 80 publishes, 391 SV windows, last=32000.0
+  subscriber read 40 values, 39 real; peak=32000 (expect ~32000)
+  [PASS] bridge published and subscriber received live values -- n_real=39
+  [PASS] received value tracks the SV Va RMS -- peak=32000
+----------------------------------------
+RESULT: ALL PASS

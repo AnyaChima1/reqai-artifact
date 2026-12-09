@@ -1,0 +1,20 @@
+{
+ "manifest": "/home/ubuntu/e16run/site/reqai-substation.toml",
+ "manifest_hash": "e367321a97e283c22ee355f38aeadb27799fd153842d6de057091b74c9f730c8",
+ "chain_id": "chain-DMTxCb",
+ "rpcs": [
+  "http://10.0.0.34:7000",
+  "http://10.0.0.62:7000",
+  "http://10.0.0.78:7000",
+  "http://10.0.0.20:7000"
+ ],
+ "key_dir": "~/e16keys/dev",
+ "faults": {},
+ "log": "logs/cmt_all_ledger_n4_k0_none_r2.log",
+ "rejected_proposals": [
+  0,
+  0,
+  0,
+  0
+ ]
+}
