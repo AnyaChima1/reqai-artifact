@@ -45,6 +45,32 @@ OPA 1.18.1 and the CometBFT v0.38.12 build of the ledger app in
   and rows of an earlier build tag are history too; their run files are not
   part of this artifact.
 
+## Where each result of the paper is
+
+Cell names in `evidence/ws18/r2/` give the placement, the number of
+validators n and the number k of faulty components and their fault mode:
+`bft_decision` is deadline-aware placement, `single_engine` single-engine
+placement and `all_ledger` all-ledger placement; `site_wrong_allow` is the
+cell with an allow-all site policy engine. Each cell holds three runs
+(`run_*.json`, every decision with its reference verdict, outcome and
+latency). The paper's latency values come from `e16-oracle/` (seven cloud
+hosts); `e16-local/` is the same grid on one host.
+
+- Table 3 (the 23 requirements, their sources and checks):
+  `docs/reqai-authority-requirements.md`.
+- RQ1, grid check (3000 inputs), outage (50 of 50 escalated) and the 26
+  component tests: `evidence/ws18/r2/e3/e3_reqai_a4cf671.json`.
+- RQ1, policy engine inside the ledger application (1500 inputs):
+  `coordination/cometbft_daaisa/testdata/reqai_vectors.json` and its Go test.
+- RQ1, start-time check refusals: `agents/core/test_reqai.py` and
+  `agents/core/test_reflex.py` (tests that call `reqai.check_manifest`).
+- RQ1, run with the simulated feeder (15 decisions on the ledger):
+  `evidence/ws18/r2/e16_cosim/result.json`.
+- RQ2 and RQ3, Table 4 (executed proposals and latency per cell):
+  `evidence/ws18/r2/e16-oracle/summary.json`, and the result rows in
+  `agents/evaluation/registry/E16.jsonl` (ids `R-E16-oracle-*`).
+- The test suite run before the build was frozen: `evidence/ws18/r2/prefreeze/`.
+
 ## Running it on one host
 
     python3.11 -m venv venv && venv/bin/pip install requests==2.34.2 cryptography==49.0.0 pytest
