@@ -70,6 +70,8 @@ hosts); `e16-local/` is the same grid on one host.
   `evidence/ws18/r2/e16-oracle/summary.json`, and the result rows in
   `agents/evaluation/registry/E16.jsonl` (ids `R-E16-oracle-*`).
 - The test suite run before the build was frozen: `evidence/ws18/r2/prefreeze/`.
+- The figures: `figures/make_figures.py` (matplotlib; the latency values in it are the
+  `R-E16-oracle-*-p99` rows of `agents/evaluation/registry/E16.jsonl`).
 
 ## Running it on one host
 
