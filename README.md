@@ -33,7 +33,7 @@ OPA 1.18.1 and the CometBFT v0.38.12 build of the ledger app in
 - `agents/evaluation/e16_bft_authority.py`: the experiment (one host);
   `agents/evaluation/e16_cluster.py` with `scripts/oracle/e16_cluster.sh`:
   the same experiment with one cloud instance per node.
-- `evidence/ws18/r2/`: the recorded runs. `e16-local/` and `e16-oracle/` hold
+- `evidence/ws18/r2/`: the recorded runs. `e16-local/`, `e16-oracle/`, `e16x-local/` and `e16x-oracle/` hold
   per-run JSON (every decision with its reference verdict, outcome and
   latency) and `summary.json` per deployment; `e16-oracle/` also holds each
   run's chain record (which validators ran the fault build, proposals
@@ -47,14 +47,24 @@ OPA 1.18.1 and the CometBFT v0.38.12 build of the ledger app in
 
 ## Where each result of the paper is
 
-Cell names in `evidence/ws18/r2/` give the placement, the number of
-validators n and the number k of faulty components and their fault mode:
-`bft_decision` is deadline-aware placement, `single_engine` single-engine
-placement and `all_ledger` all-ledger placement; `site_wrong_allow` is the
-cell with an allow-all site policy engine. Each cell holds three runs
-(`run_*.json`, every decision with its reference verdict, outcome and
-latency). The paper's latency values come from `e16-oracle/` (seven cloud
-hosts); `e16-local/` is the same grid on one host.
+The system was frozen before any of these runs. Later runs changed only
+the experiment harness (`e16_bft_authority.py`, `e16_cluster.py`), which
+gained workloads and fault modes. The run records sit in two folders per
+deployment.
+
+- `e16-oracle/` and `e16-local/` hold 30 of the 33 cells of the grid.
+- `e16x-oracle/` and `e16x-local/` hold the other three cells of the grid,
+  the timing runs and the approval runs.
+
+Cell names give the placement, the number of validators n and the number
+k of faulty components and their fault mode. `bft_decision` is
+deadline-aware placement, `single_engine` single-engine placement and
+`all_ledger` all-ledger placement. The cells `site_wrong_allow`,
+`site_wrong_deny`, `site_silent` and `site_slow` have a faulty site policy
+engine that allows everything, denies everything, does not answer, or
+answers after 2 s. Each grid cell holds three runs (`run_*.json`, every
+decision with its reference verdict, outcome and latency). The grid ran on
+one host and on seven cloud hosts, with one validator on each cloud host.
 
 - Table 3 (the 23 requirements, their sources and checks):
   `docs/reqai-authority-requirements.md`.
@@ -66,41 +76,29 @@ hosts); `e16-local/` is the same grid on one host.
   `agents/core/test_reflex.py` (tests that call `reqai.check_manifest`).
 - RQ1, run with the simulated feeder (15 decisions on the ledger):
   `evidence/ws18/r2/e16_cosim/result.json`.
-- RQ2 and RQ3, Table 4 (executed proposals and latency per cell):
-  `evidence/ws18/r2/e16-oracle/summary.json`, and the result rows in
-  `agents/evaluation/registry/E16.jsonl` (ids `R-E16-oracle-*`).
+- RQ2 and RQ3, Table 4 (executed proposals and latency per group of cells):
+  `evidence/ws18/r2/e16-oracle/summary.json` for 30 cells, and
+  `evidence/ws18/r2/e16x-oracle/summary.json` for the deny-all, silent and
+  slow site policy engine.
+- RQ2, approval runs (36 reintegrations without approval, one faulty
+  validator in each mode): the cells ending in `_polarity` in
+  `e16x-oracle/` and `e16x-local/`.
+- RQ3, Table 5 (timing runs): the cells ending in `_sitehost` in
+  `e16x-oracle/`. These runs used eight cloud hosts, with the signer,
+  dispatch, policy engine and workload driver on a site host that runs no
+  validator. Each run holds 1,000 isolations.
+  - `*_isolations_sitehost`: the ledger idle.
+  - `*_isolations_loaded_sitehost`: a second thread keeps a ledger-path
+    proposal in flight. The `background` field of each run lists these
+    proposals.
+  - `*_site_passthrough_isolations_sitehost`: the fault proxy stands in
+    front of a correct engine.
+  - `jobs.json` lists the jobs of this cloud session.
+- The result rows of every run are in `agents/evaluation/registry/E16.jsonl`
+  (ids `R-E16-oracle-*` and `R-E16-local-*`, which carry the cell names).
 - The test suite run before the build was frozen: `evidence/ws18/r2/prefreeze/`.
 - The figures: `figures/make_figures.py` (matplotlib; the latency values in it are the
   `R-E16-oracle-*-p99` rows of `agents/evaluation/registry/E16.jsonl`).
-
-## Supplementary runs
-
-These runs came after the reported grid, on the same build. Only the
-experiment harness changed: `e16_bft_authority.py` and `e16_cluster.py`
-gained the workloads and fault modes below. The cell names carry a suffix,
-and the rows of the original grid are unchanged.
-
-- `evidence/ws18/r2/e16x-oracle/` has 8 cloud hosts. In the cells ending in
-  `_sitehost`, the site (signer, dispatch, policy engine and workload
-  driver) runs on a host with no validator.
-  - `*_isolations_sitehost`: 2 runs of 1,000 allowed isolations each, at
-    n = 4 and n = 7, with the ledger idle.
-  - `*_isolations_loaded_sitehost`: the same, with a second thread sending
-    ledger-path proposals throughout the run. The `background` field of
-    each run lists these proposals.
-  - `bft_decision_n4_k0_site_passthrough_isolations_sitehost`: the fault
-    proxy passes every request through to a correct engine, which measures
-    the overhead of the proxy.
-  - `site_wrong_deny`, `site_silent`, `site_slow`: the site policy engine
-    denies everything, does not answer, or answers after 2 s. These cells
-    use the standard workload and the hosting layout of the original grid.
-  - `*_polarity`: 36 reintegrations without operator approval, with one
-    faulty validator in each of the four fault modes.
-- `evidence/ws18/r2/e16x-local/` holds the fault-mode and polarity cells
-  run on one host.
-- `jobs.json` in `e16x-oracle/` lists the jobs of the cloud session.
-- The result rows are in `agents/evaluation/registry/E16.jsonl`. Their ids
-  carry the suffixed cell names.
 
 ## Running it on one host
 
