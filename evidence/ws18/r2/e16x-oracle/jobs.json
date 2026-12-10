@@ -1,0 +1,14 @@
+[
+ {"cell": ["bft_decision", 4, 0, "none"], "workload": "isolations", "runs": 2, "decisions": 1000, "pace_ms": 50, "site_host": true},
+ {"cell": ["bft_decision", 4, 0, "none"], "workload": "isolations_loaded", "runs": 2, "decisions": 1000, "pace_ms": 50, "site_host": true},
+ {"cell": ["bft_decision", 7, 0, "none"], "workload": "isolations", "runs": 2, "decisions": 1000, "pace_ms": 50, "site_host": true},
+ {"cell": ["bft_decision", 7, 0, "none"], "workload": "isolations_loaded", "runs": 2, "decisions": 1000, "pace_ms": 50, "site_host": true},
+ {"cell": ["bft_decision", 4, 0, "site_passthrough"], "workload": "isolations", "runs": 2, "decisions": 1000, "pace_ms": 50, "site_host": true},
+ {"cell": ["bft_decision", 4, 0, "site_wrong_deny"], "runs": 3, "decisions": 100},
+ {"cell": ["bft_decision", 4, 0, "site_silent"], "runs": 3, "decisions": 100},
+ {"cell": ["bft_decision", 4, 0, "site_slow"], "runs": 3, "decisions": 100},
+ {"cell": ["bft_decision", 4, 1, "wrong_allow"], "workload": "polarity", "runs": 1, "decisions": 36},
+ {"cell": ["bft_decision", 4, 1, "wrong_deny"], "workload": "polarity", "runs": 1, "decisions": 36},
+ {"cell": ["bft_decision", 4, 1, "silent"], "workload": "polarity", "runs": 1, "decisions": 36},
+ {"cell": ["bft_decision", 4, 1, "slow"], "workload": "polarity", "runs": 1, "decisions": 36}
+]

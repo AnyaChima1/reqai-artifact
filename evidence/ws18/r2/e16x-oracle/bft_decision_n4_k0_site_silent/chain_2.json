@@ -1,0 +1,26 @@
+{
+ "manifest": "/home/ubuntu/e16run/site/reqai-substation.toml",
+ "manifest_hash": "530a3f98487d7ae2dbefe81d5224423444dcd1767af73edb50fb49488214bc3b",
+ "chain_id": "chain-hTAzCO",
+ "rpcs": [
+  "http://10.0.0.18:7000",
+  "http://10.0.0.250:7000",
+  "http://10.0.0.61:7000",
+  "http://10.0.0.104:7000"
+ ],
+ "key_dir": "~/e16keys/dev",
+ "faults": {},
+ "log": "logs/cmt_bft_decision_n4_k0_site_silent_r2.log",
+ "validator_hosts": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "rejected_proposals": [
+  0,
+  0,
+  0,
+  0
+ ]
+}

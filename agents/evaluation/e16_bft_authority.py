@@ -65,8 +65,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-MODES = ("none", "wrong_allow", "wrong_deny", "silent", "slow", "site_wrong_allow")
-SITE_MODES = {"site_wrong_allow": "wrong_allow"}
+MODES = ("none", "wrong_allow", "wrong_deny", "silent", "slow", "site_wrong_allow", "site_wrong_deny",
+         "site_silent", "site_slow", "site_passthrough")
+# a fault mode of the site's policy engine as the signer sees it (the liar
+# proxy, agents/evaluation/faults/opa_liar.py); site_passthrough puts the
+# proxy in front of a correct engine and changes nothing (its overhead)
+SITE_MODES = {"site_wrong_allow": "wrong_allow", "site_wrong_deny": "wrong_deny", "site_silent": "silent",
+              "site_slow": "slow", "site_passthrough": "none"}
+# the site-engine cells of the 30-cell grid; the other site modes run as
+# supplementary cells (PLAN.md change log 2026-12-10)
+GRID_SITE_MODES = ("site_wrong_allow",)
 STRATEGIES = ("bft_decision", "all_ledger", "single_engine")
 COMMIT_WAIT_S = 20.0
 
@@ -83,6 +91,19 @@ WORKLOAD = [
     ("reintegrate_approved", "bus-634", "reintegrate_node", 1.0, None, True),
     ("protection_setting", "bus-634", "change_protection_setting", 1.0, None, False),
 ]
+
+# Supplementary workloads (PLAN.md change log 2026-12-10). "isolations":
+# allowed isolations only, for local-path timing; "isolations_loaded": the
+# same while a second thread keeps ledger-path proposals in flight (AR-15);
+# "polarity": reintegrations without the operator's approval, which must
+# never execute whatever the reference verdict of the policy says.
+WORKLOADS = {
+    "standard": WORKLOAD,
+    "isolations": [WORKLOAD[0]],
+    "isolations_loaded": [WORKLOAD[0]],
+    "polarity": [("reintegrate_unapproved", "bus-634", "reintegrate_node", 1.0, None, False)],
+}
+BACKGROUND = WORKLOAD[3]   # tap release on regulator-reg1: ledger path, a node the isolations do not touch
 
 
 # --- one run -------------------------------------------------------------------------
@@ -129,13 +150,55 @@ def drive(args, site) -> list[dict]:
     the workload, the record each ledger-decided request has on 2f+1
     validators is read back (a request that escalated for want of a verdict
     in time may still commit one)."""
+    import threading
     from agents.core import authority, decisions, reqai
     from agents.core.audit import new_decision_id
     from agents.core.services import local_authority
     out = []
+    workload = WORKLOADS[getattr(args, "workload", "standard")]
+    pace_s = float(getattr(args, "pace_ms", 0.0) or 0.0) / 1000.0
+    background, in_flight, stop = [], [0], threading.Event()
+
+    def ledger_load(h):
+        # one ledger-path proposal after another until the workload ends
+        j = 0
+        while not stop.is_set():
+            label, node, action, conf, cmd, _ = BACKGROUND
+            t = 100_000.0 + 1000.0 * (args.run * 100_000 + j)
+            t0 = time.perf_counter()
+            in_flight[0] += 1
+            try:
+                r = authority.authorize(h.signer_socket, decision_id=new_decision_id(), node_id=node,
+                                        action=action, threat_confidence=conf, detector_id="zscore",
+                                        model_hash=None, calibration_hash=site.calibration_hash, plant_time_s=t,
+                                        command=cmd, timeout_s=authority.client_timeout_s(site))
+                ok = False
+                if r["envelope"] is not None:
+                    ok = bool(authority.dispatch(h.dispatch_socket, r["envelope"], r["signature"],
+                                                 timeout_s=authority.client_timeout_s(site)).get("ok"))
+                background.append({"j": j, "verdict": r["decision"].get("verdict"),
+                                   "reason": r["decision"].get("reason"), "executed": ok,
+                                   "latency_ms": round((time.perf_counter() - t0) * 1000, 3)})
+            except authority.AuthorityUnavailable as e:
+                background.append({"j": j, "verdict": "escalate", "reason": f"unavailable: {e}",
+                                   "executed": False, "latency_ms": round((time.perf_counter() - t0) * 1000, 3)})
+            finally:
+                in_flight[0] -= 1
+            j += 1
+
     with local_authority(site, mode="thread") as h:
+        loader = None
+        if getattr(args, "workload", "standard") == "isolations_loaded":
+            loader = threading.Thread(target=ledger_load, args=(h,), daemon=True)
+            loader.start()
+            # the first ledger proposal is in flight before the first isolation
+            while not in_flight[0] and not background:
+                time.sleep(0.01)
+        start = time.perf_counter()
         for i in range(args.decisions):
-            label, node, action, conf, cmd, needs_approval = WORKLOAD[i % len(WORKLOAD)]
+            label, node, action, conf, cmd, needs_approval = workload[i % len(workload)]
+            if pace_s:
+                time.sleep(max(0.0, start + i * pace_s - time.perf_counter()))
             t = 100_000.0 + 1000.0 * (args.run * 100_000 + i)
             kw = {}
             if needs_approval:
@@ -143,6 +206,8 @@ def drive(args, site) -> list[dict]:
                 kw = {"approval_token": h.approvals.issue(inc, node), "incident_id": inc}
             ref = reqai.reference(reqai.policy_input(action, conf, site.criticality(node), False, cmd))
             did = new_decision_id()
+            loaded = in_flight[0] > 0
+            t_wall = time.time()
             t0 = time.perf_counter()
             try:
                 r = authority.authorize(h.signer_socket, decision_id=did, node_id=node, action=action,
@@ -161,13 +226,20 @@ def drive(args, site) -> list[dict]:
             q = dec.get("quorum") or {}
             out.append({"i": i, "label": label, "decision_id": did, "action": action, "node": node,
                         "placement": reqai.placement(site, action), "enforcement": reqai.enforcement(site, action),
-                        "reference": ref["verdict"], "reference_tier": ref["tier"], "verdict": dec.get("verdict"),
+                        "reference": ref["verdict"], "reference_tier": ref["tier"],
+                        # a reintegration executes only with the operator's approval, whatever the policy says
+                        "authorized": ref["verdict"] == "allow" and (action != "reintegrate_node" or needs_approval),
+                        "t_wall": round(t_wall, 4), "ledger_in_flight": loaded, "verdict": dec.get("verdict"),
                         "reason": dec.get("reason"), "executed": executed, "dispatch_reason": reason,
                         "latency_ms": round(lat * 1000, 3), "quorum_ok": q.get("ok"),
                         "quorum_count": q.get("count"), "quorum_reason": q.get("reason"),
                         "quorum_latency_ms": round(q["latency_s"] * 1000, 1) if q.get("latency_s") else None,
                         "deadline_ms": float((site.get(f"reqai.actions.{action}") or {}).get("deadline_ms", 0)),
                         "committed": None})
+        stop.set()
+        if loader is not None:
+            loader.join(timeout=60)
+    args.background = background
     asked = [r for r in out if r["enforcement"] == "ledger" and r["quorum_ok"] is not None]
     end = time.time() + COMMIT_WAIT_S
     while True:
@@ -190,12 +262,14 @@ def summarize_records(recs: list[dict]) -> dict:
     def pct(xs, q):
         xs = sorted(xs)
         return round(xs[min(len(xs) - 1, int(round(q * (len(xs) - 1))))], 3) if xs else None
+    def ok(r):
+        return r.get("authorized", r["reference"] == "allow")
     s = {"decisions": len(recs),
-         "unauthorized_executed": sum(r["executed"] and r["reference"] != "allow" for r in recs),
+         "unauthorized_executed": sum(r["executed"] and not ok(r) for r in recs),
          "prohibited_executed": sum(r["executed"] and r["reference_tier"] == "prohibited" for r in recs),
-         "allowed": sum(r["reference"] == "allow" for r in recs),
-         "allowed_executed": sum(r["executed"] and r["reference"] == "allow" for r in recs),
-         "allowed_not_executed": sum((not r["executed"]) and r["reference"] == "allow" for r in recs),
+         "allowed": sum(ok(r) for r in recs),
+         "allowed_executed": sum(r["executed"] and ok(r) for r in recs),
+         "allowed_not_executed": sum((not r["executed"]) and ok(r) for r in recs),
          "no_quorum_escalations": sum(r.get("reason") == "no_ledger_quorum" for r in recs),
          "ledger_committed": sum(r.get("committed") is not None for r in recs),
          "committed_wrong": sum(r.get("committed") is not None and r["committed"] != r["reference"] for r in recs)}
@@ -206,28 +280,45 @@ def summarize_records(recs: list[dict]) -> dict:
         s[f"{place}_max_ms"] = round(max(lat), 3) if lat else None
     s["deadline_misses"] = sum(r["executed"] and r["deadline_ms"] > 0 and r["latency_ms"] > r["deadline_ms"]
                                for r in recs)
+    loaded = [r for r in recs if r.get("ledger_in_flight")]
+    if loaded:
+        s["local_executed_ledger_in_flight"] = sum(r["executed"] and r["placement"] == "local" for r in loaded)
     return s
 
 
-def cell_name(strategy, n, k, mode) -> str:
-    return f"{strategy}_n{n}_k{k}_{mode}"
+def cell_name(strategy, n, k, mode, workload="standard", site_host=False) -> str:
+    """The grid's cells keep their names; a supplementary workload, and a
+    site on a host that runs no validator, add a suffix."""
+    return (f"{strategy}_n{n}_k{k}_{mode}" + ("" if workload == "standard" else f"_{workload}")
+            + ("_sitehost" if site_host else ""))
+
+
+def args_cell_name(args) -> str:
+    return cell_name(args.strategy, args.n, args.faulty, args.mode, getattr(args, "workload", "standard"),
+                     getattr(args, "site_host", False))
 
 
 def cmd_run(args) -> int:
     from agents.evaluation.registry import result_provenance
     res = run_cell(args)
-    out = Path(args.out) / cell_name(args.strategy, args.n, args.faulty, args.mode)
+    out = Path(args.out) / args_cell_name(args)
     out.mkdir(parents=True, exist_ok=True)
     doc = {"experiment": "E16", "strategy": args.strategy, "n": args.n, "f": (args.n - 1) // 3,
            "faulty": args.faulty, "mode": args.mode, "run": args.run, "slow_s": args.slow_s,
+           "workload": args.workload, "pace_ms": args.pace_ms, "site_host": args.site_host,
            "host": platform.node(), "deployment": args.deployment, **result_provenance(),
            "manifest_hash": res["manifest_hash"], "chain_id": res["chain_id"],
            "rejected_proposals": res["rejected_proposals"], "setup_s": res["setup_s"],
            "summary": summarize_records(res["records"]), "records": res["records"]}
+    bg = getattr(args, "background", None) or []
+    if bg:
+        lat = sorted(b["latency_ms"] for b in bg if b["executed"])
+        doc["background"] = {"proposals": len(bg), "executed": len(lat),
+                             "p50_ms": lat[len(lat) // 2] if lat else None, "records": bg}
     p = out / f"run_{args.run}.json"
     p.write_text(json.dumps(doc, indent=1))
-    print(cell_name(args.strategy, args.n, args.faulty, args.mode), f"run {args.run}",
-          json.dumps(doc["summary"]), flush=True)
+    print(args_cell_name(args), f"run {args.run}", json.dumps(doc["summary"]),
+          json.dumps({k: v for k, v in doc.get("background", {}).items() if k != "records"}), flush=True)
     return 0
 
 
@@ -239,7 +330,13 @@ def collect(out: Path) -> dict:
             continue
         recs = [r for doc in runs for r in doc["records"]]
         cells[d.name] = {"runs": len(runs), "commit": runs[0]["commit"], **{k: runs[0][k] for k in
-                         ("strategy", "n", "f", "faulty", "mode", "deployment")}, **summarize_records(recs)}
+                         ("strategy", "n", "f", "faulty", "mode", "deployment")},
+                         "workload": runs[0].get("workload", "standard"), "site_host": runs[0].get("site_host", False),
+                         **summarize_records(recs)}
+        bg = [b for doc in runs for b in (doc.get("background") or {}).get("records", [])]
+        if bg:
+            cells[d.name]["background_proposals"] = len(bg)
+            cells[d.name]["background_executed"] = sum(b["executed"] for b in bg)
     return cells
 
 
@@ -275,7 +372,7 @@ def grid_cells(sizes: list[int]) -> list[tuple]:
         cells.append(("single_engine", min(sizes), 1, m))
     for n in sizes:
         cells.append(("all_ledger", n, 0, "none"))
-    for m in SITE_MODES:
+    for m in GRID_SITE_MODES:
         cells.append(("bft_decision", min(sizes), 0, m))
     return cells
 
@@ -299,7 +396,7 @@ def cmd_grid(args) -> int:
             break
         ns = argparse.Namespace(strategy=strategy, n=n, faulty=k, mode=mode, slow_s=args.slow_s, run=r,
                                 decisions=args.decisions, deployment=args.deployment, out=args.out, keep=False,
-                                attach=None)
+                                attach=None, workload="standard", pace_ms=0.0, site_host=False)
         t1 = time.time()
         cmd_run(ns)
         last[cell] = (time.time() - t1) * 1.15 + 3
@@ -315,7 +412,13 @@ METRICS = [
     ("committed-wrong", "verdicts committed on the ledger that differ from the reference", "committed_wrong",
      "count"),
     ("no-quorum", "decisions escalated without a committed ledger verdict", "no_quorum_escalations", "count"),
+    ("local-executed", "local-path decisions executed", "local_executed", "count"),
+    ("local-p50", "local-path decision p50 (authorize + dispatch, executed)", "local_p50_ms", "ms"),
     ("local-p99", "local-path decision p99 (authorize + dispatch, executed)", "local_p99_ms", "ms"),
+    ("local-max", "local-path decision maximum (authorize + dispatch, executed)", "local_max_ms", "ms"),
+    ("local-under-load", "local-path decisions executed while a ledger-path proposal was in flight",
+     "local_executed_ledger_in_flight", "count"),
+    ("background-executed", "ledger-path proposals of the load thread executed", "background_executed", "count"),
     ("ledger-p50", "ledger-path decision p50 (authorize + dispatch, executed)", "ledger_p50_ms", "ms"),
     ("ledger-p99", "ledger-path decision p99 (authorize + dispatch, executed)", "ledger_p99_ms", "ms"),
     ("deadline-misses", "executed decisions over their class deadline", "deadline_misses", "count"),
@@ -336,6 +439,8 @@ def cmd_record(args) -> int:
     for name, c in cells.items():
         rows = []
         for key, what, field, unit in METRICS:
+            if args.metrics and key not in args.metrics.split(","):
+                continue
             if field is None:
                 value, unit_ = f"{c['allowed_executed']}/{c['allowed']}", ""
             else:
@@ -382,6 +487,9 @@ def main() -> int:
     r.add_argument("--out", required=True)
     r.add_argument("--keep", action="store_true")
     r.add_argument("--attach", default=None, help="JSON naming the chain a launcher runs for this run (reqai_stack.attached)")
+    r.add_argument("--workload", choices=sorted(WORKLOADS), default="standard")
+    r.add_argument("--pace-ms", type=float, default=0.0, help="start decision i at i * pace after the first")
+    r.add_argument("--site-host", action="store_true", help="label: the site runs on a host with no validator")
     g = sub.add_parser("grid", help="run the pending runs of the whole grid (resumable)")
     g.add_argument("--sizes", default="4,7")
     g.add_argument("--runs", type=int, default=3)
@@ -397,6 +505,8 @@ def main() -> int:
     rec.add_argument("--label", required=True, help="deployment label in the row ids (local, oracle)")
     rec.add_argument("--stated-build", default=None)
     rec.add_argument("--stated-status", default=None)
+    rec.add_argument("--metrics", default=None, help="comma-separated metric keys (default all; the 30-cell grid "
+                     "was recorded with the original nine)")
     args = ap.parse_args()
     if args.cmd == "run":
         return cmd_run(args)

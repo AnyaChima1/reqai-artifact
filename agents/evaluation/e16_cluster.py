@@ -22,6 +22,12 @@ decision configuration for it into the genesis file
 cell are the first k. single_engine cells run on an n = 4 chain, which only
 hosts the site's ledger.
 
+Supplementary runs (PLAN.md change log 2026-12-10): --jobs names a JSON
+list of {"cell": [strategy, n, k, mode], "workload", "runs", "decisions",
+"pace_ms", "site_host"}. With site_host the validators run on nodes
+1..n and node 0 runs only the site (signer, dispatch, OPA, driver), so
+launch n+1 instances.
+
 Results: CLUSTER_OUT/e16/<cell>/run_<i>.json (copied from node 0) with
 chain_<i>.json beside it (chain id, manifest hash, faults, and per node the
 proposals its application rejected), setup.json, and logs. Summarize with
@@ -43,7 +49,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from agents.evaluation.e6_cluster import Cluster, NETEM  # noqa: E402
-from agents.evaluation.e16_bft_authority import grid_cells, cell_name  # noqa: E402
+from agents.evaluation.e16_bft_authority import grid_cells, cell_name, SITE_MODES  # noqa: E402
 from agents.evaluation import reqai_stack  # noqa: E402
 from agents.core.manifest import load_manifest  # noqa: E402
 
@@ -142,15 +148,18 @@ def stop_chain(c: Cluster, idxs) -> None:
     c.par(idxs, lambda i: c.ssh(i, "pkill -9 -f '[c]ometbft.* start' || true; rm -rf ~/tn", check=False))
 
 
-def start_chain(c: Cluster, cell: tuple, run: int, slow_s: float) -> dict:
-    """A fresh chain for one run on nodes 0..n-1 (private addresses), with
-    the run's site manifest and decision configuration. Returns what the
-    driver attaches to."""
+def start_chain(c: Cluster, cell: tuple, run: int, slow_s: float, site_host: bool = False) -> dict:
+    """A fresh chain for one run on nodes 0..n-1 (private addresses), or on
+    nodes 1..n with site_host, with the run's site manifest and decision
+    configuration. Returns what the driver attaches to."""
     strategy, n, k, mode = cell
+    v0 = 1 if site_host else 0
+    if v0 + n > len(c.nodes):
+        raise SystemExit(f"need {v0 + n} nodes, have {len(c.nodes)}")
     stop_chain(c, range(len(c.nodes)))
-    rpcs = [f"http://{c.nodes[i]['priv']}:{RPC_PORT}" for i in range(n)]
-    faults = {i: mode for i in range(k)} if strategy != "single_engine" else {}
-    hosts = " ".join(f"--hostname {c.nodes[i]['priv']}" for i in range(n))
+    rpcs = [f"http://{c.nodes[v0 + i]['priv']}:{RPC_PORT}" for i in range(n)]
+    faults = {i: mode for i in range(k)} if strategy != "single_engine" and mode not in SITE_MODES else {}
+    hosts = " ".join(f"--hostname {c.nodes[v0 + i]['priv']}" for i in range(n))
     prep = json.loads(c.ssh(0, f"rm -rf ~/tn-gen ~/e16run && ~/cometbft testnet --v {n} --o ~/tn-gen {hosts} "
                                f">/dev/null && cd ~/daaisa && {PY} -m agents.evaluation.reqai_stack prepare "
                                f"--strategy {strategy} --rpcs {','.join(rpcs)} --work ~/e16run --testnet ~/tn-gen "
@@ -162,19 +171,20 @@ def start_chain(c: Cluster, cell: tuple, run: int, slow_s: float) -> dict:
     log = f"logs/cmt_{cell_name(*cell)}_r{run}.log"
 
     def node(i):
+        # validator i of the chain runs on host v0 + i
         binary, env = "~/cometbft", "DAAISA_LEDGER_ALLOWLIST=$HOME/e16keys/allowlist.json"
         if i in faults:
             binary = "~/cometbft-faults"
             env += (f" {reqai_stack.FAULT_ENV}={faults[i]} "
                     f"{reqai_stack.FAULT_SLOW_ENV}={int(slow_s * 1000)}")
-        c.scp_to(i, str(local), "tn.tgz")
-        c.ssh(i, "rm -rf ~/tn && mkdir -p ~/tn && tar xzf ~/tn.tgz -C ~/tn")
+        c.scp_to(v0 + i, str(local), "tn.tgz")
+        c.ssh(v0 + i, "rm -rf ~/tn && mkdir -p ~/tn && tar xzf ~/tn.tgz -C ~/tn")
         # a separate call: "a && b && nohup c &" backgrounds the whole list and ssh waits on it
-        c.ssh(i, f"{env} nohup {binary} start --home ~/tn/node{i} "
+        c.ssh(v0 + i, f"{env} nohup {binary} start --home ~/tn/node{i} "
                  f"--proxy_app=daaisa --rpc.laddr=tcp://0.0.0.0:{RPC_PORT} --p2p.laddr=tcp://0.0.0.0:26656 "
                  f"> ~/{log} 2>&1 < /dev/null &")
     c.par(range(n), node)
-    chain = json.loads(c.ssh(0, "cat ~/tn/node0/config/genesis.json"))["chain_id"]
+    chain = json.loads(c.ssh(v0, "cat ~/tn/node0/config/genesis.json"))["chain_id"]
     heights = []
     for _ in range(90):
         # node 0 reaches every validator's RPC, as the site will
@@ -185,26 +195,31 @@ def start_chain(c: Cluster, cell: tuple, run: int, slow_s: float) -> dict:
         # no fault mode touches a block without a decision, so every validator gets there
         if len(heights) == n and min(heights) >= 2:
             return {"manifest": prep["manifest"], "manifest_hash": prep["manifest_hash"], "chain_id": chain,
-                    "rpcs": rpcs, "key_dir": "~/e16keys/dev", "faults": faults, "log": log}
+                    "rpcs": rpcs, "key_dir": "~/e16keys/dev", "faults": faults, "log": log,
+                    "validator_hosts": list(range(v0, v0 + n))}
         time.sleep(2)
     raise RuntimeError(f"{cell_name(*cell)} run {run}: the chain produced no block (heights {heights})")
 
 
-def run_cell(c: Cluster, cell: tuple, runs: int, decisions: int, slow_s: float) -> None:
+def run_cell(c: Cluster, cell: tuple, runs: int, decisions: int, slow_s: float, workload: str = "standard",
+             pace_ms: float = 0.0, site_host: bool = False) -> None:
     strategy, n, k, mode = cell
-    name = cell_name(*cell)
+    name = cell_name(*cell, workload, site_host)
+    v0 = 1 if site_host else 0
+    extra = f"--workload {workload} --pace-ms {pace_ms}" + (" --site-host" if site_host else "")
     for r in range(runs):
         if c.ssh(0, f"test -f ~/e16out/{name}/run_{r}.json && echo yes || true", check=False).strip():
             continue
-        attach = start_chain(c, cell, r, slow_s)
+        attach = start_chain(c, cell, r, slow_s, site_host)
         (c.out / "attach.json").write_text(json.dumps(attach))
         c.scp_to(0, str(c.out / "attach.json"), "attach.json")
         c.ssh(0, f"cd ~/daaisa && PATH=$HOME:$PATH DAAISA_OPA_BIN=$HOME/opa DAAISA_SITE=reqai-substation "
                  f"{PY} -m agents.evaluation.e16_bft_authority run --attach ~/attach.json "
                  f"--strategy {strategy} --n {n} --faulty {k} --mode {mode} --run {r} --decisions {decisions} "
-                 f"--slow-s {slow_s} --deployment oracle --out ~/e16out >> ~/logs/driver.log 2>&1", timeout=7200)
+                 f"--slow-s {slow_s} {extra} --deployment oracle --out ~/e16out >> ~/logs/driver.log 2>&1",
+                 timeout=7200)
         rejected = c.par(range(n), lambda i: int(c.ssh(
-            i, f"grep -c {shlex.quote(reqai_stack.REJECTED_PROPOSAL)} ~/{attach['log']} || true",
+            v0 + i, f"grep -c {shlex.quote(reqai_stack.REJECTED_PROPOSAL)} ~/{attach['log']} || true",
             check=False).strip() or 0))
         d = c.out / "e16" / name
         d.mkdir(parents=True, exist_ok=True)
@@ -218,19 +233,25 @@ def main() -> int:
     ap.add_argument("--decisions", type=int, default=100)
     ap.add_argument("--slow-s", type=float, default=2.0)
     ap.add_argument("--cells", default=None, help="comma-separated cell names; default the whole grid")
+    ap.add_argument("--jobs", default=None, help="JSON file of supplementary jobs (see the module docstring)")
     a = ap.parse_args()
     out = Path(os.environ["CLUSTER_OUT"])
     c = Cluster(Path(os.environ["CLUSTER_INSTANCES"]), os.environ["CLUSTER_KEY"], out)
     sizes = [int(x) for x in a.sizes.split(",")]
-    if max(sizes) > len(c.nodes):
-        raise SystemExit(f"need {max(sizes)} nodes, have {len(c.nodes)}")
+    if a.jobs:
+        jobs = json.loads(Path(a.jobs).read_text())
+    else:
+        if max(sizes) > len(c.nodes):
+            raise SystemExit(f"need {max(sizes)} nodes, have {len(c.nodes)}")
+        jobs = [{"cell": list(x), "runs": a.runs, "decisions": a.decisions}
+                for x in grid_cells(sizes) if not a.cells or cell_name(*x) in a.cells.split(",")]
     info = setup(c, assemble_tools(out))
     (out / "setup.json").write_text(json.dumps(info, indent=1))
-    cells = [x for x in grid_cells(sizes) if not a.cells or cell_name(*x) in a.cells.split(",")]
     try:
-        for cell in cells:
-            print("cell", cell_name(*cell), flush=True)
-            run_cell(c, cell, a.runs, a.decisions, a.slow_s)
+        for j in jobs:
+            cell, wl, sh = tuple(j["cell"]), j.get("workload", "standard"), bool(j.get("site_host"))
+            print("cell", cell_name(*cell, wl, sh), flush=True)
+            run_cell(c, cell, j["runs"], j["decisions"], a.slow_s, wl, float(j.get("pace_ms", 0.0)), sh)
     finally:
         # results and logs back, whatever happened
         (out / "e16").mkdir(exist_ok=True)

@@ -73,6 +73,35 @@ hosts); `e16-local/` is the same grid on one host.
 - The figures: `figures/make_figures.py` (matplotlib; the latency values in it are the
   `R-E16-oracle-*-p99` rows of `agents/evaluation/registry/E16.jsonl`).
 
+## Supplementary runs
+
+These runs came after the reported grid, on the same build. Only the
+experiment harness changed: `e16_bft_authority.py` and `e16_cluster.py`
+gained the workloads and fault modes below. The cell names carry a suffix,
+and the rows of the original grid are unchanged.
+
+- `evidence/ws18/r2/e16x-oracle/` has 8 cloud hosts. In the cells ending in
+  `_sitehost`, the site (signer, dispatch, policy engine and workload
+  driver) runs on a host with no validator.
+  - `*_isolations_sitehost`: 2 runs of 1,000 allowed isolations each, at
+    n = 4 and n = 7, with the ledger idle.
+  - `*_isolations_loaded_sitehost`: the same, with a second thread sending
+    ledger-path proposals throughout the run. The `background` field of
+    each run lists these proposals.
+  - `bft_decision_n4_k0_site_passthrough_isolations_sitehost`: the fault
+    proxy passes every request through to a correct engine, which measures
+    the overhead of the proxy.
+  - `site_wrong_deny`, `site_silent`, `site_slow`: the site policy engine
+    denies everything, does not answer, or answers after 2 s. These cells
+    use the standard workload and the hosting layout of the original grid.
+  - `*_polarity`: 36 reintegrations without operator approval, with one
+    faulty validator in each of the four fault modes.
+- `evidence/ws18/r2/e16x-local/` holds the fault-mode and polarity cells
+  run on one host.
+- `jobs.json` in `e16x-oracle/` lists the jobs of the cloud session.
+- The result rows are in `agents/evaluation/registry/E16.jsonl`. Their ids
+  carry the suffixed cell names.
+
 ## Running it on one host
 
     python3.11 -m venv venv && venv/bin/pip install requests==2.34.2 cryptography==49.0.0 pytest
