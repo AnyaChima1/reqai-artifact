@@ -54,7 +54,8 @@ deployment.
 
 - `e16-oracle/` and `e16-local/` hold 30 of the 33 cells of the grid.
 - `e16x-oracle/` and `e16x-local/` hold the other three cells of the grid,
-  the timing runs and the approval runs.
+  the timing runs and the approval runs. The paper reports the grid and
+  the timing runs. The approval runs are extra and are not in the paper.
 
 Cell names give the placement, the number of validators n and the number
 k of faulty components and their fault mode. `bft_decision` is
@@ -66,27 +67,31 @@ answers after 2 s. Each grid cell holds three runs (`run_*.json`, every
 decision with its reference verdict, outcome and latency). The grid ran on
 one host and on seven cloud hosts, with one validator on each cloud host.
 
-- Table 3 (the 23 requirements, their sources and checks):
-  `docs/reqai-authority-requirements.md`.
-- RQ1, grid check (3000 inputs), outage (50 of 50 escalated) and the 26
-  component tests: `evidence/ws18/r2/e3/e3_reqai_a4cf671.json`.
+- Table 1 (the 23 requirements, their sources and checks):
+  `docs/reqai-authority-requirements.md`. The table gives each statement
+  in one sentence with a component as its actor. The file gives the full
+  text of the same requirements, under the same numbers.
+- RQ1, grid check (3000 inputs) and the 26 component tests:
+  `evidence/ws18/r2/e3/e3_reqai_a4cf671.json`. The file also holds an
+  outage test (50 of 50 escalated), which the paper does not report.
 - RQ1, policy engine inside the ledger application (1500 inputs):
   `coordination/cometbft_daaisa/testdata/reqai_vectors.json` and its Go test.
 - RQ1, start-time check refusals: `agents/core/test_reqai.py` and
   `agents/core/test_reflex.py` (tests that call `reqai.check_manifest`).
-- RQ1, run with the simulated feeder (15 decisions on the ledger):
+- RQ1, static check that no actuator binding maps a protection setting
+  (AR-13): `agents/core/test_reqai.py`.
+- RQ1, ledger audit of one run with the simulated feeder (15 of 15
+  decisions on the ledger):
   `evidence/ws18/r2/e16_cosim/result.json`.
-- RQ2 and RQ3, Table 4 (executed proposals and latency per group of cells):
+- RQ2 and RQ3, Table 2 (executed proposals and latency per group of cells):
   `evidence/ws18/r2/e16-oracle/summary.json` for 30 cells, and
   `evidence/ws18/r2/e16x-oracle/summary.json` for the deny-all, silent and
   slow site policy engine.
-- RQ2, approval runs (36 reintegrations without approval, one faulty
-  validator in each mode): the cells ending in `_polarity` in
-  `e16x-oracle/` and `e16x-local/`.
-- RQ3, Table 5 (timing runs): the cells ending in `_sitehost` in
-  `e16x-oracle/`. These runs used eight cloud hosts, with the signer,
-  dispatch, policy engine and workload driver on a site host that runs no
-  validator. Each run holds 1,000 isolations.
+- RQ3, timing experiment (Section 5.2, reported in the text): the five
+  cells ending in `_sitehost` in `e16x-oracle/`, one cell per condition.
+  These runs used eight cloud hosts, with the signer, dispatch, policy
+  engine and workload driver on a site host that runs no validator. Each
+  cell holds two runs of 1,000 isolations, 2,000 per condition.
   - `*_isolations_sitehost`: the ledger idle.
   - `*_isolations_loaded_sitehost`: a second thread keeps a ledger-path
     proposal in flight. The `background` field of each run lists these
@@ -97,8 +102,15 @@ one host and on seven cloud hosts, with one validator on each cloud host.
 - The result rows of every run are in `agents/evaluation/registry/E16.jsonl`
   (ids `R-E16-oracle-*` and `R-E16-local-*`, which carry the cell names).
 - The test suite run before the build was frozen: `evidence/ws18/r2/prefreeze/`.
-- The figures: `figures/make_figures.py` (matplotlib; the latency values in it are the
-  `R-E16-oracle-*-p99` rows of `agents/evaluation/registry/E16.jsonl`).
+- Figures 1 and 2: `figures/make_figures.py` (matplotlib). `fig_model`
+  draws Figure 1, the roles, components and artefacts of the site.
+  `fig_paths` draws Figure 2, the enforcement process in BPMN. The script
+  also draws three figures that are not in the paper (`fig_method`,
+  `fig_misuse`, `fig_latency`). The latency values in `fig_latency` are the
+  `R-E16-oracle-*-p99` rows of `agents/evaluation/registry/E16.jsonl`.
+- Not in the paper, approval runs (36 reintegrations without approval, one
+  faulty validator in each mode): the cells ending in `_polarity` in
+  `e16x-oracle/` and `e16x-local/`.
 
 ## Running it on one host
 
