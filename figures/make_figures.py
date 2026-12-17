@@ -1,4 +1,4 @@
-"""Draws the five figures of the paper with matplotlib. Run: python3 make_figures.py"""
+"""Draws the figures of the paper with matplotlib. Run: python3 make_figures.py"""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -51,19 +51,19 @@ def box(ax, x, y, w, h, text="", fc="white", ec=INK, lw=0.8, fs=7.5, bold=False,
 
 # ---------------------------------------------------------------- Figure: method overview
 def fig_method():
-    fig, ax = canvas(W, 1.75, 12.6, 3.5)
+    fig, ax = canvas(W, 1.95, 12.6, 3.9)
     steps = [
-        ("Step 1", "Collect sources and\nmisuse scenarios",
-         "operating policy,\nratings and standards,\nIETF draft, M1 and M2", "list of sources"),
-        ("Step 2", "Write the\nrequirement records",
-         "sources, tiers,\ndeadline of each\naction class", "requirement records"),
-        ("Step 3", "Apply the\nplacement rule",
+        ("Step 1", "Elicit the\nrequirements",
+         "operating policy,\nratings and standards,\nIETF draft, M1 and M2", "requirements with\ntheir sources"),
+        ("Step 2", "Specify the\nrequirement records",
+         "requirements, tiers,\ndeadline of each\naction class", "records with their\ndeadline classes"),
+        ("Step 3", "Derive the\nplacement",
          "deadline $d$ of each\naction class,\nledger threshold $T$",
-         "placement, fault\nassumption and deadline-\nmiss response per class"),
-        ("Step 4", "Derive enforcement\nrequirements",
-         "placement of each\naction class,\nM1 and M2", "requirements on the\ntwo paths (AR-15 to\nAR-23 in the case)"),
+         "placement and\ncomplete records"),
+        ("Step 4", "Refine each path\ninto requirements",
+         "placement and\nfault assumption\nof each record", "enforcement\nrequirements\n(AR-15 to AR-23)"),
         ("Step 5", "Trace requirements\nto checks",
-         "requirement records,\npolicy rules,\ncomponents", "check for each\nrequirement"),
+         "all requirements,\npolicy rules,\ncomponents", "check for each\nrequirement and\ndecision table"),
     ]
     bw, bh, gap, x0, y0 = 2.14, 1.05, 0.36, 0.23, 1.25
     for i, (num, name, inp, out) in enumerate(steps):
@@ -77,6 +77,10 @@ def fig_method():
         ax.text(x + bw / 2, y0 - 0.31, out, ha="center", va="top", fontsize=6.4, linespacing=1.1)
         if i < len(steps) - 1:
             arrow(ax, (x + bw + 0.03, y0 + bh / 2), (x + bw + gap - 0.03, y0 + bh / 2))
+    xa, xb, yb = x0, x0 + 5 * bw + 4 * gap, 3.52
+    ax.add_line(Line2D([xa, xa, xb, xb], [yb - 0.1, yb, yb, yb - 0.1], color=GREY, lw=0.6))
+    ax.text((xa + xb) / 2, yb + 0.16, "carried out by the requirements engineer, with the substation owner in Step 1",
+            ha="center", va="center", fontsize=6.4, color=GREY)
     fig.savefig("fig-method.pdf")
     plt.close(fig)
 
@@ -172,100 +176,214 @@ def assoc(ax, pts, label=None, lpos=None, m1=None, m2=None, m1pos=None, m2pos=No
 
 
 def fig_model():
-    fig, ax = canvas(W, 3.75, 12.6, 7.5)
-    # row 1
-    src = klass(ax, 0.15, 7.3, 2.55, "Source", ["kind: O, R, D or M"])
-    chk = klass(ax, 0.15, 5.2, 2.55, "Check", ["kind: G, T, S, F, L, C or A"])
-    req = klass(ax, 4.0, 7.3, 2.75, "Authority requirement",
-                ["identifier", "statement", "tier", "deadline class", "fault assumption",
-                 "deadline-miss response", "source", "acceptance criterion"], shaded=(3, 4, 5))
-    act = klass(ax, 8.0, 7.3, 1.95, "Action class", ["deadline $d$"])
-    ast = klass(ax, 10.9, 7.3, 1.55, "Asset", ["criticality"])
-    rule = klass(ax, 8.0, 4.85, 1.95, "Placement rule", ["ledger threshold $T$"])
-    enf = klass(ax, 7.55, 2.95, 2.85, "Enforcement component", [])
-    spe = klass(ax, 5.0, 1.25, 2.2, "Site policy engine", ["signed policy version"])
-    led = klass(ax, 8.2, 1.25, 1.55, "Ledger", [])
-    val = klass(ax, 10.95, 1.25, 1.5, "Validator", [])
+    """Roles, components and artefacts of the site, as a UML class diagram."""
+    fig, ax = canvas(W, 2.85, 12.6, 5.7)
+    FS = 6.4
+    C1, C2, C3, C4, C5 = 0.05, 2.55, 5.25, 7.9, 10.87      # left edge of the five columns
+    W1, W2, W3, W4, W5 = 1.7, 1.85, 1.85, 2.15, 1.68
+    R1, R2, R3, R4 = 5.55, 3.2, 1.95, 0.95               # top edge of the four rows
 
-    # Source - requirement
-    assoc(ax, [(2.7, 6.9), (4.0, 6.9)], "yields", (3.35, 7.05), "1..*", "*", (2.92, 6.76), (3.86, 6.76))
-    # Check - requirement
-    assoc(ax, [(2.7, 4.8), (4.0, 4.8)], "verifies", (3.35, 4.95), "1..*", "1..*", (2.92, 4.66), (3.8, 4.66))
-    # requirement - action class
-    assoc(ax, [(6.75, 6.9), (8.0, 6.9)], "governs", (7.38, 7.05), "*", "*", (6.88, 6.76), (7.88, 6.76))
-    # action class - asset
-    assoc(ax, [(9.95, 6.9), (10.9, 6.9)], "taken on", (10.43, 7.05), "*", "1..*", (10.06, 6.76), (10.7, 6.76))
-    # action class - placement rule
-    assoc(ax, [(8.975, act[1]), (8.975, 4.85)], "placed by", (9.08, 5.55), "*", "1", (8.86, 6.38), (8.86, 4.98), la="left")
-    # placement rule - enforcement component
-    assoc(ax, [(8.975, rule[1]), (8.975, 2.95)], "assigns the path of", (9.08, 3.52), None, "0..1", None, (8.78, 3.08), la="left")
-    # requirement - enforcement component (fault assumption names the component)
-    assoc(ax, [(5.375, req[1]), (5.375, 2.74), (7.55, 2.74)], "enforced by", (5.48, 3.3), "*", "*",
-          (5.26, req[1] - 0.14), (7.42, 2.6), la="left")
-    # generalisation: subclasses -> enforcement component
-    yj = 1.85
-    ax.add_line(Line2D([6.1, 6.1, 8.975, 8.975], [1.25, yj, yj, 1.25], color=INK, lw=0.8, zorder=1))
-    ax.add_line(Line2D([8.6, 8.6], [yj, enf[1] - 0.24], color=INK, lw=0.8, zorder=1))
-    ax.add_patch(Polygon([(8.6, enf[1]), (8.46, enf[1] - 0.24), (8.74, enf[1] - 0.24)], closed=True,
+    def role(x, y, w, name):
+        return klass(ax, x, y, w, "«role»\n" + name, th=0.56, fs=FS)
+
+    def k(x, y, w, title, attrs=(), **kw):
+        return klass(ax, x, y, w, title, attrs, ah=0.27, fs=FS, **kw)
+
+    def lab(x, y, text, ha="center"):
+        ax.text(x, y, text, fontsize=5.8, style="italic", ha=ha, va="center", zorder=4)
+
+    def line(pts):
+        xs, ys = zip(*pts)
+        ax.add_line(Line2D(xs, ys, color=INK, lw=0.8, zorder=1))
+
+    # row 1: what is specified
+    own = role(C1, R1, W1, "Substation owner")
+    ast = k(C2, R1, W2, "Asset", ["rating"])
+    act = k(C3, R1, W3, "Action class", ["deadline $d$"])
+    req = k(C4, R1, W4, "Authority\nrequirement",
+            ["tier", "deadline class", "fault assumption", "deadline-miss response"], shaded=(1, 2, 3), th=0.56)
+    aut = role(C5, R1, W5, "Policy authority")
+    pol = k(C5, 4.45, W5, "Policy version")
+    # row 2: what happens to a proposal
+    agt = k(C1, R2, W1, "Agent")
+    pro = k(C2, R2, W2, "Proposal", ["threat confidence"])
+    enf = k(C3, R2, W3, "Enforcement\ncomponent", th=0.56)
+    ver = k(C4, R2, W4, "Verdict")
+    dis = k(C5, R2, W5, "Dispatch")
+    # row 3 and row 4: who checks and who executes
+    opr = role(C1, R3, W1, "Operator")
+    apr = k(C2, R3, W2, "Approval")
+    spe = k(C3, R3, W3, "Site policy engine")
+    led = k(C4, R3, 1.2, "Ledger")
+    atr = k(11.45, R3, 1.1, "Actuator")
+    sig = k(C2, R4, W2, "Signer")
+    val = k(C4, R4, 1.2, "Validator")
+
+    # row 1 associations
+    y = R1 - 0.21
+    line([(C1 + W1, y), (C2, y)]);            lab((C1 + W1 + C2) / 2, y + 0.13, "rates ▸")
+    line([(C2 + W2, y), (C3, y)]);            lab((C2 + W2 + C3) / 2, y + 0.13, "◂ acts on")
+    line([(C3 + W3, y), (C4, y)]);            lab((C3 + W3 + C4) / 2, y + 0.13, "◂ governs")
+    line([(C5 + W5 / 2, aut[1]), (C5 + W5 / 2, 4.45)]);   lab(C5 + W5 / 2 + 0.08, 4.72, "signs ▾", ha="left")
+    yp = 4.45 - 0.21
+    line([(C4 + W4, yp), (C5, yp)]);          lab((C4 + W4 + C5) / 2, yp + 0.13, "◂ encodes")
+    # row 2 associations
+    y = R2 - 0.21
+    line([(C1 + W1, y), (C2, y)]);            lab((C1 + W1 + C2) / 2, y + 0.13, "submits ▸")
+    line([(C2 + W2, y), (C3, y)]);            lab((C2 + W2 + C3) / 2, y + 0.13, "◂ checks")
+    line([(C3 + W3, y), (C4, y)]);            lab((C3 + W3 + C4) / 2, y + 0.13, "issues ▸")
+    line([(C4 + W4, y), (C5, y)]);            lab((C4 + W4 + C5) / 2, y + 0.13, "◂ reads")
+    # a proposal names an asset and an action class
+    line([(C2 + 0.6, R2), (C2 + 0.6, ast[1])]);           lab(C2 + 0.68, 3.95, "names ▴", ha="left")
+    line([(C2 + W2 - 0.25, R2), (C2 + W2 - 0.25, 3.72), (C3 + 0.5, 3.72), (C3 + 0.5, act[1])])
+    lab(C3 + 0.58, 4.05, "names ▴", ha="left")
+    # an enforcement component evaluates the policy version
+    line([(C3 + W3 - 0.3, R2), (C3 + W3 - 0.3, 3.5), (C5 + W5 / 2, 3.5), (C5 + W5 / 2, pol[1])])
+    lab(9.6, 3.62, "evaluates ▸")
+    # dispatch drives the actuator
+    line([(12.0, dis[1]), (12.0, R3)]);       lab(11.92, 2.36, "drives ▾", ha="right")
+    # the operator signs an approval for a proposal, and the signer checks the approval
+    y = R3 - 0.28
+    line([(C1 + W1, y), (C2, y)]);            lab((C1 + W1 + C2) / 2, y + 0.13, "signs ▸")
+    line([(C2 + 0.6, R3), (C2 + 0.6, pro[1])]);           lab(C2 + 0.68, 2.2, "for ▴", ha="left")
+    line([(C2 + 0.6, apr[1]), (C2 + 0.6, R4)]);           lab(C2 + 0.68, 1.24, "checks ▴", ha="left")
+    # generalisation: the site policy engine and the ledger are enforcement components
+    yj, xs_, xl = 2.2, C3 + W3 / 2, C4 + 0.6
+    line([(xs_, R3), (xs_, enf[1] - 0.22)])
+    line([(xs_, yj), (xl, yj), (xl, R3)])
+    ax.add_patch(Polygon([(xs_, enf[1]), (xs_ - 0.13, enf[1] - 0.22), (xs_ + 0.13, enf[1] - 0.22)], closed=True,
                          fc="white", ec=INK, lw=0.8, zorder=3))
-    # composition: ledger - validators
-    yc = 1.25 - 0.21
-    d = 0.11
-    ax.add_patch(Polygon([(9.75, yc), (9.75 + d * 1.4, yc + d), (9.75 + d * 2.8, yc), (9.75 + d * 1.4, yc - d)],
-                         closed=True, fc=INK, ec=INK, lw=0.8, zorder=3))
-    ax.add_line(Line2D([9.75 + d * 2.8, 10.95], [yc, yc], color=INK, lw=0.8, zorder=1))
-    ax.text(10.5, yc + 0.22, "$n \\geq 3f+1$", fontsize=6, ha="center", va="center")
+    # composition: the ledger consists of validators
+    d = 0.1
+    ax.add_patch(Polygon([(xl, led[1]), (xl + d, led[1] - d * 1.4), (xl, led[1] - d * 2.8),
+                          (xl - d, led[1] - d * 1.4)], closed=True, fc=INK, ec=INK, lw=0.8, zorder=3))
+    line([(xl, led[1] - d * 2.8), (xl, R4)])
+    ax.text(xl + 0.72, R4 - 0.21, "$n \\geq 3f+1$", fontsize=5.8, ha="left", va="center")
+    # the signer submits requests to the ledger
+    ys = R4 - 0.21
+    line([(C2 + W2, ys), (7.6, ys), (7.6, R3 - 0.21), (C4, R3 - 0.21)])
+    lab(6.05, ys + 0.13, "submits requests to ▸")
+    # dispatch escalates to the operator
+    line([(11.1, dis[1]), (11.1, 0.2), (C1 + W1 / 2, 0.2), (C1 + W1 / 2, opr[1])])
+    lab(6.05, 0.32, "◂ escalates to")
     # legend
-    ax.add_patch(Rectangle((0.15, 0.35), 0.32, 0.22, fc=SHADE, ec="none"))
-    ax.text(0.57, 0.46, "attribute that the scheme adds", fontsize=6.4, va="center")
+    ax.add_patch(Rectangle((0.08, 4.0), 0.3, 0.2, fc=SHADE, ec="none"))
+    ax.text(0.46, 4.1, "field that the\nscheme adds", fontsize=5.8, va="center", linespacing=1.05)
     fig.savefig("fig-model.pdf")
     plt.close(fig)
 
 
-# ---------------------------------------------------------------- Figure: two enforcement paths
+# ---------------------------------------------------------------- Figure: enforcement process (BPMN)
+def _flow(ax, pts, ls="-", lw=0.8):
+    """Orthogonal sequence flow through the points, with an arrowhead at the last one."""
+    xs, ys = zip(*pts[:-1]) if len(pts) > 2 else ((), ())
+    if len(pts) > 2:
+        ax.add_line(Line2D(xs, ys, color=INK, lw=lw, linestyle=ls, zorder=3, solid_capstyle="butt"))
+    arrow(ax, pts[-2], pts[-1], lw=lw, ls=ls, ms=6)
+
+
+def _event(ax, x, y, kind="start", r=0.15):
+    ax.add_patch(Circle((x, y), r, fc="white", ec=INK, lw=2.0 if kind == "end" else 0.8, zorder=5))
+    if kind == "timer":
+        ax.add_patch(Circle((x, y), r * 0.7, fc="white", ec=INK, lw=0.6, zorder=6))
+        ax.add_line(Line2D([x, x], [y, y + r * 0.5], color=INK, lw=0.6, zorder=7))
+        ax.add_line(Line2D([x, x + r * 0.42], [y, y], color=INK, lw=0.6, zorder=7))
+
+
+def _gateway(ax, x, y, r=0.23):
+    ax.add_patch(Polygon([(x - r, y), (x, y + r), (x + r, y), (x, y - r)], closed=True, fc="white", ec=INK,
+                         lw=0.8, zorder=4))
+    q = r * 0.38
+    ax.add_line(Line2D([x - q, x + q], [y - q, y + q], color=INK, lw=0.9, zorder=5))
+    ax.add_line(Line2D([x - q, x + q], [y + q, y - q], color=INK, lw=0.9, zorder=5))
+
+
 def fig_paths():
-    fig, ax = canvas(W, 2.55, 12.6, 5.1)
+    """The enforcement process in BPMN: one lane per component, one timer for the deadline-miss responses."""
+    fig, ax = canvas(W, 3.0, 12.6, 6.0)
     LOCAL, LEDGER = "#e6eef9", "#fbeee6"
-    box(ax, 0.1, 2.25, 1.1, 0.7, "Agent", round_=True)
-    box(ax, 2.1, 2.0, 1.45, 1.2, "Placement\nrule", round_=True)
-    arrow(ax, (1.2, 2.6), (2.1, 2.6))
-    ax.text(1.65, 2.74, "proposal", fontsize=6.2, ha="center")
-    ax.text(2.82, 1.72, "deadline $d$,\nthreshold $T$", fontsize=6.2, ha="center", va="top", color=GREY)
-    # refused
-    arrow(ax, (2.82, 3.2), (2.82, 3.85), ls=(0, (3, 2)), lw=0.7)
-    ax.text(2.82, 3.92, "no deadline:\nrefused", fontsize=6.2, ha="center", va="bottom")
-    # local path panel
-    box(ax, 4.6, 3.3, 4.55, 1.65, fc=LOCAL, ec="#3b6fb5", round_=True, zorder=1)
-    ax.text(4.75, 4.74, "Local path", fontsize=7, fontweight="bold", va="center")
-    box(ax, 5.0, 3.52, 3.75, 0.9, "Site policy engine\nsigned, registered policy version", round_=True, fs=7)
-    # ledger path panel
-    box(ax, 4.6, 0.15, 4.55, 2.2, fc=LEDGER, ec="#c8643c", round_=True, zorder=1)
-    ax.text(4.75, 2.14, "Ledger path", fontsize=7, fontweight="bold", va="center")
-    ax.text(6.87, 1.8, "every validator evaluates the policy", fontsize=6.3, ha="center", va="center")
-    for i, lab in enumerate(["$V_1$", "$V_2$", "…", "$V_n$"]):
-        x = 4.95 + i * 1.0
-        if lab == "…":
-            ax.text(x + 0.38, 1.18, lab, ha="center", va="center", fontsize=8)
-        else:
-            box(ax, x, 0.85, 0.76, 0.66, lab, round_=True, fs=7.3)
-    ax.text(6.87, 0.5, "a block commits with the verdict\nthat $2f+1$ validators computed", fontsize=6.3,
-            ha="center", va="center", linespacing=1.1)
-    # rule -> paths
-    arrow(ax, (3.55, 2.95), (4.6, 4.0), rad=-0.18)
-    ax.text(3.78, 3.72, "$d < T$", fontsize=6.6, ha="center")
-    arrow(ax, (3.55, 2.25), (4.6, 1.25), rad=0.18)
-    ax.text(3.78, 1.38, "$d \\geq T$", fontsize=6.6, ha="center")
-    # dispatch, actuator, operator
-    box(ax, 10.0, 2.15, 1.25, 0.9, "Dispatch", round_=True)
-    box(ax, 11.6, 2.25, 0.95, 0.7, "Actuator", round_=True, fs=6.8)
-    arrow(ax, (11.25, 2.6), (11.6, 2.6))
-    arrow(ax, (9.15, 4.0), (10.35, 3.05), rad=-0.2)
-    ax.text(10.05, 3.82, "verdict", fontsize=6.2, ha="left")
-    arrow(ax, (9.15, 1.25), (10.35, 2.15), rad=0.2)
-    ax.text(9.32, 0.98, "committed record,\nread from $2f+1$\nvalidators", fontsize=6.2, ha="left", va="top", linespacing=1.1)
-    box(ax, 11.25, 0.2, 1.3, 0.7, "Operator", round_=True, fs=7)
-    arrow(ax, (10.9, 2.15), (11.75, 0.9), ls=(0, (3, 2)), lw=0.7, rad=-0.1)
-    ax.text(11.62, 1.52, "no verdict\nafter 15 s", fontsize=6.2, ha="left", va="center", linespacing=1.1)
+    lanes = [("Agent", "white", 0.95), ("Site engine", LOCAL, 0.9), ("Signer", LEDGER, 0.9),
+             ("Validators", LEDGER, 0.95), ("Dispatch", "white", 1.25), ("Operator", "white", 0.9)]
+    X0, X1, y = 0.5, 12.5, 5.93
+    mid, top, bot = {}, {}, {}
+    for name, fc, h in lanes:
+        y -= h
+        ax.add_patch(Rectangle((X0, y), X1 - X0, h, fc=fc, ec=INK, lw=0.7, zorder=0))
+        ax.add_patch(Rectangle((0.1, y), X0 - 0.1, h, fc="white", ec=INK, lw=0.7, zorder=0))
+        ax.text((0.1 + X0) / 2, y + h / 2, name, rotation=90, ha="center", va="center", fontsize=5.7)
+        mid[name], top[name], bot[name] = y + h / 2, y + h, y
+    th = 0.58                                   # task height
+
+    def task(x, yc, w, text):
+        box(ax, x, yc - th / 2, w, th, text, round_=True, fs=6.2, zorder=4)
+
+    def note(x, yy, text, ha="left", va="center"):
+        ax.text(x, yy, text, fontsize=5.5, color=GREY, ha=ha, va=va, zorder=6, linespacing=1.05)
+
+    def lab(x, yy, text, ha="center", va="center"):
+        ax.text(x, yy, text, fontsize=5.9, ha=ha, va=va, zorder=6, linespacing=1.05)
+
+    A = mid["Agent"] - 0.1
+    E, S, V, O = mid["Site engine"], mid["Signer"], mid["Validators"], mid["Operator"]
+    D = bot["Dispatch"] + 0.45
+    # agent lane: detect, propose, placement gateway
+    _event(ax, 0.85, A)
+    task(1.2, A, 1.7, "Detect an attack,\npropose an action")
+    _flow(ax, [(1.0, A), (1.2, A)])
+    _gateway(ax, 3.3, A)
+    _flow(ax, [(2.9, A), (3.07, A)])
+    lab(3.85, A - 0.3, "placement of the action class", ha="left")
+    note(6.33, A - 0.3, "AR-03")
+    # no placement: refused
+    yr = A + 0.36
+    _event(ax, 12.2, yr, "end", r=0.11)
+    _flow(ax, [(3.3, A + 0.23), (3.3, yr), (12.09, yr)])
+    lab(3.62, yr - 0.13, "no deadline, no placement: refused", ha="left", va="center")
+    note(6.65, yr - 0.13, "AR-13")
+    # local path
+    task(4.0, E, 1.8, "Decide on\nthe proposal")
+    _flow(ax, [(3.53, A), (3.75, A), (3.75, E), (4.0, E)])
+    lab(3.66, E - 0.2, "$d<T$")
+    note(5.9, E - 0.15, "AR-04 to AR-07, AR-15, AR-20")
+    ax.text(X1 - 0.1, top["Site engine"] - 0.14, "local path", fontsize=5.9, style="italic", ha="right", va="center")
+    # ledger path
+    task(4.0, S, 1.8, "Check approvals,\nsubmit the request")
+    _flow(ax, [(3.3, A - 0.23), (3.3, S), (4.0, S)])
+    lab(3.38, S + 0.14, "$d\\geq T$", ha="left")
+    _flow(ax, [(4.5, E - th / 2), (4.5, S + th / 2)], ls=(0, (3, 2)), lw=0.7)
+    lab(4.58, E - th / 2 - 0.08, "policy version", ha="left")
+    note(5.9, S - 0.15, "AR-08")
+    ax.text(X1 - 0.1, top["Signer"] - 0.14, "ledger path", fontsize=5.9, style="italic", ha="right", va="center")
+    task(6.2, V, 2.75, "Evaluate the policy, commit the\nverdict of $2f+1$ validators")
+    _flow(ax, [(5.8, S), (7.5, S), (7.5, V + th / 2)])
+    note(6.2, V - th / 2 - 0.1, "AR-09 to AR-12, AR-18, AR-19")
+    # dispatch: await the verdict, then execute, refuse or escalate
+    task(8.8, D, 1.45, "Await\nthe verdict")
+    _flow(ax, [(8.95, V), (9.4, V), (9.4, D + th / 2)])
+    _flow(ax, [(5.8, E), (9.95, E), (9.95, D + th / 2)])
+    lab(7.6, E + 0.12, "verdict")
+    note(8.72, D, "AR-16,\nAR-17", ha="right")
+    _gateway(ax, 10.72, D)
+    _flow(ax, [(10.25, D), (10.49, D)])
+    task(11.2, D, 0.75, "Execute")
+    _flow(ax, [(10.95, D), (11.2, D)])
+    lab(10.8, D + 0.38, "allow", ha="left")
+    _event(ax, 12.2, D, "end", r=0.11)
+    _flow(ax, [(11.95, D), (12.09, D)])
+    yd = D + 0.58
+    _event(ax, 12.2, yd, "end", r=0.11)
+    _flow(ax, [(10.72, D + 0.23), (10.72, yd), (12.09, yd)])
+    lab(11.45, yd + 0.11, "deny: refused")
+    # deadline-miss responses: timer on the wait, escalation to the operator
+    _event(ax, 9.0, D - th / 2, "timer", r=0.14)
+    task(10.0, O, 1.85, "Approve or refuse\nthe proposal")
+    _flow(ax, [(9.0, D - th / 2 - 0.14), (9.0, O), (10.0, O)])
+    lab(8.88, O + 0.1, "no verdict within 1 s (local path)\nor 15 s (ledger path)", ha="right")
+    note(8.88, O - 0.27, "AR-22", ha="right")
+    _flow(ax, [(10.72, D - 0.23), (10.72, O + th / 2)])
+    lab(10.8, bot["Dispatch"] + 0.08, "escalate", ha="left")
+    _event(ax, 12.2, O, "end", r=0.11)
+    _flow(ax, [(11.85, O), (12.09, O)])
     fig.savefig("fig-paths.pdf")
     plt.close(fig)
 
