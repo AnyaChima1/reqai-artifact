@@ -68,9 +68,9 @@ decision with its reference verdict, outcome and latency). The grid ran on
 one host and on seven cloud hosts, with one validator on each cloud host.
 
 - Table 1 (the 23 requirements, their sources and checks):
-  `docs/reqai-authority-requirements.md`. The table gives each statement
-  in one sentence with a component as its actor. The file gives the full
-  text of the same requirements, under the same numbers.
+  `docs/reqai-authority-requirements.md`. Each requirement in the file
+  opens with its statement from the table. The line marked "Detail" then
+  gives the full text, with the manifest keys and conditions behind it.
 - RQ1, grid check (3000 inputs) and the 26 component tests:
   `evidence/ws18/r2/e3/e3_reqai_a4cf671.json`. The file also holds an
   outage test (50 of 50 escalated), which the paper does not report.
