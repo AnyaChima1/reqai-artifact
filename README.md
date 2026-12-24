@@ -125,7 +125,8 @@ These runs use the same frozen system. Only the harness was extended, with
   not the work of a human second reader. `requirements.md` is the wording
   before 21 December 2026, so the results refer to that wording and not to
   the current `docs/reqai-authority-requirements.md`. The text settles 52
-  cases, and 42 of them match. Each remaining case has a note.
+  cases, and 42 of them match. The `summary` field lists the ids of the ten
+  cases that differ and of the six that the text does not settle.
 - `evidence/ws18/r2/conformance/placement.json`: the placement rule at eight
   deadline values, and 14 site configurations at the start of the signer,
   dispatch and the action graph.
