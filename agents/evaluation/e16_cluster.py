@@ -24,7 +24,9 @@ hosts the site's ledger.
 
 Supplementary runs (PLAN.md change log 2026-12-10): --jobs names a JSON
 list of {"cell": [strategy, n, k, mode], "workload", "runs", "decisions",
-"pace_ms", "site_host"}. With site_host the validators run on nodes
+"pace_ms", "site_host", "first_run", "sample_host"}. first_run numbers the
+runs from there (a repeat on new instances); sample_host records the site
+host's CPU use beside each run (host_sampler.py). With site_host the validators run on nodes
 1..n and node 0 runs only the site (signer, dispatch, OPA, driver), so
 launch n+1 instances.
 
@@ -202,17 +204,20 @@ def start_chain(c: Cluster, cell: tuple, run: int, slow_s: float, site_host: boo
 
 
 def run_cell(c: Cluster, cell: tuple, runs: int, decisions: int, slow_s: float, workload: str = "standard",
-             pace_ms: float = 0.0, site_host: bool = False) -> None:
+             pace_ms: float = 0.0, site_host: bool = False, first_run: int = 0, sample_host: bool = False) -> None:
     strategy, n, k, mode = cell
     name = cell_name(*cell, workload, site_host)
     v0 = 1 if site_host else 0
     extra = f"--workload {workload} --pace-ms {pace_ms}" + (" --site-host" if site_host else "")
-    for r in range(runs):
+    for r in range(first_run, first_run + runs):
         if c.ssh(0, f"test -f ~/e16out/{name}/run_{r}.json && echo yes || true", check=False).strip():
             continue
         attach = start_chain(c, cell, r, slow_s, site_host)
         (c.out / "attach.json").write_text(json.dumps(attach))
         c.scp_to(0, str(c.out / "attach.json"), "attach.json")
+        if sample_host:
+            c.ssh(0, f"nohup nice -n 19 {PY} ~/daaisa/agents/evaluation/host_sampler.py ~/logs/host_{name}_r{r}.jsonl "
+                     f"{decisions * pace_ms / 1000.0 + 60:.0f} > /dev/null 2>&1 < /dev/null &")
         c.ssh(0, f"cd ~/daaisa && PATH=$HOME:$PATH DAAISA_OPA_BIN=$HOME/opa DAAISA_SITE=reqai-substation "
                  f"{PY} -m agents.evaluation.e16_bft_authority run --attach ~/attach.json "
                  f"--strategy {strategy} --n {n} --faulty {k} --mode {mode} --run {r} --decisions {decisions} "
@@ -251,7 +256,8 @@ def main() -> int:
         for j in jobs:
             cell, wl, sh = tuple(j["cell"]), j.get("workload", "standard"), bool(j.get("site_host"))
             print("cell", cell_name(*cell, wl, sh), flush=True)
-            run_cell(c, cell, j["runs"], j["decisions"], a.slow_s, wl, float(j.get("pace_ms", 0.0)), sh)
+            run_cell(c, cell, j["runs"], j["decisions"], a.slow_s, wl, float(j.get("pace_ms", 0.0)), sh,
+                     int(j.get("first_run", 0)), bool(j.get("sample_host")))
     finally:
         # results and logs back, whatever happened
         (out / "e16").mkdir(exist_ok=True)

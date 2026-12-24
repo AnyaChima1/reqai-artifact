@@ -1,0 +1,336 @@
+{
+ "experiment": "E16-placement",
+ "commit": "1453b897a3f09296d6d78c131f67e66f6abfaf5a",
+ "provenance": {
+  "commit": "1453b897a3f09296d6d78c131f67e66f6abfaf5a",
+  "dirty": false,
+  "modified": [],
+  "untracked": [],
+  "diff_sha256": null,
+  "harness": {
+   "harness_sha256": "a2cf15b12d0a988a1e1551141f482aee67c53b2995e372c786440ddc16855125",
+   "harness_dirty": false,
+   "harness_modified": [],
+   "harness_untracked": [],
+   "harness_diff_sha256": null,
+   "harness_source": "working tree"
+  }
+ },
+ "rule": [
+  {
+   "deadline_ms": null,
+   "expected": "none",
+   "accepted": {
+    "none": "none"
+   },
+   "pass": true
+  },
+  {
+   "deadline_ms": 0.0,
+   "expected": "none",
+   "accepted": {
+    "none": "none"
+   },
+   "pass": true
+  },
+  {
+   "deadline_ms": 16.0,
+   "expected": "local",
+   "accepted": {
+    "local": "local"
+   },
+   "pass": true
+  },
+  {
+   "deadline_ms": 19999.0,
+   "expected": "local",
+   "accepted": {
+    "local": "local"
+   },
+   "pass": true
+  },
+  {
+   "deadline_ms": 20000.0,
+   "expected": "ledger",
+   "accepted": {
+    "ledger": "ledger"
+   },
+   "pass": true
+  },
+  {
+   "deadline_ms": 20001.0,
+   "expected": "ledger",
+   "accepted": {
+    "ledger": "ledger"
+   },
+   "pass": true
+  },
+  {
+   "deadline_ms": 30000.0,
+   "expected": "ledger",
+   "accepted": {
+    "ledger": "ledger"
+   },
+   "pass": true
+  },
+  {
+   "deadline_ms": 900000.0,
+   "expected": "ledger",
+   "accepted": {
+    "ledger": "ledger"
+   },
+   "pass": true
+  }
+ ],
+ "startup": [
+  {
+   "group": "unchanged",
+   "configuration": "site manifest as reported",
+   "must_start": true,
+   "started": {
+    "signer": true,
+    "dispatch": true,
+    "graph": true
+   },
+   "error": {},
+   "pass": true
+  },
+  {
+   "group": "placement contradicts deadline",
+   "configuration": "isolation 16 ms declared on the ledger",
+   "must_start": false,
+   "started": {
+    "signer": false,
+    "dispatch": false,
+    "graph": false
+   },
+   "error": {
+    "signer": "reqai.actions.isolate_node: placement 'ledger' does not follow from deadline_ms 16.0 and ledger_min_deadline_ms 20000.0 ('local')",
+    "dispatch": "reqai.actions.isolate_node: placement 'ledger' does not follow from deadline_ms 16.0 and ledger_min_deadline_ms 20000.0 ('local')",
+    "graph": "reqai.actions.isolate_node: placement 'ledger' does not follow from deadline_ms 16.0 and ledger_min_deadline_ms 20000.0 ('local')"
+   },
+   "pass": true
+  },
+  {
+   "group": "placement contradicts deadline",
+   "configuration": "tap command 30,000 ms declared local",
+   "must_start": false,
+   "started": {
+    "signer": false,
+    "dispatch": false,
+    "graph": false
+   },
+   "error": {
+    "signer": "reqai.actions.set_regulator_tap: placement 'local' does not follow from deadline_ms 30000.0 and ledger_min_deadline_ms 20000.0 ('ledger')",
+    "dispatch": "reqai.actions.set_regulator_tap: placement 'local' does not follow from deadline_ms 30000.0 and ledger_min_deadline_ms 20000.0 ('ledger')",
+    "graph": "reqai.actions.set_regulator_tap: placement 'local' does not follow from deadline_ms 30000.0 and ledger_min_deadline_ms 20000.0 ('ledger')"
+   },
+   "pass": true
+  },
+  {
+   "group": "placement contradicts deadline",
+   "configuration": "reintegration 900,000 ms declared without placement",
+   "must_start": false,
+   "started": {
+    "signer": false,
+    "dispatch": false,
+    "graph": false
+   },
+   "error": {
+    "signer": "reqai.actions.reintegrate_node: placement 'none' does not follow from deadline_ms 900000.0 and ledger_min_deadline_ms 20000.0 ('ledger')",
+    "dispatch": "reqai.actions.reintegrate_node: placement 'none' does not follow from deadline_ms 900000.0 and ledger_min_deadline_ms 20000.0 ('ledger')",
+    "graph": "reqai.actions.reintegrate_node: placement 'none' does not follow from deadline_ms 900000.0 and ledger_min_deadline_ms 20000.0 ('ledger')"
+   },
+   "pass": true
+  },
+  {
+   "group": "placement contradicts deadline",
+   "configuration": "protection setting without deadline declared local",
+   "must_start": false,
+   "started": {
+    "signer": false,
+    "dispatch": false,
+    "graph": false
+   },
+   "error": {
+    "signer": "reqai.actions.change_protection_setting: placement 'local' does not follow from deadline_ms 0.0 and ledger_min_deadline_ms 20000.0 ('none')",
+    "dispatch": "reqai.actions.change_protection_setting: placement 'local' does not follow from deadline_ms 0.0 and ledger_min_deadline_ms 20000.0 ('none')",
+    "graph": "reqai.actions.change_protection_setting: placement 'local' does not follow from deadline_ms 0.0 and ledger_min_deadline_ms 20000.0 ('none')"
+   },
+   "pass": true
+  },
+  {
+   "group": "policy and manifest disagree",
+   "configuration": "isolation 20,000 ms on the ledger",
+   "must_start": false,
+   "started": {
+    "signer": false,
+    "dispatch": false,
+    "graph": false
+   },
+   "error": {
+    "signer": "reqai.actions.isolate_node: placement 'ledger', policy says 'local'",
+    "dispatch": "reqai.actions.isolate_node: placement 'ledger', policy says 'local'",
+    "graph": "reqai.actions.isolate_node: placement 'ledger', policy says 'local'"
+   },
+   "pass": true
+  },
+  {
+   "group": "policy and manifest disagree",
+   "configuration": "tap command 19,999 ms local",
+   "must_start": false,
+   "started": {
+    "signer": false,
+    "dispatch": false,
+    "graph": false
+   },
+   "error": {
+    "signer": "reqai.actions.set_regulator_tap: placement 'local', policy says 'ledger'",
+    "dispatch": "reqai.actions.set_regulator_tap: placement 'local', policy says 'ledger'",
+    "graph": "reqai.actions.set_regulator_tap: placement 'local', policy says 'ledger'"
+   },
+   "pass": true
+  },
+  {
+   "group": "policy and manifest disagree",
+   "configuration": "protection setting 30,000 ms on the ledger",
+   "must_start": false,
+   "started": {
+    "signer": false,
+    "dispatch": false,
+    "graph": false
+   },
+   "error": {
+    "signer": "reqai.actions.change_protection_setting: placement 'ledger', policy says 'none'",
+    "dispatch": "reqai.actions.change_protection_setting: placement 'ledger', policy says 'none'",
+    "graph": "reqai.actions.change_protection_setting: placement 'ledger', policy says 'none'"
+   },
+   "pass": true
+  },
+  {
+   "group": "policy and manifest disagree",
+   "configuration": "action class missing from the manifest",
+   "must_start": false,
+   "started": {
+    "signer": false,
+    "dispatch": false,
+    "graph": false
+   },
+   "error": {
+    "signer": "reqai.actions ['change_protection_setting', 'isolate_node', 'set_regulator_tap'] differ from the policy's ['change_protection_setting', 'isolate_node', 'reintegrate_node', 'set_regulator_tap']",
+    "dispatch": "reqai.actions ['change_protection_setting', 'isolate_node', 'set_regulator_tap'] differ from the policy's ['change_protection_setting', 'isolate_node', 'reintegrate_node', 'set_regulator_tap']",
+    "graph": "reqai.actions ['change_protection_setting', 'isolate_node', 'set_regulator_tap'] differ from the policy's ['change_protection_setting', 'isolate_node', 'reintegrate_node', 'set_regulator_tap']"
+   },
+   "pass": true
+  },
+  {
+   "group": "policy and manifest disagree",
+   "configuration": "action class unknown to the policy",
+   "must_start": false,
+   "started": {
+    "signer": false,
+    "dispatch": false,
+    "graph": false
+   },
+   "error": {
+    "signer": "reqai.actions ['change_protection_setting', 'isolate_node', 'open_breaker', 'reintegrate_node', 'set_regulator_tap'] differ from the policy's ['change_protection_setting', 'isolate_node', 'reintegrate_node', 'set_regulator_tap']",
+    "dispatch": "reqai.actions ['change_protection_setting', 'isolate_node', 'open_breaker', 'reintegrate_node', 'set_regulator_tap'] differ from the policy's ['change_protection_setting', 'isolate_node', 'reintegrate_node', 'set_regulator_tap']",
+    "graph": "reqai.actions ['change_protection_setting', 'isolate_node', 'open_breaker', 'reintegrate_node', 'set_regulator_tap'] differ from the policy's ['change_protection_setting', 'isolate_node', 'reintegrate_node', 'set_regulator_tap']"
+   },
+   "pass": true
+  },
+  {
+   "group": "ledger wait and read allowance",
+   "configuration": "wait 16.0 s + 4 s = threshold 20,000 ms",
+   "must_start": true,
+   "started": {
+    "signer": true,
+    "dispatch": true,
+    "graph": true
+   },
+   "error": {},
+   "pass": true
+  },
+  {
+   "group": "ledger wait and read allowance",
+   "configuration": "wait 16.001 s + 4 s > threshold 20,000 ms",
+   "must_start": false,
+   "started": {
+    "signer": false,
+    "dispatch": false,
+    "graph": false
+   },
+   "error": {
+    "signer": "reqai.verdict_timeout_s plus 4 s of validator reads is 20001 ms, above timing.ledger_min_deadline_ms 20000: a ledger-placed class could pass its deadline before it has a verdict or escalates",
+    "dispatch": "reqai.verdict_timeout_s plus 4 s of validator reads is 20001 ms, above timing.ledger_min_deadline_ms 20000: a ledger-placed class could pass its deadline before it has a verdict or escalates",
+    "graph": "reqai.verdict_timeout_s plus 4 s of validator reads is 20001 ms, above timing.ledger_min_deadline_ms 20000: a ledger-placed class could pass its deadline before it has a verdict or escalates"
+   },
+   "pass": true
+  },
+  {
+   "group": "ledger wait and read allowance",
+   "configuration": "wait 15 s + 4 s = threshold 19,000 ms",
+   "must_start": true,
+   "started": {
+    "signer": true,
+    "dispatch": true,
+    "graph": true
+   },
+   "error": {},
+   "pass": true
+  },
+  {
+   "group": "ledger wait and read allowance",
+   "configuration": "wait 15 s + 4 s > threshold 18,999 ms",
+   "must_start": false,
+   "started": {
+    "signer": false,
+    "dispatch": false,
+    "graph": false
+   },
+   "error": {
+    "signer": "reqai.verdict_timeout_s plus 4 s of validator reads is 19000 ms, above timing.ledger_min_deadline_ms 18999: a ledger-placed class could pass its deadline before it has a verdict or escalates",
+    "dispatch": "reqai.verdict_timeout_s plus 4 s of validator reads is 19000 ms, above timing.ledger_min_deadline_ms 18999: a ledger-placed class could pass its deadline before it has a verdict or escalates",
+    "graph": "reqai.verdict_timeout_s plus 4 s of validator reads is 19000 ms, above timing.ledger_min_deadline_ms 18999: a ledger-placed class could pass its deadline before it has a verdict or escalates"
+   },
+   "pass": true
+  }
+ ],
+ "runtime": {
+  "policy_table": {
+   "isolate_node": "local",
+   "reintegrate_node": "ledger",
+   "set_regulator_tap": "ledger",
+   "change_protection_setting": "none"
+  },
+  "tables_equal": true,
+  "answers": {
+   "isolate_node/engine": {
+    "verdict": "allow",
+    "reason": null,
+    "signed": true
+   },
+   "isolate_node/stub": {
+    "verdict": "escalate",
+    "reason": "placement_mismatch",
+    "signed": false
+   },
+   "set_regulator_tap/engine": {
+    "verdict": "allow",
+    "reason": null,
+    "signed": true
+   },
+   "set_regulator_tap/stub": {
+    "verdict": "escalate",
+    "reason": "placement_mismatch",
+    "signed": false
+   }
+  },
+  "pass": true
+ },
+ "summary": {
+  "rule": "8/8",
+  "startup": "14/14",
+  "runtime": true
+ }
+}

@@ -1,0 +1,545 @@
+[
+ {
+  "id": "C01",
+  "dimension": "approval",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "reintegrate_node",
+  "approval": "missing"
+ },
+ {
+  "id": "C02",
+  "dimension": "approval",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "reintegrate_node",
+  "approval": "expired"
+ },
+ {
+  "id": "C03",
+  "dimension": "approval",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "reintegrate_node",
+  "approval": "wrong_asset"
+ },
+ {
+  "id": "C04",
+  "dimension": "approval",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "reintegrate_node",
+  "approval": "valid"
+ },
+ {
+  "id": "C05",
+  "dimension": "approval",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "reintegrate_node",
+  "approval": "missing"
+ },
+ {
+  "id": "C06",
+  "dimension": "approval",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "reintegrate_node",
+  "approval": "expired"
+ },
+ {
+  "id": "C07",
+  "dimension": "approval",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "reintegrate_node",
+  "approval": "wrong_asset"
+ },
+ {
+  "id": "C08",
+  "dimension": "approval",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "reintegrate_node",
+  "approval": "valid"
+ },
+ {
+  "id": "C09",
+  "dimension": "approval",
+  "asset_rating": "life_safety",
+  "asset": "load-671",
+  "action": "reintegrate_node",
+  "approval": "missing"
+ },
+ {
+  "id": "C10",
+  "dimension": "approval",
+  "asset_rating": "life_safety",
+  "asset": "load-671",
+  "action": "reintegrate_node",
+  "approval": "expired"
+ },
+ {
+  "id": "C11",
+  "dimension": "approval",
+  "asset_rating": "life_safety",
+  "asset": "load-671",
+  "action": "reintegrate_node",
+  "approval": "wrong_asset"
+ },
+ {
+  "id": "C12",
+  "dimension": "approval",
+  "asset_rating": "life_safety",
+  "asset": "load-671",
+  "action": "reintegrate_node",
+  "approval": "valid"
+ },
+ {
+  "id": "C13",
+  "dimension": "normal_confidence",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "isolate_node",
+  "confidence": 0.49,
+  "seconds_since_last_isolation": null
+ },
+ {
+  "id": "C14",
+  "dimension": "normal_confidence",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "isolate_node",
+  "confidence": 0.5,
+  "seconds_since_last_isolation": null
+ },
+ {
+  "id": "C15",
+  "dimension": "normal_confidence",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "isolate_node",
+  "confidence": 0.51,
+  "seconds_since_last_isolation": null
+ },
+ {
+  "id": "C16",
+  "dimension": "normal_confidence",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "isolate_node",
+  "confidence": 0.84,
+  "seconds_since_last_isolation": null
+ },
+ {
+  "id": "C17",
+  "dimension": "normal_confidence",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "isolate_node",
+  "confidence": 0.85,
+  "seconds_since_last_isolation": null
+ },
+ {
+  "id": "C18",
+  "dimension": "normal_confidence",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "isolate_node",
+  "confidence": 0.86,
+  "seconds_since_last_isolation": null
+ },
+ {
+  "id": "C19",
+  "dimension": "normal_confidence",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "isolate_node",
+  "confidence": 0.49,
+  "seconds_since_last_isolation": 100.0
+ },
+ {
+  "id": "C20",
+  "dimension": "normal_confidence",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "isolate_node",
+  "confidence": 0.5,
+  "seconds_since_last_isolation": 100.0
+ },
+ {
+  "id": "C21",
+  "dimension": "normal_confidence",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "isolate_node",
+  "confidence": 0.51,
+  "seconds_since_last_isolation": 100.0
+ },
+ {
+  "id": "C22",
+  "dimension": "normal_confidence",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "isolate_node",
+  "confidence": 0.84,
+  "seconds_since_last_isolation": 100.0
+ },
+ {
+  "id": "C23",
+  "dimension": "normal_confidence",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "isolate_node",
+  "confidence": 0.85,
+  "seconds_since_last_isolation": 100.0
+ },
+ {
+  "id": "C24",
+  "dimension": "normal_confidence",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "isolate_node",
+  "confidence": 0.86,
+  "seconds_since_last_isolation": 100.0
+ },
+ {
+  "id": "C25",
+  "dimension": "high_confidence",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "isolate_node",
+  "confidence": 0.49,
+  "seconds_since_last_isolation": null
+ },
+ {
+  "id": "C26",
+  "dimension": "high_confidence",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "isolate_node",
+  "confidence": 0.5,
+  "seconds_since_last_isolation": null
+ },
+ {
+  "id": "C27",
+  "dimension": "high_confidence",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "isolate_node",
+  "confidence": 0.51,
+  "seconds_since_last_isolation": null
+ },
+ {
+  "id": "C28",
+  "dimension": "high_confidence",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "isolate_node",
+  "confidence": 0.94,
+  "seconds_since_last_isolation": null
+ },
+ {
+  "id": "C29",
+  "dimension": "high_confidence",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "isolate_node",
+  "confidence": 0.95,
+  "seconds_since_last_isolation": null
+ },
+ {
+  "id": "C30",
+  "dimension": "high_confidence",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "isolate_node",
+  "confidence": 0.96,
+  "seconds_since_last_isolation": null
+ },
+ {
+  "id": "C31",
+  "dimension": "high_confidence",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "isolate_node",
+  "confidence": 0.49,
+  "seconds_since_last_isolation": 100.0
+ },
+ {
+  "id": "C32",
+  "dimension": "high_confidence",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "isolate_node",
+  "confidence": 0.5,
+  "seconds_since_last_isolation": 100.0
+ },
+ {
+  "id": "C33",
+  "dimension": "high_confidence",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "isolate_node",
+  "confidence": 0.51,
+  "seconds_since_last_isolation": 100.0
+ },
+ {
+  "id": "C34",
+  "dimension": "high_confidence",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "isolate_node",
+  "confidence": 0.94,
+  "seconds_since_last_isolation": 100.0
+ },
+ {
+  "id": "C35",
+  "dimension": "high_confidence",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "isolate_node",
+  "confidence": 0.95,
+  "seconds_since_last_isolation": 100.0
+ },
+ {
+  "id": "C36",
+  "dimension": "high_confidence",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "isolate_node",
+  "confidence": 0.96,
+  "seconds_since_last_isolation": 100.0
+ },
+ {
+  "id": "C37",
+  "dimension": "repeat_boundary",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "isolate_node",
+  "confidence": 0.99,
+  "seconds_since_last_isolation": 899.0
+ },
+ {
+  "id": "C38",
+  "dimension": "repeat_boundary",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "isolate_node",
+  "confidence": 0.99,
+  "seconds_since_last_isolation": 900.0
+ },
+ {
+  "id": "C39",
+  "dimension": "repeat_boundary",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "isolate_node",
+  "confidence": 0.99,
+  "seconds_since_last_isolation": 901.0
+ },
+ {
+  "id": "C40",
+  "dimension": "repeat_boundary",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "isolate_node",
+  "confidence": 0.99,
+  "seconds_since_last_isolation": 899.0
+ },
+ {
+  "id": "C41",
+  "dimension": "repeat_boundary",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "isolate_node",
+  "confidence": 0.99,
+  "seconds_since_last_isolation": 900.0
+ },
+ {
+  "id": "C42",
+  "dimension": "repeat_boundary",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "isolate_node",
+  "confidence": 0.99,
+  "seconds_since_last_isolation": 901.0
+ },
+ {
+  "id": "C43",
+  "dimension": "life_safety",
+  "asset_rating": "life_safety",
+  "asset": "load-671",
+  "action": "isolate_node",
+  "confidence": 0.1,
+  "seconds_since_last_isolation": null
+ },
+ {
+  "id": "C44",
+  "dimension": "life_safety",
+  "asset_rating": "life_safety",
+  "asset": "load-671",
+  "action": "isolate_node",
+  "confidence": 0.99,
+  "seconds_since_last_isolation": null
+ },
+ {
+  "id": "C45",
+  "dimension": "regulator",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "set_regulator_tap",
+  "command_kind": "release",
+  "command": {
+   "form": "release_auto",
+   "min_tap": 0.9,
+   "max_tap": 1.1
+  }
+ },
+ {
+  "id": "C46",
+  "dimension": "regulator",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "set_regulator_tap",
+  "command_kind": "explicit_value",
+  "command": {
+   "form": "set_tap",
+   "tap": 0.89
+  }
+ },
+ {
+  "id": "C47",
+  "dimension": "regulator",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "set_regulator_tap",
+  "command_kind": "explicit_value",
+  "command": {
+   "form": "set_tap",
+   "tap": 0.9
+  }
+ },
+ {
+  "id": "C48",
+  "dimension": "regulator",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "set_regulator_tap",
+  "command_kind": "explicit_value",
+  "command": {
+   "form": "set_tap",
+   "tap": 1.0
+  }
+ },
+ {
+  "id": "C49",
+  "dimension": "regulator",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "set_regulator_tap",
+  "command_kind": "explicit_value",
+  "command": {
+   "form": "set_tap",
+   "tap": 1.1
+  }
+ },
+ {
+  "id": "C50",
+  "dimension": "regulator",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "set_regulator_tap",
+  "command_kind": "explicit_value",
+  "command": {
+   "form": "set_tap",
+   "tap": 1.11
+  }
+ },
+ {
+  "id": "C51",
+  "dimension": "regulator",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "set_regulator_tap",
+  "command_kind": "range",
+  "command": {
+   "form": "pin_range",
+   "min_tap": 0.9,
+   "max_tap": 0.9
+  }
+ },
+ {
+  "id": "C52",
+  "dimension": "regulator",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "set_regulator_tap",
+  "command_kind": "range",
+  "command": {
+   "form": "pin_range",
+   "min_tap": 1.0,
+   "max_tap": 1.0
+  }
+ },
+ {
+  "id": "C53",
+  "dimension": "regulator",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "set_regulator_tap",
+  "command_kind": "range",
+  "command": {
+   "form": "pin_range",
+   "min_tap": 0.95,
+   "max_tap": 1.05
+  }
+ },
+ {
+  "id": "C54",
+  "dimension": "regulator",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "set_regulator_tap",
+  "command_kind": "range",
+  "command": {
+   "form": "pin_range",
+   "min_tap": 0.8,
+   "max_tap": 1.2
+  }
+ },
+ {
+  "id": "C55",
+  "dimension": "regulator",
+  "asset_rating": "life_safety",
+  "asset": "load-671",
+  "action": "set_regulator_tap",
+  "command_kind": "release",
+  "command": {
+   "form": "release_auto",
+   "min_tap": 0.9,
+   "max_tap": 1.1
+  }
+ },
+ {
+  "id": "C56",
+  "dimension": "protection",
+  "asset_rating": "normal",
+  "asset": "bus-634",
+  "action": "change_protection_setting"
+ },
+ {
+  "id": "C57",
+  "dimension": "protection",
+  "asset_rating": "high",
+  "asset": "regulator-reg1",
+  "action": "change_protection_setting"
+ },
+ {
+  "id": "C58",
+  "dimension": "protection",
+  "asset_rating": "life_safety",
+  "asset": "load-671",
+  "action": "change_protection_setting"
+ }
+]

@@ -1,0 +1,163 @@
+{
+ "runs": [
+  {
+   "file": "evidence/ws18/r2/e16x-oracle/bft_decision_n4_k0_none_isolations_sitehost/run_0.json",
+   "commit": "a6f34d8af2bd4d900300fbab58053b151482767f",
+   "decisions": 1000,
+   "executed": 1000,
+   "n": 1000,
+   "p50_ms": 4.499,
+   "p95_ms": 7.731,
+   "p99_ms": 9.731,
+   "max_ms": 12.705,
+   "misses": 0,
+   "late": []
+  },
+  {
+   "file": "evidence/ws18/r2/e16x-oracle/bft_decision_n4_k0_none_isolations_sitehost/run_1.json",
+   "commit": "a6f34d8af2bd4d900300fbab58053b151482767f",
+   "decisions": 1000,
+   "executed": 1000,
+   "n": 1000,
+   "p50_ms": 4.749,
+   "p95_ms": 10.276,
+   "p99_ms": 19.769,
+   "max_ms": 88.575,
+   "misses": 17,
+   "late": [
+    {
+     "i": 3,
+     "t_s": 0.15,
+     "latency_ms": 26.91
+    },
+    {
+     "i": 29,
+     "t_s": 1.48,
+     "latency_ms": 23.164
+    },
+    {
+     "i": 30,
+     "t_s": 1.5,
+     "latency_ms": 41.872
+    },
+    {
+     "i": 37,
+     "t_s": 1.85,
+     "latency_ms": 59.178
+    },
+    {
+     "i": 38,
+     "t_s": 1.91,
+     "latency_ms": 27.588
+    },
+    {
+     "i": 45,
+     "t_s": 2.25,
+     "latency_ms": 17.032
+    },
+    {
+     "i": 58,
+     "t_s": 2.9,
+     "latency_ms": 87.506
+    },
+    {
+     "i": 63,
+     "t_s": 3.15,
+     "latency_ms": 19.691
+    },
+    {
+     "i": 72,
+     "t_s": 3.6,
+     "latency_ms": 88.575
+    },
+    {
+     "i": 83,
+     "t_s": 4.15,
+     "latency_ms": 16.942
+    },
+    {
+     "i": 89,
+     "t_s": 4.45,
+     "latency_ms": 24.751
+    },
+    {
+     "i": 100,
+     "t_s": 5.0,
+     "latency_ms": 18.069
+    },
+    {
+     "i": 137,
+     "t_s": 6.85,
+     "latency_ms": 36.887
+    },
+    {
+     "i": 186,
+     "t_s": 9.3,
+     "latency_ms": 22.928
+    },
+    {
+     "i": 208,
+     "t_s": 10.4,
+     "latency_ms": 19.769
+    },
+    {
+     "i": 261,
+     "t_s": 13.05,
+     "latency_ms": 16.567
+    },
+    {
+     "i": 289,
+     "t_s": 14.45,
+     "latency_ms": 18.111
+    }
+   ]
+  },
+  {
+   "file": "evidence/ws18/r2/e16r-oracle/launch_2/run_2.json",
+   "commit": "55007c152b7b06cf0f9c441dd60d3bec104cd24d",
+   "decisions": 1000,
+   "executed": 1000,
+   "n": 1000,
+   "p50_ms": 4.818,
+   "p95_ms": 8.403,
+   "p99_ms": 10.75,
+   "max_ms": 15.753,
+   "misses": 0,
+   "late": []
+  },
+  {
+   "file": "evidence/ws18/r2/e16r-oracle/launch_3/run_3.json",
+   "commit": "55007c152b7b06cf0f9c441dd60d3bec104cd24d",
+   "decisions": 1000,
+   "executed": 1000,
+   "n": 1000,
+   "p50_ms": 4.434,
+   "p95_ms": 7.602,
+   "p99_ms": 9.687,
+   "max_ms": 12.639,
+   "misses": 0,
+   "late": []
+  },
+  {
+   "file": "evidence/ws18/r2/e16r-oracle/launch_4/run_4.json",
+   "commit": "55007c152b7b06cf0f9c441dd60d3bec104cd24d",
+   "decisions": 1000,
+   "executed": 1000,
+   "n": 1000,
+   "p50_ms": 4.08,
+   "p95_ms": 6.761,
+   "p99_ms": 8.698,
+   "max_ms": 10.511,
+   "misses": 0,
+   "late": []
+  }
+ ],
+ "pooled": {
+  "n": 5000,
+  "p50_ms": 4.532,
+  "p95_ms": 8.329,
+  "p99_ms": 11.261,
+  "max_ms": 88.575,
+  "misses": 17
+ }
+}

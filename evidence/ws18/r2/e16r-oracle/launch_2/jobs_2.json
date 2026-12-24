@@ -1,0 +1,1 @@
+[{"cell": ["bft_decision", 4, 0, "none"], "workload": "isolations", "runs": 1, "first_run": 2, "decisions": 1000, "pace_ms": 50, "site_host": true, "sample_host": true}]

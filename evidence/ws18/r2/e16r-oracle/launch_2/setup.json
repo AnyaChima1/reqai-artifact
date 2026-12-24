@@ -1,0 +1,16 @@
+{
+ "versions": [
+  "0.38.12\n0.38.12"
+ ],
+ "opa": "Version: 1.18.1",
+ "commit": "55007c152b7b06cf0f9c441dd60d3bec104cd24d",
+ "rtt_from_node0": {
+  "1": "rtt min/avg/max/mdev = 32.488/79.223/159.973/43.574 ms",
+  "2": "rtt min/avg/max/mdev = 36.014/83.612/163.077/42.922 ms",
+  "3": "rtt min/avg/max/mdev = 23.282/63.212/101.781/27.252 ms",
+  "4": "rtt min/avg/max/mdev = 30.069/70.170/114.391/29.059 ms"
+ },
+ "netem": "delay 30ms 20ms distribution normal",
+ "cometbft_sha256": "70e68db8fd322b875f753764db6abbcaa143f0fec1c25cd6d805cf938a7afa1f",
+ "cometbft_faults_sha256": "120880a6d39606c8a88926c1656d73508b4e34f1c766afb809d0256e3f728ba7"
+}

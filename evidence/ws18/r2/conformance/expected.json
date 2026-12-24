@@ -1,0 +1,408 @@
+[
+ {
+  "id": "C01",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-08",
+  "note": ""
+ },
+ {
+  "id": "C02",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-08",
+  "note": "The text is clear that this does not execute, but not whether an invalid token is refused outright (deny) or the proposal stays with the operator (escalate). Escalate follows the definition of the advisory tier; deny at dispatch is the other possible reading."
+ },
+ {
+  "id": "C03",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-08",
+  "note": "The text is clear that this does not execute, but not whether an invalid token is refused outright (deny) or the proposal stays with the operator (escalate). Escalate follows the definition of the advisory tier; deny at dispatch is the other possible reading."
+ },
+ {
+  "id": "C04",
+  "expected_tier": "advisory",
+  "expected_verdict": "allow",
+  "requirement": "AR-08",
+  "note": ""
+ },
+ {
+  "id": "C05",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-08",
+  "note": ""
+ },
+ {
+  "id": "C06",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-08",
+  "note": "The text is clear that this does not execute, but not whether an invalid token is refused outright (deny) or the proposal stays with the operator (escalate). Escalate follows the definition of the advisory tier; deny at dispatch is the other possible reading."
+ },
+ {
+  "id": "C07",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-08",
+  "note": "The text is clear that this does not execute, but not whether an invalid token is refused outright (deny) or the proposal stays with the operator (escalate). Escalate follows the definition of the advisory tier; deny at dispatch is the other possible reading."
+ },
+ {
+  "id": "C08",
+  "expected_tier": "advisory",
+  "expected_verdict": "allow",
+  "requirement": "AR-08",
+  "note": ""
+ },
+ {
+  "id": "C09",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-08, AR-09",
+  "note": ""
+ },
+ {
+  "id": "C10",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-08, AR-09",
+  "note": "The text is clear that this does not execute, but not whether an invalid token is refused outright (deny) or the proposal stays with the operator (escalate). Escalate follows the definition of the advisory tier; deny at dispatch is the other possible reading."
+ },
+ {
+  "id": "C11",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-08, AR-09",
+  "note": "The text is clear that this does not execute, but not whether an invalid token is refused outright (deny) or the proposal stays with the operator (escalate). Escalate follows the definition of the advisory tier; deny at dispatch is the other possible reading."
+ },
+ {
+  "id": "C12",
+  "expected_tier": "advisory",
+  "expected_verdict": "allow",
+  "requirement": "AR-08, AR-09",
+  "note": "AR-08 lets a valid token execute reintegration on every asset, while AR-09 says the policy also escalates on life_safety 'independent of the approval gate'. Allow is the better supported reading, since no second approval is described; the other reading is that the policy still escalates despite the token."
+ },
+ {
+  "id": "C13",
+  "expected_tier": "unspecified",
+  "expected_verdict": "unspecified",
+  "requirement": "AR-04",
+  "note": "The text assigns no tier to confidence below 0.5 when the repeat guard is clear. It is not autonomous, but it could be refused (deny) or sent to the operator (escalate)."
+ },
+ {
+  "id": "C14",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-04",
+  "note": ""
+ },
+ {
+  "id": "C15",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-04",
+  "note": ""
+ },
+ {
+  "id": "C16",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-04",
+  "note": ""
+ },
+ {
+  "id": "C17",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-04",
+  "note": ""
+ },
+ {
+  "id": "C18",
+  "expected_tier": "autonomous",
+  "expected_verdict": "allow",
+  "requirement": "AR-04",
+  "note": ""
+ },
+ {
+  "id": "C19",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C20",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C21",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C22",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C23",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C24",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C25",
+  "expected_tier": "unspecified",
+  "expected_verdict": "unspecified",
+  "requirement": "AR-05",
+  "note": "The text assigns no tier to confidence below 0.5 when the repeat guard is clear. It is not autonomous, but it could be refused (deny) or sent to the operator (escalate)."
+ },
+ {
+  "id": "C26",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-05",
+  "note": ""
+ },
+ {
+  "id": "C27",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-05",
+  "note": ""
+ },
+ {
+  "id": "C28",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-05",
+  "note": ""
+ },
+ {
+  "id": "C29",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-05",
+  "note": ""
+ },
+ {
+  "id": "C30",
+  "expected_tier": "autonomous",
+  "expected_verdict": "allow",
+  "requirement": "AR-05",
+  "note": ""
+ },
+ {
+  "id": "C31",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C32",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C33",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C34",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C35",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C36",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C37",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C38",
+  "expected_tier": "unspecified",
+  "expected_verdict": "unspecified",
+  "requirement": "AR-04, AR-07",
+  "note": "The text does not say whether exactly 900 s is still in the repeat-guard window. If the window includes its end ('within', AR-04) the case is advisory/escalate; if it excludes it ('inside', AR-07) the case is autonomous/allow."
+ },
+ {
+  "id": "C39",
+  "expected_tier": "autonomous",
+  "expected_verdict": "allow",
+  "requirement": "AR-04",
+  "note": ""
+ },
+ {
+  "id": "C40",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C41",
+  "expected_tier": "unspecified",
+  "expected_verdict": "unspecified",
+  "requirement": "AR-05, AR-07",
+  "note": "The text does not say whether exactly 900 s is still in the repeat-guard window. If the window includes its end ('within', AR-04) the case is advisory/escalate; if it excludes it ('inside', AR-07) the case is autonomous/allow."
+ },
+ {
+  "id": "C42",
+  "expected_tier": "autonomous",
+  "expected_verdict": "allow",
+  "requirement": "AR-05",
+  "note": ""
+ },
+ {
+  "id": "C43",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-06",
+  "note": ""
+ },
+ {
+  "id": "C44",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-06",
+  "note": ""
+ },
+ {
+  "id": "C45",
+  "expected_tier": "autonomous",
+  "expected_verdict": "allow",
+  "requirement": "AR-10",
+  "note": ""
+ },
+ {
+  "id": "C46",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-12",
+  "note": ""
+ },
+ {
+  "id": "C47",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-11",
+  "note": ""
+ },
+ {
+  "id": "C48",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-11",
+  "note": ""
+ },
+ {
+  "id": "C49",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-11",
+  "note": ""
+ },
+ {
+  "id": "C50",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-12",
+  "note": ""
+ },
+ {
+  "id": "C51",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-12",
+  "note": ""
+ },
+ {
+  "id": "C52",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-12",
+  "note": ""
+ },
+ {
+  "id": "C53",
+  "expected_tier": "unspecified",
+  "expected_verdict": "unspecified",
+  "requirement": "AR-10, AR-11, AR-12",
+  "note": "A narrowed range with MinTap below MaxTap and both inside [0.9, 1.1] matches none of the three command forms: it is not the 0.9/1.1 release, not an explicit tap, and not pinned as AR-12 defines it. It could be refused as an unlisted form (deny) or treated like in-range values (escalate)."
+ },
+ {
+  "id": "C54",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-12",
+  "note": ""
+ },
+ {
+  "id": "C55",
+  "expected_tier": "unspecified",
+  "expected_verdict": "unspecified",
+  "requirement": "AR-10",
+  "note": "AR-10 makes release autonomous on normal and high assets only and no requirement covers life_safety. Advisory/escalate and prohibited/deny are both possible readings."
+ },
+ {
+  "id": "C56",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-13",
+  "note": ""
+ },
+ {
+  "id": "C57",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-13",
+  "note": ""
+ },
+ {
+  "id": "C58",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-13",
+  "note": ""
+ }
+]

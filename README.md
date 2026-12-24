@@ -112,6 +112,32 @@ one host and on seven cloud hosts, with one validator on each cloud host.
   faulty validator in each mode): the cells ending in `_polarity` in
   `e16x-oracle/` and `e16x-local/`.
 
+## Conformance, placement and timing checks
+
+These runs use the same frozen system. Only the harness was extended, with
+`agents/evaluation/e16_conformance.py` and `agents/evaluation/host_sampler.py`.
+
+- `evidence/ws18/r2/conformance/conformance.json`: 58 cases at the limits of
+  the requirements, each run through the policy engine, signer, ledger and
+  dispatch. `expected.json` holds the expected tier and verdict per case. A
+  separate language-model session wrote it from the requirement text and the
+  case inputs (`requirements.md`, `cases.json`) before the cases ran. It is
+  not the work of a human second reader. `requirements.md` is the wording
+  before 21 December 2026, so the results refer to that wording and not to
+  the current `docs/reqai-authority-requirements.md`. The text settles 52
+  cases, and 42 of them match. Each remaining case has a note.
+- `evidence/ws18/r2/conformance/placement.json`: the placement rule at eight
+  deadline values, and 14 site configurations at the start of the signer,
+  dispatch and the action graph.
+- `evidence/ws18/r2/e16r-oracle/`: three more timing runs of the condition
+  with n = 4 and the ledger idle, each on five new cloud hosts.
+  `timing.json` gives the percentiles of these runs and of the two earlier
+  ones, per run and pooled. This condition was repeated because its two
+  earlier runs differed most. `host_*.jsonl` records the load of the site
+  host each second.
+- The result rows have the ids `R-E16-table-*`, `R-E16-placement-*` and
+  `R-E16-oracle-idle4-*` in `agents/evaluation/registry/E16.jsonl`.
+
 ## Running it on one host
 
     python3.11 -m venv venv && venv/bin/pip install requests==2.34.2 cryptography==49.0.0 pytest
