@@ -1,0 +1,18 @@
+{
+ "manifest_hash": "fffa20df9387c119de5b6ba29f86653cf7c83e283e89caa7e2af0dc69545fc3f",
+ "chain_id": "chain-Xp5qLU",
+ "faults": {},
+ "log": "logs/cmt_bft_decision_n4_k0_none_r2.log",
+ "validator_hosts": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "rejected_proposals": [
+  0,
+  0,
+  0,
+  0
+ ]
+}

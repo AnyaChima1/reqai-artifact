@@ -1,0 +1,25 @@
+bft_decision_n4_k0_none_isolations_sitehost 0 R2 9.731 R3 {'n': 1000, 'executed': 1000, 'p50': 4.706, 'p99': 10.615, 'maximum': 19.085, 'late': 1} in flight 0 background 0
+bft_decision_n4_k0_none_isolations_sitehost 1 R2 19.769 R3 {'n': 1000, 'executed': 1000, 'p50': 4.692, 'p99': 9.744, 'maximum': 13.262, 'late': 0} in flight 0 background 0
+bft_decision_n4_k0_none_isolations_loaded_sitehost 0 R2 9.963 R3 {'n': 1000, 'executed': 1000, 'p50': 4.801, 'p99': 10.436, 'maximum': 14.817, 'late': 0} in flight 1000 background 27
+bft_decision_n4_k0_none_isolations_loaded_sitehost 1 R2 10.006 R3 {'n': 1000, 'executed': 1000, 'p50': 4.855, 'p99': 10.406, 'maximum': 13.378, 'late': 0} in flight 1000 background 28
+bft_decision_n7_k0_none_isolations_sitehost 0 R2 9.159 R3 {'n': 1000, 'executed': 1000, 'p50': 4.73, 'p99': 10.069, 'maximum': 13.428, 'late': 0} in flight 0 background 0
+bft_decision_n7_k0_none_isolations_sitehost 1 R2 9.61 R3 {'n': 1000, 'executed': 1000, 'p50': 4.745, 'p99': 9.791, 'maximum': 10.789, 'late': 0} in flight 0 background 0
+bft_decision_n7_k0_none_isolations_loaded_sitehost 0 R2 10.252 R3 {'n': 1000, 'executed': 1000, 'p50': 5.104, 'p99': 11.142, 'maximum': 12.543, 'late': 0} in flight 1000 background 24
+bft_decision_n7_k0_none_isolations_loaded_sitehost 1 R2 10.629 R3 {'n': 1000, 'executed': 1000, 'p50': 5.0, 'p99': 11.53, 'maximum': 15.872, 'late': 0} in flight 1000 background 25
+bft_decision_n4_k0_site_passthrough_isolations_sitehost 0 R2 14.373 R3 {'n': 1000, 'executed': 1000, 'p50': 6.828, 'p99': 13.732, 'maximum': 19.279, 'late': 2} in flight 0 background 0
+bft_decision_n4_k0_site_passthrough_isolations_sitehost 1 R2 13.73 R3 {'n': 1000, 'executed': 1000, 'p50': 6.814, 'p99': 14.189, 'maximum': 21.917, 'late': 3} in flight 0 background 0
+wrong_allow {('approval_token_missing', False): 36}
+wrong_deny {('approval_token_missing', False): 36}
+silent {('approval_token_missing', False): 36}
+slow {('approval_token_missing', False): 36}
+bft_decision_n4_k0_none_isolations_sitehost 2 R2 10.75 R3 {'n': 1000, 'executed': 1000, 'p50': 4.431, 'p99': 8.76, 'maximum': 10.319, 'late': 0} in flight 0 background 0
+bft_decision_n4_k0_none_isolations_sitehost 3 R2 9.687 R3 {'n': 1000, 'executed': 1000, 'p50': 4.488, 'p99': 8.943, 'maximum': 11.298, 'late': 0} in flight 0 background 0
+bft_decision_n4_k0_none_isolations_sitehost 4 R2 8.698 R3 {'n': 1000, 'executed': 1000, 'p50': 4.31, 'p99': 8.836, 'maximum': 10.761, 'late': 0} in flight 0 background 0
+pooled bft_decision_n4_k0_none_isolations_sitehost {'n': 5000, 'executed': 5000, 'p50': 4.538, 'p99': 9.526, 'maximum': 19.085, 'late': 1}
+pooled bft_decision_n4_k0_none_isolations_loaded_sitehost {'n': 2000, 'executed': 2000, 'p50': 4.829, 'p99': 10.436, 'maximum': 14.817, 'late': 0}
+pooled bft_decision_n7_k0_none_isolations_sitehost {'n': 2000, 'executed': 2000, 'p50': 4.737, 'p99': 9.826, 'maximum': 13.428, 'late': 0}
+pooled bft_decision_n7_k0_none_isolations_loaded_sitehost {'n': 2000, 'executed': 2000, 'p50': 5.047, 'p99': 11.364, 'maximum': 15.872, 'late': 0}
+pooled bft_decision_n4_k0_site_passthrough_isolations_sitehost {'n': 2000, 'executed': 2000, 'p50': 6.818, 'p99': 14.053, 'maximum': 21.917, 'late': 5}
+runs meeting 16ms p99 10 /10 + 3 /3
+late 6 of 13000
+denied before ledger 144

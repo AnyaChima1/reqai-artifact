@@ -1,0 +1,24 @@
+{
+ "manifest_hash": "508c694aabc741cf0b27fdae5b8ea1da5387fc605a163dc9bf7ad4438f8590e4",
+ "chain_id": "chain-cIlIxh",
+ "faults": {},
+ "log": "logs/cmt_bft_decision_n7_k0_none_r0.log",
+ "validator_hosts": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "rejected_proposals": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

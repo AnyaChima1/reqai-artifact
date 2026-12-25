@@ -1,0 +1,64 @@
+{"t": 1798159406.1, "cpu": {"user": 6, "nice": 0, "system": 6, "idle": 187, "iowait": 0, "irq": 0, "softirq": 0, "steal": 0}, "wait_us": 6394.0, "top": [["python3", 4], ["python3", 2], ["systemd", 1]]}
+{"t": 1798159407.106, "cpu": {"user": 21, "nice": 1, "system": 4, "idle": 175, "iowait": 0, "irq": 0, "softirq": 0, "steal": 1}, "wait_us": 5508.0, "top": [["python3", 20], ["opa", 4]]}
+{"t": 1798159408.112, "cpu": {"user": 0, "nice": 0, "system": 1, "idle": 199, "iowait": 0, "irq": 0, "softirq": 0, "steal": 0}, "wait_us": 153.0, "top": [["python3", 1]]}
+{"t": 1798159409.117, "cpu": {"user": 0, "nice": 1, "system": 0, "idle": 201, "iowait": 0, "irq": 0, "softirq": 0, "steal": 0}, "wait_us": 95.0, "top": [["python3", 1]]}
+{"t": 1798159410.124, "cpu": {"user": 12, "nice": 0, "system": 1, "idle": 186, "iowait": 1, "irq": 0, "softirq": 0, "steal": 0}, "wait_us": 13840.0, "top": [["opa", 8], ["python3", 6], ["python3", 1], ["kworker/0:1-events", 1]]}
+{"t": 1798159411.129, "cpu": {"user": 10, "nice": 1, "system": 1, "idle": 188, "iowait": 0, "irq": 0, "softirq": 0, "steal": 0}, "wait_us": 9824.0, "top": [["opa", 6], ["python3", 3]]}
+{"t": 1798159412.135, "cpu": {"user": 18, "nice": 0, "system": 2, "idle": 179, "iowait": 0, "irq": 0, "softirq": 1, "steal": 1}, "wait_us": 30711.0, "top": [["opa", 14], ["python3", 7], ["python3", 1], ["gomon", 1]]}
+{"t": 1798159413.141, "cpu": {"user": 17, "nice": 1, "system": 3, "idle": 179, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 36832.0, "top": [["opa", 14], ["python3", 6], ["kworker/1:1-events", 1]]}
+{"t": 1798159414.148, "cpu": {"user": 23, "nice": 0, "system": 3, "idle": 172, "iowait": 0, "irq": 0, "softirq": 0, "steal": 1}, "wait_us": 41850.0, "top": [["opa", 15], ["python3", 13], ["python3", 1]]}
+{"t": 1798159415.154, "cpu": {"user": 26, "nice": 0, "system": 6, "idle": 167, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 54745.0, "top": [["opa", 17], ["python3", 15], ["rcu_sched", 1], ["python3", 1]]}
+{"t": 1798159416.16, "cpu": {"user": 26, "nice": 1, "system": 5, "idle": 167, "iowait": 0, "irq": 0, "softirq": 2, "steal": 1}, "wait_us": 52524.0, "top": [["opa", 17], ["python3", 15]]}
+{"t": 1798159417.165, "cpu": {"user": 25, "nice": 0, "system": 5, "idle": 168, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 54813.0, "top": [["opa", 16], ["python3", 15]]}
+{"t": 1798159418.171, "cpu": {"user": 25, "nice": 0, "system": 5, "idle": 167, "iowait": 0, "irq": 0, "softirq": 1, "steal": 1}, "wait_us": 46220.0, "top": [["opa", 16], ["python3", 14], ["python3", 2], ["kworker/0:1-events", 1]]}
+{"t": 1798159419.176, "cpu": {"user": 26, "nice": 1, "system": 4, "idle": 168, "iowait": 0, "irq": 0, "softirq": 2, "steal": 1}, "wait_us": 53096.0, "top": [["opa", 17], ["python3", 15]]}
+{"t": 1798159420.182, "cpu": {"user": 27, "nice": 0, "system": 7, "idle": 165, "iowait": 0, "irq": 0, "softirq": 0, "steal": 0}, "wait_us": 53052.0, "top": [["opa", 17], ["python3", 16]]}
+{"t": 1798159421.188, "cpu": {"user": 27, "nice": 0, "system": 4, "idle": 168, "iowait": 0, "irq": 0, "softirq": 2, "steal": 1}, "wait_us": 53560.0, "top": [["opa", 15], ["python3", 14], ["python3", 1], ["kworker/0:1-events", 1]]}
+{"t": 1798159422.195, "cpu": {"user": 25, "nice": 1, "system": 5, "idle": 168, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 52982.0, "top": [["opa", 17], ["python3", 15]]}
+{"t": 1798159423.203, "cpu": {"user": 26, "nice": 0, "system": 5, "idle": 168, "iowait": 0, "irq": 0, "softirq": 1, "steal": 1}, "wait_us": 55189.0, "top": [["opa", 17], ["python3", 15], ["python3", 2]]}
+{"t": 1798159424.21, "cpu": {"user": 26, "nice": 0, "system": 4, "idle": 168, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 53416.0, "top": [["opa", 16], ["python3", 15]]}
+{"t": 1798159425.216, "cpu": {"user": 27, "nice": 1, "system": 6, "idle": 167, "iowait": 0, "irq": 0, "softirq": 1, "steal": 1}, "wait_us": 45071.0, "top": [["python3", 16], ["opa", 16]]}
+{"t": 1798159426.221, "cpu": {"user": 25, "nice": 0, "system": 6, "idle": 167, "iowait": 0, "irq": 0, "softirq": 0, "steal": 0}, "wait_us": 51758.0, "top": [["opa", 17], ["python3", 14], ["runcommand", 1], ["rcu_sched", 1], ["python3", 1]]}
+{"t": 1798159427.227, "cpu": {"user": 25, "nice": 1, "system": 6, "idle": 168, "iowait": 0, "irq": 0, "softirq": 2, "steal": 1}, "wait_us": 53198.0, "top": [["python3", 16], ["opa", 16]]}
+{"t": 1798159428.236, "cpu": {"user": 26, "nice": 0, "system": 4, "idle": 167, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 56848.0, "top": [["opa", 17], ["python3", 15], ["python3", 1]]}
+{"t": 1798159429.245, "cpu": {"user": 27, "nice": 0, "system": 5, "idle": 169, "iowait": 0, "irq": 0, "softirq": 0, "steal": 1}, "wait_us": 49260.0, "top": [["python3", 16], ["opa", 16], ["python3", 1]]}
+{"t": 1798159430.251, "cpu": {"user": 26, "nice": 1, "system": 4, "idle": 167, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 50871.0, "top": [["opa", 16], ["python3", 15]]}
+{"t": 1798159431.257, "cpu": {"user": 26, "nice": 0, "system": 5, "idle": 168, "iowait": 0, "irq": 0, "softirq": 1, "steal": 1}, "wait_us": 57023.0, "top": [["opa", 17], ["python3", 15], ["python3", 1]]}
+{"t": 1798159432.267, "cpu": {"user": 26, "nice": 1, "system": 6, "idle": 168, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 59443.0, "top": [["python3", 16], ["opa", 16], ["python3", 1], ["kworker/0:1-events", 1]]}
+{"t": 1798159433.273, "cpu": {"user": 26, "nice": 0, "system": 5, "idle": 168, "iowait": 0, "irq": 0, "softirq": 1, "steal": 1}, "wait_us": 52814.0, "top": [["opa", 17], ["python3", 15], ["kworker/1:1-events", 1]]}
+{"t": 1798159434.279, "cpu": {"user": 26, "nice": 0, "system": 5, "idle": 166, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 54473.0, "top": [["opa", 16], ["python3", 15], ["python3", 1]]}
+{"t": 1798159435.285, "cpu": {"user": 26, "nice": 1, "system": 5, "idle": 167, "iowait": 0, "irq": 0, "softirq": 1, "steal": 1}, "wait_us": 51901.0, "top": [["opa", 17], ["python3", 16]]}
+{"t": 1798159436.29, "cpu": {"user": 27, "nice": 0, "system": 4, "idle": 168, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 49189.0, "top": [["opa", 17], ["python3", 15], ["rcu_sched", 1]]}
+{"t": 1798159437.297, "cpu": {"user": 26, "nice": 0, "system": 4, "idle": 167, "iowait": 0, "irq": 0, "softirq": 1, "steal": 1}, "wait_us": 46261.0, "top": [["python3", 16], ["opa", 16], ["python3", 2]]}
+{"t": 1798159438.303, "cpu": {"user": 27, "nice": 1, "system": 5, "idle": 167, "iowait": 0, "irq": 0, "softirq": 0, "steal": 0}, "wait_us": 56585.0, "top": [["opa", 17], ["python3", 15]]}
+{"t": 1798159439.308, "cpu": {"user": 27, "nice": 0, "system": 4, "idle": 167, "iowait": 0, "irq": 0, "softirq": 1, "steal": 1}, "wait_us": 49853.0, "top": [["opa", 17], ["python3", 15]]}
+{"t": 1798159440.314, "cpu": {"user": 25, "nice": 0, "system": 4, "idle": 168, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 56454.0, "top": [["opa", 17], ["python3", 15], ["python3", 1], ["kworker/0:1-events", 1]]}
+{"t": 1798159441.32, "cpu": {"user": 26, "nice": 1, "system": 5, "idle": 167, "iowait": 0, "irq": 0, "softirq": 1, "steal": 1}, "wait_us": 52521.0, "top": [["python3", 16], ["opa", 16], ["python3", 1]]}
+{"t": 1798159442.325, "cpu": {"user": 25, "nice": 0, "system": 5, "idle": 168, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 52775.0, "top": [["opa", 15], ["python3", 14], ["python3", 1]]}
+{"t": 1798159443.331, "cpu": {"user": 25, "nice": 0, "system": 4, "idle": 168, "iowait": 0, "irq": 0, "softirq": 1, "steal": 1}, "wait_us": 51276.0, "top": [["opa", 16], ["python3", 15]]}
+{"t": 1798159444.336, "cpu": {"user": 27, "nice": 1, "system": 4, "idle": 168, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 54462.0, "top": [["opa", 16], ["python3", 15]]}
+{"t": 1798159445.343, "cpu": {"user": 25, "nice": 0, "system": 6, "idle": 168, "iowait": 0, "irq": 0, "softirq": 0, "steal": 1}, "wait_us": 62410.0, "top": [["opa", 17], ["python3", 16], ["python3", 1], ["kworker/0:1-events", 1]]}
+{"t": 1798159446.349, "cpu": {"user": 27, "nice": 1, "system": 4, "idle": 167, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 55987.0, "top": [["opa", 17], ["python3", 15]]}
+{"t": 1798159447.354, "cpu": {"user": 26, "nice": 0, "system": 6, "idle": 167, "iowait": 0, "irq": 0, "softirq": 1, "steal": 1}, "wait_us": 52146.0, "top": [["opa", 16], ["python3", 15], ["rcu_sched", 1], ["python3", 1]]}
+{"t": 1798159448.36, "cpu": {"user": 26, "nice": 1, "system": 5, "idle": 168, "iowait": 0, "irq": 0, "softirq": 0, "steal": 0}, "wait_us": 53514.0, "top": [["python3", 16], ["opa", 16], ["python3", 1]]}
+{"t": 1798159449.366, "cpu": {"user": 26, "nice": 0, "system": 3, "idle": 168, "iowait": 0, "irq": 0, "softirq": 1, "steal": 1}, "wait_us": 52459.0, "top": [["opa", 16], ["python3", 14]]}
+{"t": 1798159450.371, "cpu": {"user": 25, "nice": 0, "system": 6, "idle": 168, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 47571.0, "top": [["opa", 17], ["python3", 16], ["python3", 1]]}
+{"t": 1798159451.377, "cpu": {"user": 26, "nice": 0, "system": 6, "idle": 167, "iowait": 0, "irq": 0, "softirq": 1, "steal": 1}, "wait_us": 52631.0, "top": [["opa", 16], ["python3", 15], ["kworker/0:1-events", 1]]}
+{"t": 1798159452.382, "cpu": {"user": 24, "nice": 1, "system": 5, "idle": 168, "iowait": 0, "irq": 0, "softirq": 2, "steal": 0}, "wait_us": 57958.0, "top": [["opa", 16], ["python3", 15], ["python3", 1]]}
+{"t": 1798159453.388, "cpu": {"user": 26, "nice": 0, "system": 5, "idle": 168, "iowait": 0, "irq": 0, "softirq": 1, "steal": 1}, "wait_us": 50009.0, "top": [["opa", 16], ["python3", 15], ["kworker/1:1-events", 1]]}
+{"t": 1798159454.394, "cpu": {"user": 24, "nice": 0, "system": 6, "idle": 169, "iowait": 0, "irq": 0, "softirq": 0, "steal": 0}, "wait_us": 53387.0, "top": [["opa", 16], ["python3", 15], ["python3", 1]]}
+{"t": 1798159455.4, "cpu": {"user": 25, "nice": 1, "system": 4, "idle": 167, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 55903.0, "top": [["python3", 16], ["opa", 16], ["kworker/u8:2-events_power_efficient", 1]]}
+{"t": 1798159456.406, "cpu": {"user": 27, "nice": 0, "system": 5, "idle": 167, "iowait": 0, "irq": 0, "softirq": 2, "steal": 1}, "wait_us": 51493.0, "top": [["opa", 17], ["python3", 14], ["python3", 1]]}
+{"t": 1798159457.414, "cpu": {"user": 25, "nice": 1, "system": 5, "idle": 168, "iowait": 0, "irq": 0, "softirq": 2, "steal": 0}, "wait_us": 56224.0, "top": [["opa", 17], ["python3", 16]]}
+{"t": 1798159458.421, "cpu": {"user": 25, "nice": 0, "system": 6, "idle": 169, "iowait": 0, "irq": 0, "softirq": 1, "steal": 1}, "wait_us": 55572.0, "top": [["opa", 16], ["python3", 15], ["python3", 2], ["rcu_sched", 1], ["kworker/0:1-events", 1]]}
+{"t": 1798159459.426, "cpu": {"user": 26, "nice": 1, "system": 5, "idle": 167, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 56554.0, "top": [["opa", 16], ["python3", 15]]}
+{"t": 1798159460.433, "cpu": {"user": 27, "nice": 0, "system": 5, "idle": 168, "iowait": 0, "irq": 0, "softirq": 0, "steal": 1}, "wait_us": 53667.0, "top": [["opa", 17], ["python3", 16], ["kworker/u8:3-events_power_efficient", 1]]}
+{"t": 1798159461.439, "cpu": {"user": 26, "nice": 0, "system": 5, "idle": 166, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 56525.0, "top": [["python3", 16], ["opa", 16], ["python3", 1]]}
+{"t": 1798159462.446, "cpu": {"user": 26, "nice": 1, "system": 5, "idle": 168, "iowait": 0, "irq": 0, "softirq": 0, "steal": 1}, "wait_us": 65585.0, "top": [["opa", 17], ["python3", 15]]}
+{"t": 1798159463.451, "cpu": {"user": 27, "nice": 0, "system": 5, "idle": 167, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 52961.0, "top": [["opa", 16], ["python3", 15], ["python3", 2]]}
+{"t": 1798159464.457, "cpu": {"user": 10, "nice": 0, "system": 1, "idle": 188, "iowait": 0, "irq": 0, "softirq": 1, "steal": 0}, "wait_us": 6754.0, "top": [["systemd-journal", 1], ["kworker/0:1-events", 1]]}
+{"t": 1798159465.462, "cpu": {"user": 0, "nice": 1, "system": 0, "idle": 200, "iowait": 0, "irq": 0, "softirq": 0, "steal": 1}, "wait_us": 662.0, "top": []}
+{"t": 1798159466.468, "cpu": {"user": 0, "nice": 0, "system": 1, "idle": 200, "iowait": 0, "irq": 0, "softirq": 0, "steal": 0}, "wait_us": 350.0, "top": [["python3", 1]]}
+{"t": 1798159467.473, "cpu": {"user": 29, "nice": 1, "system": 8, "idle": 164, "iowait": 0, "irq": 0, "softirq": 0, "steal": 0}, "wait_us": 7605.0, "top": [["systemd-logind", 1]]}
+{"t": 1798159468.479, "cpu": {"user": 2, "nice": 0, "system": 1, "idle": 196, "iowait": 0, "irq": 0, "softirq": 0, "steal": 0}, "wait_us": 2976.0, "top": [["kworker/0:1-cgwb_release", 1]]}
+{"t": 1798159469.484, "cpu": {"user": 1, "nice": 0, "system": 5, "idle": 194, "iowait": 0, "irq": 0, "softirq": 0, "steal": 0}, "wait_us": 3956.0, "top": [["python3", 2]]}

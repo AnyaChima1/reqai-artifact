@@ -1,0 +1,20 @@
+{
+ "manifest_hash": "28738f5b347746fc57a239ac13b43a880d27cb17c73974c4e1f01f7d840b193d",
+ "chain_id": "chain-7maKUv",
+ "faults": {
+  "0": "wrong_deny"
+ },
+ "log": "logs/cmt_bft_decision_n4_k1_wrong_deny_r0.log",
+ "validator_hosts": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "rejected_proposals": [
+  0,
+  0,
+  0,
+  0
+ ]
+}
