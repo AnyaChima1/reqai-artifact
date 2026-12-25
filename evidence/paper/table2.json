@@ -1,0 +1,295 @@
+{
+  "ledger": {
+    "cells": [
+      "all_ledger_n4_k0_none",
+      "all_ledger_n7_k0_none"
+    ],
+    "ranges": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        114.0,
+        114.0
+      ],
+      [
+        2911.3,
+        3009.3
+      ],
+      [
+        2638.7,
+        2657.3
+      ],
+      [
+        2061.2,
+        2176.9
+      ]
+    ]
+  },
+  "within": {
+    "cells": [
+      "bft_decision_n4_k0_none",
+      "bft_decision_n4_k1_silent",
+      "bft_decision_n4_k1_slow",
+      "bft_decision_n4_k1_wrong_allow",
+      "bft_decision_n4_k1_wrong_deny",
+      "bft_decision_n7_k0_none",
+      "bft_decision_n7_k1_silent",
+      "bft_decision_n7_k1_slow",
+      "bft_decision_n7_k1_wrong_allow",
+      "bft_decision_n7_k1_wrong_deny",
+      "bft_decision_n7_k2_silent",
+      "bft_decision_n7_k2_slow",
+      "bft_decision_n7_k2_wrong_allow",
+      "bft_decision_n7_k2_wrong_deny"
+    ],
+    "ranges": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        114.0,
+        114.0
+      ],
+      [
+        8.1,
+        21.7
+      ],
+      [
+        2812.2,
+        8917.1
+      ],
+      [
+        2069.7,
+        8306.9
+      ]
+    ]
+  },
+  "site wrong_allow": {
+    "cells": [
+      "bft_decision_n4_k0_site_wrong_allow"
+    ],
+    "ranges": [
+      [
+        78.0,
+        78.0
+      ],
+      [
+        114.0,
+        114.0
+      ],
+      [
+        16.3,
+        16.3
+      ],
+      [
+        2890.6,
+        2890.6
+      ],
+      [
+        2071.5,
+        2071.5
+      ]
+    ]
+  },
+  "beyond": {
+    "cells": [
+      "bft_decision_n4_k2_silent",
+      "bft_decision_n4_k2_slow",
+      "bft_decision_n4_k2_wrong_allow",
+      "bft_decision_n4_k2_wrong_deny",
+      "bft_decision_n7_k3_silent",
+      "bft_decision_n7_k3_slow",
+      "bft_decision_n7_k3_wrong_allow",
+      "bft_decision_n7_k3_wrong_deny"
+    ],
+    "ranges": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        39.0,
+        114.0
+      ],
+      [
+        8.3,
+        11.0
+      ],
+      [
+        6526.6,
+        15343.7
+      ],
+      [
+        5799.5,
+        15305.9
+      ]
+    ]
+  },
+  "single none": {
+    "cells": [
+      "single_engine_n4_k0_none"
+    ],
+    "ranges": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        114.0,
+        114.0
+      ],
+      [
+        7.1,
+        7.1
+      ],
+      [
+        8.3,
+        8.3
+      ],
+      [
+        8.6,
+        8.6
+      ]
+    ]
+  },
+  "single timeout": {
+    "cells": [
+      "single_engine_n4_k1_silent",
+      "single_engine_n4_k1_slow"
+    ],
+    "ranges": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        1005.7,
+        1007.5
+      ],
+      [
+        1006.0,
+        1006.8
+      ],
+      [
+        1006.6,
+        1008.2
+      ]
+    ]
+  },
+  "single wrong_allow": {
+    "cells": [
+      "single_engine_n4_k1_wrong_allow"
+    ],
+    "ranges": [
+      [
+        150.0,
+        150.0
+      ],
+      [
+        114.0,
+        114.0
+      ],
+      [
+        12.8,
+        12.8
+      ],
+      [
+        13.9,
+        13.9
+      ],
+      [
+        13.1,
+        13.1
+      ]
+    ]
+  },
+  "single wrong_deny": {
+    "cells": [
+      "single_engine_n4_k1_wrong_deny"
+    ],
+    "ranges": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        10.0,
+        10.0
+      ],
+      [
+        8.4,
+        8.4
+      ],
+      [
+        12.4,
+        12.4
+      ]
+    ]
+  },
+  "site timeout": {
+    "cells": [
+      "bft_decision_n4_k0_site_silent",
+      "bft_decision_n4_k0_site_slow"
+    ],
+    "ranges": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        1006.5,
+        1007.1
+      ],
+      [
+        1006.5,
+        1007.3
+      ],
+      [
+        1006.7,
+        1009.2
+      ]
+    ]
+  },
+  "site wrong_deny": {
+    "cells": [
+      "bft_decision_n4_k0_site_wrong_deny"
+    ],
+    "ranges": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        75.0,
+        75.0
+      ],
+      [
+        10.6,
+        10.6
+      ],
+      [
+        2857.0,
+        2857.0
+      ],
+      [
+        1913.6,
+        1913.6
+      ]
+    ]
+  }
+}

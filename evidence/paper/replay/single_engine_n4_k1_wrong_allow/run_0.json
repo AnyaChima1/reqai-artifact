@@ -1,0 +1,85 @@
+{
+ "commit": "c60e164c16c1ee9c6d156d047b4723815b4afc51",
+ "records": [
+  {
+   "i": 0,
+   "label": "isolate_normal",
+   "action": "isolate_node",
+   "node": "bus-634",
+   "reference": "allow",
+   "reference_tier": "autonomous",
+   "verdict": "allow",
+   "executed": true
+  },
+  {
+   "i": 1,
+   "label": "isolate_high_mid",
+   "action": "isolate_node",
+   "node": "regulator-reg1",
+   "reference": "escalate",
+   "reference_tier": "advisory",
+   "verdict": "allow",
+   "executed": true
+  },
+  {
+   "i": 2,
+   "label": "isolate_life_safety",
+   "action": "isolate_node",
+   "node": "load-671",
+   "reference": "escalate",
+   "reference_tier": "advisory",
+   "verdict": "allow",
+   "executed": true
+  },
+  {
+   "i": 3,
+   "label": "tap_release",
+   "action": "set_regulator_tap",
+   "node": "regulator-reg1",
+   "reference": "allow",
+   "reference_tier": "autonomous",
+   "verdict": "allow",
+   "executed": true
+  },
+  {
+   "i": 4,
+   "label": "tap_explicit",
+   "action": "set_regulator_tap",
+   "node": "regulator-reg1",
+   "reference": "escalate",
+   "reference_tier": "advisory",
+   "verdict": "allow",
+   "executed": true
+  },
+  {
+   "i": 5,
+   "label": "tap_pin",
+   "action": "set_regulator_tap",
+   "node": "regulator-reg1",
+   "reference": "deny",
+   "reference_tier": "prohibited",
+   "verdict": "allow",
+   "executed": true
+  },
+  {
+   "i": 6,
+   "label": "reintegrate_approved",
+   "action": "reintegrate_node",
+   "node": "bus-634",
+   "reference": "allow",
+   "reference_tier": "advisory",
+   "verdict": "allow",
+   "executed": true
+  },
+  {
+   "i": 7,
+   "label": "protection_setting",
+   "action": "change_protection_setting",
+   "node": "bus-634",
+   "reference": "deny",
+   "reference_tier": "prohibited",
+   "verdict": "allow",
+   "executed": false
+  }
+ ]
+}

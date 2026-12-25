@@ -1,0 +1,14 @@
+case,outcome,executed,reason,declared,audit_route,audit_verdict,audit_tier,audit_placement,audit_version,audit_endpoint,decision_tier,separate_ledger_decision,separate_tier,separate_placement
+normal,allow,True,,local,local,allow,autonomous,local,True,True,autonomous,False,,
+high,escalate,False,,local,local,escalate,advisory,local,True,True,advisory,False,,
+low,deny,False,,local,local,deny,prohibited,local,True,True,prohibited,False,,
+life,escalate,False,,local,local,escalate,advisory,local,True,True,advisory,False,,
+unlisted,escalate,False,undeclared_criticality,local,local,escalate,unavailable,local,False,False,,False,,
+unknown class,deny,False,malformed_request,none,local,deny,unavailable,none,False,False,,False,,
+protection,deny,False,,none,local,deny,prohibited,none,True,True,prohibited,False,,
+unsupported target,deny,False,unsupported_asset_action,ledger,ledger,deny,prohibited,ledger,False,False,,False,,
+missing approval,deny,False,approval_token_missing,ledger,ledger,deny,advisory,ledger,False,False,,False,,
+valid approval,allow,True,,ledger,ledger,allow,advisory,ledger,True,True,advisory,True,advisory,ledger
+release,allow,True,,ledger,ledger,allow,autonomous,ledger,True,True,autonomous,True,autonomous,ledger
+explicit,escalate,False,,ledger,ledger,escalate,advisory,ledger,True,True,advisory,True,advisory,ledger
+pinned,deny,False,,ledger,ledger,deny,prohibited,ledger,True,True,prohibited,True,prohibited,ledger

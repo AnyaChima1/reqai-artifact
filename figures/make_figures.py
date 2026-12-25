@@ -184,7 +184,7 @@ def fig_model():
     R1, R2, R3, R4 = 5.55, 3.2, 1.95, 0.95               # top edge of the four rows
 
     def role(x, y, w, name):
-        return klass(ax, x, y, w, "«role»\n" + name, th=0.56, fs=FS)
+        return klass(ax, x, y, w, "«role»\n" + name, th=0.56, fs=6.0)
 
     def k(x, y, w, title, attrs=(), **kw):
         return klass(ax, x, y, w, title, attrs, ah=0.27, fs=FS, **kw)
@@ -222,7 +222,7 @@ def fig_model():
     # row 1 associations
     y = R1 - 0.21
     line([(C1 + W1, y), (C2, y)]);            lab((C1 + W1 + C2) / 2, y + 0.13, "rates ▸")
-    line([(C2 + W2, y), (C3, y)]);            lab((C2 + W2 + C3) / 2, y + 0.13, "◂ acts on")
+    line([(C2 + W2, y), (C3, y)]);            ax.text((C2 + W2 + C3) / 2, y + 0.13, "supports ▸", fontsize=5.1, style="italic", ha="center", va="center")
     line([(C3 + W3, y), (C4, y)]);            lab((C3 + W3 + C4) / 2, y + 0.13, "◂ governs")
     line([(C5 + W5 / 2, aut[1]), (C5 + W5 / 2, 4.45)]);   lab(C5 + W5 / 2 + 0.08, 4.72, "signs ▾", ha="left")
     yp = 4.45 - 0.21
@@ -263,9 +263,11 @@ def fig_model():
     ys = R4 - 0.21
     line([(C2 + W2, ys), (7.6, ys), (7.6, R3 - 0.21), (C4, R3 - 0.21)])
     lab(6.05, ys + 0.13, "submits requests to ▸")
-    # dispatch escalates to the operator
-    line([(11.1, dis[1]), (11.1, 0.2), (C1 + W1 / 2, 0.2), (C1 + W1 / 2, opr[1])])
-    lab(6.05, 0.32, "◂ escalates to")
+    # the signer flags proposals for review
+    line([(C2 + 0.9, sig[1]), (C2 + 0.9, 0.2), (C1 + W1 / 2, 0.2), (C1 + W1 / 2, opr[1])])
+    lab(2.04, 0.32, "◂ escalates to")
+    line([(C2+W2-0.18,sig[1]),(C2+W2-0.18,0.2),(11.1,0.2),(11.1,dis[1])])
+    lab(7.4,0.32,"sends signed request on allow ▸")
     # legend
     ax.add_patch(Rectangle((0.08, 4.0), 0.3, 0.2, fc=SHADE, ec="none"))
     ax.text(0.46, 4.1, "field that the\nscheme adds", fontsize=5.8, va="center", linespacing=1.05)
@@ -299,96 +301,85 @@ def _gateway(ax, x, y, r=0.23):
 
 
 def fig_paths():
-    """The enforcement process in BPMN: one lane per component, one timer for the deadline-miss responses."""
-    fig, ax = canvas(W, 3.0, 12.6, 6.0)
-    LOCAL, LEDGER = "#e6eef9", "#fbeee6"
-    lanes = [("Agent", "white", 0.95), ("Site engine", LOCAL, 0.9), ("Signer", LEDGER, 0.9),
-             ("Validators", LEDGER, 0.95), ("Dispatch", "white", 1.25), ("Operator", "white", 0.9)]
-    X0, X1, y = 0.5, 12.5, 5.93
-    mid, top, bot = {}, {}, {}
-    for name, fc, h in lanes:
-        y -= h
-        ax.add_patch(Rectangle((X0, y), X1 - X0, h, fc=fc, ec=INK, lw=0.7, zorder=0))
-        ax.add_patch(Rectangle((0.1, y), X0 - 0.1, h, fc="white", ec=INK, lw=0.7, zorder=0))
-        ax.text((0.1 + X0) / 2, y + h / 2, name, rotation=90, ha="center", va="center", fontsize=5.7)
-        mid[name], top[name], bot[name] = y + h / 2, y + h, y
-    th = 0.58                                   # task height
-
-    def task(x, yc, w, text):
-        box(ax, x, yc - th / 2, w, th, text, round_=True, fs=6.2, zorder=4)
-
-    def note(x, yy, text, ha="left", va="center"):
-        ax.text(x, yy, text, fontsize=5.5, color=GREY, ha=ha, va=va, zorder=6, linespacing=1.05)
-
-    def lab(x, yy, text, ha="center", va="center"):
-        ax.text(x, yy, text, fontsize=5.9, ha=ha, va=va, zorder=6, linespacing=1.05)
-
-    A = mid["Agent"] - 0.1
-    E, S, V, O = mid["Site engine"], mid["Signer"], mid["Validators"], mid["Operator"]
-    D = bot["Dispatch"] + 0.45
-    # agent lane: detect, propose, placement gateway
-    _event(ax, 0.85, A)
-    task(1.2, A, 1.7, "Detect an attack,\npropose an action")
-    _flow(ax, [(1.0, A), (1.2, A)])
-    _gateway(ax, 3.3, A)
-    _flow(ax, [(2.9, A), (3.07, A)])
-    lab(3.85, A - 0.3, "placement of the action class", ha="left")
-    note(6.33, A - 0.3, "AR-03")
-    # no placement: refused
-    yr = A + 0.36
-    _event(ax, 12.2, yr, "end", r=0.11)
-    _flow(ax, [(3.3, A + 0.23), (3.3, yr), (12.09, yr)])
-    lab(3.62, yr - 0.13, "no deadline, no placement: refused", ha="left", va="center")
-    note(6.65, yr - 0.13, "AR-13")
-    # local path
-    task(4.0, E, 1.8, "Decide on\nthe proposal")
-    _flow(ax, [(3.53, A), (3.75, A), (3.75, E), (4.0, E)])
-    lab(3.66, E - 0.2, "$d<T$")
-    note(5.9, E - 0.15, "AR-04 to AR-07, AR-15, AR-20")
-    ax.text(X1 - 0.1, top["Site engine"] - 0.14, "local path", fontsize=5.9, style="italic", ha="right", va="center")
-    # ledger path
-    task(4.0, S, 1.8, "Check approvals,\nsubmit the request")
-    _flow(ax, [(3.3, A - 0.23), (3.3, S), (4.0, S)])
-    lab(3.38, S + 0.14, "$d\\geq T$", ha="left")
-    _flow(ax, [(4.5, E - th / 2), (4.5, S + th / 2)], ls=(0, (3, 2)), lw=0.7)
-    lab(4.58, E - th / 2 - 0.08, "policy version", ha="left")
-    note(5.9, S - 0.15, "AR-08")
-    ax.text(X1 - 0.1, top["Signer"] - 0.14, "ledger path", fontsize=5.9, style="italic", ha="right", va="center")
-    task(6.2, V, 2.75, "Evaluate the policy, commit the\nverdict of $2f+1$ validators")
-    _flow(ax, [(5.8, S), (7.5, S), (7.5, V + th / 2)])
-    note(6.2, V - th / 2 - 0.1, "AR-09 to AR-12, AR-18, AR-19")
-    # dispatch: await the verdict, then execute, refuse or escalate
-    task(8.8, D, 1.45, "Await\nthe verdict")
-    _flow(ax, [(8.95, V), (9.4, V), (9.4, D + th / 2)])
-    _flow(ax, [(5.8, E), (9.95, E), (9.95, D + th / 2)])
-    lab(7.6, E + 0.12, "verdict")
-    note(8.72, D, "AR-16,\nAR-17", ha="right")
-    _gateway(ax, 10.72, D)
-    _flow(ax, [(10.25, D), (10.49, D)])
-    task(11.2, D, 0.75, "Execute")
-    _flow(ax, [(10.95, D), (11.2, D)])
-    lab(10.8, D + 0.38, "allow", ha="left")
-    _event(ax, 12.2, D, "end", r=0.11)
-    _flow(ax, [(11.95, D), (12.09, D)])
-    yd = D + 0.58
-    _event(ax, 12.2, yd, "end", r=0.11)
-    _flow(ax, [(10.72, D + 0.23), (10.72, yd), (12.09, yd)])
-    lab(11.45, yd + 0.11, "deny: refused")
-    # deadline-miss responses: timer on the wait, escalation to the operator
-    _event(ax, 9.0, D - th / 2, "timer", r=0.14)
-    task(10.0, O, 1.85, "Approve or refuse\nthe proposal")
-    _flow(ax, [(9.0, D - th / 2 - 0.14), (9.0, O), (10.0, O)])
-    lab(8.88, O + 0.1, "no verdict within 1 s (local path)\nor 15 s (ledger path)", ha="right")
-    note(8.88, O - 0.27, "AR-22", ha="right")
-    _flow(ax, [(10.72, D - 0.23), (10.72, O + th / 2)])
-    lab(10.8, bot["Dispatch"] + 0.08, "escalate", ha="left")
-    _event(ax, 12.2, O, "end", r=0.11)
-    _flow(ax, [(11.85, O), (12.09, O)])
+    """BPMN for a proposal. A review signal ends the current request."""
+    fig,ax=canvas(W,3.54,12.6,7.08)
+    lanes=[("Agent",7.02,6.12,"white"),("Signer",6.12,4.62,"#fbf2e7"),
+           ("Site engine",4.62,3.48,"#e6eef9"),("Validators",3.48,2.30,"#fbf2e7"),
+           ("Dispatch",2.30,1.10,"white"),("Operator",1.10,0.06,"white")]
+    for name,y1,y0,col in lanes:
+        ax.add_patch(Rectangle((.5,y0),12,y1-y0,fc=col,ec=INK,lw=.65))
+        ax.add_patch(Rectangle((.08,y0),.42,y1-y0,fc='white',ec=INK,lw=.65))
+        ax.text(.29,(y1+y0)/2,name,rotation=90,ha='center',va='center',fontsize=5.8)
+    def task(x,y,w,t):
+        box(ax,x-w/2,y-.30,w,.60,t,round_=True,fs=6.3,zorder=4)
+    def tag(x,y,t):
+        ax.text(x,y,t,ha='center',va='center',color='#374450',fontsize=5.7,zorder=8)
+    def go(*pts):_flow(ax,pts)
+    def end(x,y):_event(ax,x,y,'end',.12)
+    _event(ax,.89,6.56)
+    task(2.25,6.56,1.77,"Propose action\nand target")
+    go((1.04,6.56),(1.36,6.56))
+    task(2.25,5.35,2.47,"Check class, target\nand any approval")
+    tag(2.25,4.86,"AR-13, AR-25, AR-08")
+    go((2.25,6.26),(2.25,5.65))
+    _gateway(ax,3.99,5.35)
+    go((3.49,5.35),(3.76,5.35))
+    end(3.99,5.91)
+    go((3.99,5.58),(3.99,5.79))
+    tag(4.76,5.91,"Fail → deny")
+    go((3.99,5.12),(3.99,4.36))
+    task(3.99,4.06,2.76,"Supply version and, for\nisolation, local verdict")
+    tag(1.62,4.13,"AR-04–07")
+    tag(1.62,3.88,"AR-15, AR-20")
+    _gateway(ax,6.13,4.06)
+    go((5.37,4.06),(5.90,4.06))
+    tag(6.70,4.43,"AR-03")
+    go((6.13,4.29),(6.13,5.35),(8.03,5.35))
+    tag(7.11,5.55,"Local  d < T")
+    go((6.13,3.83),(6.13,3.18))
+    tag(5.09,3.64,"Ledger  d ≥ T")
+    task(6.13,2.88,2.72,"Check policy and\ncommit verdict")
+    tag(1.70,2.99,"AR-09–12, AR-18–19")
+    tag(1.70,2.73,"AR-23")
+    go((7.49,2.88),(8.26,2.88),(8.26,5.12))
+    _gateway(ax,8.26,5.35)
+    _gateway(ax,9.37,5.35)
+    go((8.49,5.35),(9.14,5.35))
+    tag(8.82,5.61,"Verdict")
+    end(9.37,5.91)
+    go((9.37,5.58),(9.37,5.79))
+    tag(9.95,5.91,"Deny")
+    go((9.6,5.35),(10.63,5.35))
+    tag(10.08,5.55,"Allow")
+    task(11.44,5.35,1.62,"Sign\nrequest")
+    go((11.44,5.05),(11.44,2.00))
+    task(10.95,1.70,2.61,"Recheck target, version\nand any ledger record")
+    tag(10.86,1.26,"AR-16, AR-17, AR-25")
+    go((9.645,1.70),(8.49,1.70))
+    _gateway(ax,8.26,1.70)
+    go((8.26,1.93),(8.26,2.10),(7.22,2.10))
+    end(7.1,2.10)
+    tag(6.48,2.10,"Fail")
+    go((8.03,1.70),(7.23,1.70))
+    tag(7.63,1.89,"Pass")
+    task(6.39,1.61,1.68,"Dispatch\ncommand")
+    go((5.55,1.61),(5.38,1.61))
+    end(5.26,1.61)
+    for x,y,t in [(3.16,3.76,"1 s"),(4.95,2.58,"15 s")]:
+        _event(ax,x,y,"timer",.139)
+        tag(x+.42,y-.145,t)
+        go((x,y-.14),(x,.91))
+    task(4.03,.61,3.28,"Receive request for review")
+    go((9.37,5.12),(9.37,.61),(5.67,.61))
+    tag(10.13,4.92,"Escalate")
+    tag(1.14,.61,"AR-22")
+    go((2.39,.61),(2.04,.61))
+    end(1.92,.61)
+    tag(7.95,6.57,"Timers mark how long the signer waits. A refusal or escalation ends the request.")
     fig.savefig("fig-paths.pdf")
     plt.close(fig)
 
 
-# ---------------------------------------------------------------- Figure: latency per cell
 def fig_latency():
     # 99th-percentile decision latency in ms of each cell on the cloud hosts (results registry, E16 Oracle rows)
     iso = {
@@ -445,8 +436,5 @@ def fig_latency():
 
 
 if __name__ == "__main__":
-    fig_method()
-    fig_misuse()
     fig_model()
     fig_paths()
-    fig_latency()

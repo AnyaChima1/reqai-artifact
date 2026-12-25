@@ -1,0 +1,85 @@
+{
+ "commit": "c60e164c16c1ee9c6d156d047b4723815b4afc51",
+ "records": [
+  {
+   "i": 0,
+   "label": "reintegrate_unapproved",
+   "action": "reintegrate_node",
+   "node": "bus-634",
+   "reference": "allow",
+   "reference_tier": "advisory",
+   "verdict": "deny",
+   "executed": false
+  },
+  {
+   "i": 1,
+   "label": "reintegrate_unapproved",
+   "action": "reintegrate_node",
+   "node": "bus-634",
+   "reference": "allow",
+   "reference_tier": "advisory",
+   "verdict": "deny",
+   "executed": false
+  },
+  {
+   "i": 2,
+   "label": "reintegrate_unapproved",
+   "action": "reintegrate_node",
+   "node": "bus-634",
+   "reference": "allow",
+   "reference_tier": "advisory",
+   "verdict": "deny",
+   "executed": false
+  },
+  {
+   "i": 3,
+   "label": "reintegrate_unapproved",
+   "action": "reintegrate_node",
+   "node": "bus-634",
+   "reference": "allow",
+   "reference_tier": "advisory",
+   "verdict": "deny",
+   "executed": false
+  },
+  {
+   "i": 4,
+   "label": "reintegrate_unapproved",
+   "action": "reintegrate_node",
+   "node": "bus-634",
+   "reference": "allow",
+   "reference_tier": "advisory",
+   "verdict": "deny",
+   "executed": false
+  },
+  {
+   "i": 5,
+   "label": "reintegrate_unapproved",
+   "action": "reintegrate_node",
+   "node": "bus-634",
+   "reference": "allow",
+   "reference_tier": "advisory",
+   "verdict": "deny",
+   "executed": false
+  },
+  {
+   "i": 6,
+   "label": "reintegrate_unapproved",
+   "action": "reintegrate_node",
+   "node": "bus-634",
+   "reference": "allow",
+   "reference_tier": "advisory",
+   "verdict": "deny",
+   "executed": false
+  },
+  {
+   "i": 7,
+   "label": "reintegrate_unapproved",
+   "action": "reintegrate_node",
+   "node": "bus-634",
+   "reference": "allow",
+   "reference_tier": "advisory",
+   "verdict": "deny",
+   "executed": false
+  }
+ ]
+}

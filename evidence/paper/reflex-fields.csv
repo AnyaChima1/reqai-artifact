@@ -1,0 +1,4 @@
+case,outcome,executed,reason,declared,audit_route,audit_verdict,audit_tier,audit_placement,audit_version,audit_endpoint,decision_tier,separate_ledger_decision,separate_tier,separate_placement
+normal,allow,True,,local,,allow,autonomous,local,True,True,autonomous,False,,
+high,escalate,False,,local,,escalate,advisory,local,True,True,advisory,False,,
+low,deny,False,,local,,deny,prohibited,local,True,True,prohibited,False,,

@@ -1,0 +1,84 @@
+....................................                                     [100%]
+36 passed in 217.69s (0:03:37)
+..                                                                       [100%]
+2 passed, 12 deselected in 7.76s
+signer: no authority.*_uids declared in site reqai-substation; peer uid check off
+dispatch: no authority.*_uids declared in site reqai-substation; peer uid check off
+signer unlisted-test-asset isolate_node escalate undeclared_criticality False
+signer bus-634 open_breaker deny malformed_request False
+AR02 False malformed None 0
+AR01 False undeclared_criticality None 0
+control True executed None 1
+AR16 original True executed None 1
+AR16 prior version after change False policy_version_mismatch None 0
+AR16 current registered True executed None 1
+AR16 revoked after refresh False policy_version_not_accepted revoked_version 0
+lifecycle complete
+signer: no authority.*_uids declared in site reqai-substation; peer uid check off
+dispatch: no authority.*_uids declared in site reqai-substation; peer uid check off
+bus-634 0.95 10000 isolate_node allow True
+regulator-reg1 0.95 10001 isolate_node escalate False
+bus-634 0.99 10899.999 isolate_node escalate False
+bus-634 0.99 10900 isolate_node allow True
+load-671 1 11000 set_regulator_tap deny False
+reqai_grid {'decisions': 3000, 'mismatches': 0, 'examples': [], 'pass': True}
+signer: no authority.*_uids declared in site reqai-substation; peer uid check off
+dispatch: no authority.*_uids declared in site reqai-substation; peer uid check off
+outage {'requests': 50, 'escalated': 50, 'signed': 0, 'dispatched': 0, 'pass': True}
+signer: no authority.*_uids declared in site reqai-substation; peer uid check off
+dispatch: no authority.*_uids declared in site reqai-substation; peer uid check off
+normal allow True None True autonomous local None
+high escalate False None True advisory local None
+low deny False None True prohibited local None
+life escalate False None True advisory local None
+unlisted escalate False undeclared_criticality False unavailable local None
+unknown class deny False malformed_request False unavailable local None
+protection deny False None True prohibited local None
+unsupported target deny False unsupported_asset_action False prohibited ledger None
+missing approval deny False approval_token_missing False advisory ledger None
+valid approval allow True None True advisory ledger advisory
+release allow True None True autonomous ledger autonomous
+explicit escalate False None True advisory ledger advisory
+pinned deny False None True prohibited ledger prohibited
+{'verified': True, 'total': 13, 'on_ledger': 13, 'unexplained': []}
+signer: no authority.*_uids declared in site reqai-substation; peer uid check off
+dispatch: no authority.*_uids declared in site reqai-substation; peer uid check off
+normal allow True None True autonomous None None
+high escalate False None True advisory None None
+low deny False None True prohibited None None
+{'verified': True, 'total': 3, 'on_ledger': 3, 'unexplained': []}
+unregistered signer escalate policy_version_not_accepted: unregistered_version False
+unregistered dispatch False policy_version_not_accepted unregistered_version
+signer: no authority.*_uids declared in site reqai-substation; peer uid check off
+dispatch: no authority.*_uids declared in site reqai-substation; peer uid check off
+{"cases": 67, "specified": 67, "match": 67, "differ": [], "unspecified": []}
+signer: no authority.*_uids declared in site reqai-substation; peer uid check off
+dispatch: no authority.*_uids declared in site reqai-substation; peer uid check off
+{"rule": "8/8", "startup": "16/16", "runtime": true}
+{
+  "cells": 37,
+  "records": 296,
+  "fields": [
+    "i",
+    "label",
+    "action",
+    "node",
+    "reference",
+    "reference_tier",
+    "verdict",
+    "executed"
+  ],
+  "differences": []
+}
+waiting for server to start.... done
+server started
+psql:agents/db/schema.sql:44: NOTICE:  column "policy_bundle_hash" of relation "action_log_stub" already exists, skipping
+........................................................................ [ 42%]
+........................................................................ [ 84%]
+...........................                                              [100%]
+171 passed in 74.48s (0:01:14)
+waiting for server to shut down.... done
+server stopped
+ok  	github.com/cometbft/cometbft/abci/example/kvstore	2.876s
+ok  	github.com/cometbft/cometbft/proxy	0.305s
+ok  	github.com/cometbft/cometbft/abci/example/kvstore	3.176s
