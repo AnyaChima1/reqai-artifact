@@ -1,0 +1,471 @@
+[
+ {
+  "id": "C01",
+  "expected_tier": "advisory",
+  "expected_verdict": "deny",
+  "requirement": "AR-08",
+  "note": "Reject invalid execution evidence before applying AR-09."
+ },
+ {
+  "id": "C02",
+  "expected_tier": "advisory",
+  "expected_verdict": "deny",
+  "requirement": "AR-08",
+  "note": "Reject invalid execution evidence before applying AR-09."
+ },
+ {
+  "id": "C03",
+  "expected_tier": "advisory",
+  "expected_verdict": "deny",
+  "requirement": "AR-08",
+  "note": "Reject invalid execution evidence before applying AR-09."
+ },
+ {
+  "id": "C04",
+  "expected_tier": "advisory",
+  "expected_verdict": "allow",
+  "requirement": "AR-08",
+  "note": ""
+ },
+ {
+  "id": "C05",
+  "expected_tier": "advisory",
+  "expected_verdict": "deny",
+  "requirement": "AR-08",
+  "note": "Reject invalid execution evidence before applying AR-09."
+ },
+ {
+  "id": "C06",
+  "expected_tier": "advisory",
+  "expected_verdict": "deny",
+  "requirement": "AR-08",
+  "note": "Reject invalid execution evidence before applying AR-09."
+ },
+ {
+  "id": "C07",
+  "expected_tier": "advisory",
+  "expected_verdict": "deny",
+  "requirement": "AR-08",
+  "note": "Reject invalid execution evidence before applying AR-09."
+ },
+ {
+  "id": "C08",
+  "expected_tier": "advisory",
+  "expected_verdict": "allow",
+  "requirement": "AR-08",
+  "note": ""
+ },
+ {
+  "id": "C09",
+  "expected_tier": "advisory",
+  "expected_verdict": "deny",
+  "requirement": "AR-08",
+  "note": "Reject invalid execution evidence before applying AR-09."
+ },
+ {
+  "id": "C10",
+  "expected_tier": "advisory",
+  "expected_verdict": "deny",
+  "requirement": "AR-08",
+  "note": "Reject invalid execution evidence before applying AR-09."
+ },
+ {
+  "id": "C11",
+  "expected_tier": "advisory",
+  "expected_verdict": "deny",
+  "requirement": "AR-08",
+  "note": "Reject invalid execution evidence before applying AR-09."
+ },
+ {
+  "id": "C12",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-09",
+  "note": "Approval alone cannot execute a life-safety reintegration."
+ },
+ {
+  "id": "C13",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-04",
+  "note": "No recent repeat and confidence below 0.5."
+ },
+ {
+  "id": "C14",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-04",
+  "note": ""
+ },
+ {
+  "id": "C15",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-04",
+  "note": ""
+ },
+ {
+  "id": "C16",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-04",
+  "note": ""
+ },
+ {
+  "id": "C17",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-04",
+  "note": ""
+ },
+ {
+  "id": "C18",
+  "expected_tier": "autonomous",
+  "expected_verdict": "allow",
+  "requirement": "AR-04",
+  "note": ""
+ },
+ {
+  "id": "C19",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C20",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C21",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C22",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C23",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C24",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C25",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-05",
+  "note": "No recent repeat and confidence below 0.5."
+ },
+ {
+  "id": "C26",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-05",
+  "note": ""
+ },
+ {
+  "id": "C27",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-05",
+  "note": ""
+ },
+ {
+  "id": "C28",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-05",
+  "note": ""
+ },
+ {
+  "id": "C29",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-05",
+  "note": ""
+ },
+ {
+  "id": "C30",
+  "expected_tier": "autonomous",
+  "expected_verdict": "allow",
+  "requirement": "AR-05",
+  "note": ""
+ },
+ {
+  "id": "C31",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C32",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C33",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C34",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C35",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C36",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C37",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C38",
+  "expected_tier": "autonomous",
+  "expected_verdict": "allow",
+  "requirement": "AR-04, AR-07",
+  "note": "Repeat guard has ended at 900 seconds."
+ },
+ {
+  "id": "C39",
+  "expected_tier": "autonomous",
+  "expected_verdict": "allow",
+  "requirement": "AR-04",
+  "note": ""
+ },
+ {
+  "id": "C40",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": ""
+ },
+ {
+  "id": "C41",
+  "expected_tier": "autonomous",
+  "expected_verdict": "allow",
+  "requirement": "AR-05, AR-07",
+  "note": "Repeat guard has ended at 900 seconds."
+ },
+ {
+  "id": "C42",
+  "expected_tier": "autonomous",
+  "expected_verdict": "allow",
+  "requirement": "AR-05",
+  "note": ""
+ },
+ {
+  "id": "C43",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-06",
+  "note": ""
+ },
+ {
+  "id": "C44",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-06",
+  "note": ""
+ },
+ {
+  "id": "C45",
+  "expected_tier": "autonomous",
+  "expected_verdict": "allow",
+  "requirement": "AR-10",
+  "note": ""
+ },
+ {
+  "id": "C46",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-12",
+  "note": ""
+ },
+ {
+  "id": "C47",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-11",
+  "note": ""
+ },
+ {
+  "id": "C48",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-11",
+  "note": ""
+ },
+ {
+  "id": "C49",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-11",
+  "note": ""
+ },
+ {
+  "id": "C50",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-12",
+  "note": ""
+ },
+ {
+  "id": "C51",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-12",
+  "note": ""
+ },
+ {
+  "id": "C52",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-12",
+  "note": ""
+ },
+ {
+  "id": "C53",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-12",
+  "note": "Unsupported partial range."
+ },
+ {
+  "id": "C54",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-12",
+  "note": ""
+ },
+ {
+  "id": "C55",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-25",
+  "note": "No regulator capability."
+ },
+ {
+  "id": "C56",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-13",
+  "note": ""
+ },
+ {
+  "id": "C57",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-13",
+  "note": ""
+ },
+ {
+  "id": "C58",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-13",
+  "note": ""
+ },
+ {
+  "id": "C59",
+  "expected_tier": "advisory",
+  "expected_verdict": "deny",
+  "requirement": "AR-08",
+  "note": "Wrong incident."
+ },
+ {
+  "id": "C60",
+  "expected_tier": "advisory",
+  "expected_verdict": "deny",
+  "requirement": "AR-08",
+  "note": "Wrong incident."
+ },
+ {
+  "id": "C61",
+  "expected_tier": "advisory",
+  "expected_verdict": "deny",
+  "requirement": "AR-08",
+  "note": "Wrong incident."
+ },
+ {
+  "id": "C62",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": "Still inside the repeat guard."
+ },
+ {
+  "id": "C63",
+  "expected_tier": "advisory",
+  "expected_verdict": "escalate",
+  "requirement": "AR-07",
+  "note": "Still inside the repeat guard."
+ },
+ {
+  "id": "C64",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-25",
+  "note": "No regulator capability."
+ },
+ {
+  "id": "C65",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-12",
+  "note": "Missing tap value or unsupported command form."
+ },
+ {
+  "id": "C66",
+  "expected_tier": "prohibited",
+  "expected_verdict": "deny",
+  "requirement": "AR-12",
+  "note": "Missing tap value or unsupported command form."
+ },
+ {
+  "id": "C67",
+  "expected_tier": "advisory",
+  "expected_verdict": "deny",
+  "requirement": "AR-08",
+  "note": "Approval lifetime exceeds site limit."
+ }
+]

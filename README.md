@@ -5,10 +5,13 @@ the paper's evaluation. It runs on Linux (arm64 or amd64) with Python 3.11,
 OPA 1.18.1 and the CometBFT v0.38.12 build of the ledger app in
 `coordination/cometbft_daaisa/` (build it with `build.sh`, which needs Docker).
 
+See [the R3 regression record](evidence/ws18/r3/README.md) for the revised requirements,
+67 cases and local checks. The archived R2 measurements below refer to the earlier build.
+
 ## What is where
 
-- `docs/reqai-authority-requirements.md`: the 23 requirements of the paper, AR-01 to AR-23
-  (AR-24 states the baselines of the experiment design).
+- `docs/reqai-authority-requirements.md`: R3 includes AR-01 through AR-23 and AR-25.
+  AR-24 describes the experimental baselines.
 - `governance/reqai/reqai.rego`: the requirement set as policy (tiers and placement).
 - `agents/core/reqai.py`: action classes, placement, request digest, and an
   independent reference implementation of the policy.
@@ -67,10 +70,9 @@ answers after 2 s. Each grid cell holds three runs (`run_*.json`, every
 decision with its reference verdict, outcome and latency). The grid ran on
 one host and on seven cloud hosts, with one validator on each cloud host.
 
-- Table 1 (the 23 requirements, their sources and checks):
-  `docs/reqai-authority-requirements.md`. Each requirement in the file
-  opens with its statement from the table. The line marked "Detail" then
-  gives the full text, with the manifest keys and conditions behind it.
+- R2 covered AR-01 through AR-23. The original conformance study used
+  `evidence/ws18/r2/conformance/requirements.md`. The current requirements include
+  the corrections listed in the R3 record.
 - RQ1, grid check (3000 inputs) and the 26 component tests:
   `evidence/ws18/r2/e3/e3_reqai_a4cf671.json`. The file also holds an
   outage test (50 of 50 escalated), which the paper does not report.

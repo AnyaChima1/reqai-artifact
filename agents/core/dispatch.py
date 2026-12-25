@@ -541,6 +541,8 @@ class DispatchCore:
         action = envelope["action"]
         if reqai.placement(self.manifest, action) == "none":
             return "prohibited_action_class", None
+        if not reqai.supports_action(self.manifest, envelope["node_id"], action):
+            return "unsupported_asset_action", None
         expected = reqai.enforcement(self.manifest, action)
         if envelope.get("placement") != expected:
             return "placement_mismatch", f"{envelope.get('placement')!r} != {expected!r}"

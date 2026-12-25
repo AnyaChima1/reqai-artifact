@@ -354,6 +354,8 @@ class Signer:
         decision_id = req.get("decision_id")
         if action not in self.actions or not decision_id:
             return self._refuse(node_id, action, "malformed_request")
+        if self.reqai and not reqai.supports_action(self.manifest, node_id, action):
+            return self._refuse(node_id, action, "unsupported_asset_action")
         problem = self._identity_problem(req, action)
         if problem:
             return self._refuse(node_id, action, problem)
@@ -444,7 +446,9 @@ class Signer:
             problem = approvals.verify_token(key, token, node_id=node_id,
                                              incident_id=req.get("incident_id"), plant_time_s=plant_time,
                                              last_isolation_plant_s=last_iso, last_isolation_wall_s=last_iso_wall,
-                                             clock_skew_s=self.approval_skew_s)
+                                             clock_skew_s=self.approval_skew_s,
+                                             max_ttl_s=self.manifest.get("recovery.approval_token_ttl_s")
+                                             if self.reqai else None)
             if problem:
                 return self._refuse(node_id, action, problem)
             # Security review fix: reserve the approval id atomically here (it

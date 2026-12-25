@@ -87,12 +87,26 @@ def placement(manifest, action: str) -> str:
     return derived
 
 
+def supports_action(manifest, node_id: str, action: str) -> bool:
+    """AR-25. Check target capability independently of the asset rating."""
+    return action != "set_regulator_tap" or node_id in manifest.get("reqai.tap_assets", ())
+
+
 def check_manifest(manifest) -> None:
     """Raises ValueError when the manifest's action table disagrees with the
     policy's (reqai.rego action_classes) or a placement does not follow from
     its deadline."""
     if not enabled(manifest):
         return
+    taps = manifest.get("reqai.tap_assets")
+    paths = manifest.get("recovery.command_path") or {}
+    if not isinstance(taps, list) or not taps or any(
+            not isinstance(node, str) or node not in paths or
+            manifest.criticality(node) not in ("normal", "high", "life_safety") for node in taps):
+        raise ValueError("reqai.tap_assets must name rated assets with a command path")
+    ttl = manifest.get("recovery.approval_token_ttl_s")
+    if type(ttl) not in (int, float) or not 0 < ttl <= 3600:
+        raise ValueError("invalid REQAI approval lifetime")
     declared = set(actions(manifest))
     if declared != set(POLICY_CLASSES):
         raise ValueError(f"reqai.actions {sorted(declared)} differ from the policy's {sorted(POLICY_CLASSES)}")

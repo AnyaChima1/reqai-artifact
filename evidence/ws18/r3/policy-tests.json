@@ -1,0 +1,91 @@
+{
+ "experiment": "E3",
+ "site": "reqai-substation",
+ "manifest_hash": "a802c5c742bb67b5ced618fdad9619861a3b0f6f2c52a4c9fa4c491a4c8336fd",
+ "commit": "f5290c785b20ab009e704edd7c68663ae6191c23",
+ "provenance": {
+  "commit": "f5290c785b20ab009e704edd7c68663ae6191c23",
+  "dirty": true,
+  "modified": [
+   "agents/core/approvals.py",
+   "agents/core/dispatch.py",
+   "agents/core/reqai.py",
+   "agents/core/signer.py",
+   "agents/core/test_reqai.py",
+   "sites/reqai-substation.toml"
+  ],
+  "untracked": [],
+  "diff_sha256": "b1582c6a1cca7e57bf9316cad3cc486f5bae7c3483a2c9ca4c97353f399606bb",
+  "harness": {
+   "harness_sha256": "779ed0fb39ab69a24602a54709ab2bb35df637bd652423628597ad2ef91858ec",
+   "harness_dirty": true,
+   "harness_modified": [
+    "agents/evaluation/e16_conformance.py"
+   ],
+   "harness_untracked": [],
+   "harness_diff_sha256": "5ee3204e3ba14a4f8b4b53e104b5f263acb3585c8b85dbd4d8b4a0ee946d50c2",
+   "harness_source": "working tree"
+  }
+ },
+ "policy_version": "af1033c99b8f6b625c73a5e03ec23589d711c9776b3829c8aaa0eb7a4f958ed6",
+ "quick": true,
+ "swap_seconds": 5.0,
+ "stack_manifest_hash": "38ffc0b559062c8a1ef266997b12f580030ebd2364673f7c3e5d5d4ecedd3d14",
+ "reqai_grid": {
+  "decisions": 3000,
+  "mismatches": 0,
+  "examples": [],
+  "pass": true,
+  "seconds": 2.2
+ },
+ "outage": {
+  "requests": 50,
+  "escalated": 50,
+  "signed": 0,
+  "dispatched": 0,
+  "pass": true,
+  "seconds": 2.0
+ },
+ "reqai_red_team": {
+  "passed": 32,
+  "failed": 0,
+  "tests": [
+   "agents/core/test_reqai.py::test_manifest_and_policy_tables_agree",
+   "agents/core/test_reqai.py::test_dsn_sites_unchanged",
+   "agents/core/test_reqai.py::test_reference_tiers",
+   "agents/core/test_reqai.py::test_strategy_decides_where_a_class_is_enforced",
+   "agents/core/test_reqai.py::test_manifest_needs_3f_plus_1_validators",
+   "agents/core/test_reqai.py::test_request_is_canonical_and_binds_every_field",
+   "agents/core/test_reqai.py::test_ledger_scopes_for_decisions",
+   "agents/core/test_reqai.py::test_dev_keys_give_a_decide_writer_to_reqai_sites_only",
+   "agents/core/test_reqai.py::test_record_must_be_about_the_request",
+   "agents/core/test_reqai.py::test_ledger_vectors_are_current",
+   "agents/core/test_reqai.py::test_no_binding_addresses_protection",
+   "agents/core/test_reqai.py::test_verdict_wait_fits_inside_the_ledger_class_deadline",
+   "agents/core/test_reqai.py::TestLedgerDecision::test_local_class_executes_without_the_ledger",
+   "agents/core/test_reqai.py::TestLedgerDecision::test_ledger_class_executes_on_the_committed_verdict",
+   "agents/core/test_reqai.py::TestLedgerDecision::test_advisory_and_prohibited_are_never_signed",
+   "agents/core/test_reqai.py::TestLedgerDecision::test_capability_before_approval_or_ledger",
+   "agents/core/test_reqai.py::TestLedgerDecision::test_dispatch_reads_the_ledger_itself",
+   "agents/core/test_reqai.py::TestLedgerDecision::test_isolation_does_not_wait_behind_a_ledger_decision",
+   "agents/core/test_reqai.py::TestLedgerDecision::test_a_verdict_does_not_outlive_a_change_of_the_node_state",
+   "agents/core/test_reqai.py::TestLedgerDecision::test_a_decision_is_asked_once_and_only_by_the_site",
+   "agents/core/test_reqai.py::test_one_faulty_validator_is_tolerated[wrong_allow]",
+   "agents/core/test_reqai.py::test_one_faulty_validator_is_tolerated[wrong_deny]",
+   "agents/core/test_reqai.py::test_one_faulty_validator_is_tolerated[silent]",
+   "agents/core/test_reqai.py::test_one_faulty_validator_is_tolerated[slow]",
+   "agents/core/test_reqai.py::test_wrong_verdict_proposal_is_rejected_by_the_honest_validators",
+   "agents/core/test_reqai.py::test_f_plus_one_silent_validators_stall_and_escalate",
+   "agents/core/test_reqai.py::test_f_plus_one_lying_validators_cannot_authorize",
+   "agents/core/test_reqai.py::test_reqai_approval_interval[-0.001-approval_token_not_yet_valid]",
+   "agents/core/test_reqai.py::test_reqai_approval_interval[0-None]",
+   "agents/core/test_reqai.py::test_reqai_approval_interval[3599.999-None]",
+   "agents/core/test_reqai.py::test_reqai_approval_interval[3600-approval_token_expired]",
+   "agents/core/test_reqai.py::test_reqai_approval_interval[3600.001-approval_token_expired]"
+  ],
+  "failures": [],
+  "pass": true,
+  "seconds": 251.2
+ },
+ "pass": true
+}

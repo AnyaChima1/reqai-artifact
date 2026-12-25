@@ -278,6 +278,8 @@ unit = "state"
 # declares the same table and dispatch refuses an envelope whose placement
 # differs from this one.
 [reqai]
+# AR-25. Only these configured targets accept regulator commands.
+tap_assets = ["regulator-reg1"]
 # "bft_decision": a slow class is decided by the ledger application on every
 # validator and executes only on the committed verdict (ADR 0019);
 # "single_engine": the declared E16 baseline, one policy engine decides every

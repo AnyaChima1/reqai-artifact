@@ -189,7 +189,7 @@ class ApprovalAuthority:
 def verify_token(public_key: Ed25519PublicKey, token: dict | None, *, node_id: str,
                  incident_id: str | None, plant_time_s: float | None, now: float | None = None,
                  last_isolation_plant_s: float | None = None, last_isolation_wall_s: float | None = None,
-                 clock_skew_s: float = 0.0) -> str | None:
+                 clock_skew_s: float = 0.0, max_ttl_s: float | None = None) -> str | None:
     """None when valid, otherwise the reason it is not. last_isolation_plant_s
     is the signer's own record of the node's last signed isolation, the base
     of a min_plant_delay_s; last_isolation_wall_s is the same isolation on
@@ -210,7 +210,19 @@ def verify_token(public_key: Ed25519PublicKey, token: dict | None, *, node_id: s
         return "approval_token_wrong_incident"
     now = time.time() if now is None else now
     try:
-        if now > float(token.get("expires_at", 0)):
+        expires = float(token.get("expires_at", 0))
+        if max_ttl_s is not None:
+            # AR-08. A REQAI approval is valid on [issued_at, expires_at).
+            issued = float(token.get("issued_at"))
+            if not all(map(math.isfinite, (issued, expires, now, max_ttl_s))):
+                return "approval_token_malformed"
+            if now >= expires:
+                return "approval_token_expired"
+            if now < issued:
+                return "approval_token_not_yet_valid"
+            if expires > issued + max_ttl_s:
+                return "approval_lifetime_exceeded"
+        elif now > expires:
             return "approval_token_expired"
         nb = token.get("not_before_plant_time_s")
         if nb is not None and (plant_time_s is None or float(plant_time_s) < float(nb)):

@@ -326,6 +326,12 @@ class TestLedgerDecision:
         assert r["decision"]["reason"] == "malformed_request"
         assert len(s.applied()) == before
 
+    def test_capability_before_approval_or_ledger(self, s):
+        for asset in ("load-671", "bus-634"):
+            r = s.auth(asset, "set_regulator_tap", command=RELEASE)
+            assert r["envelope"] is None
+            assert r["decision"]["reason"] == "unsupported_asset_action"
+
     def test_dispatch_reads_the_ledger_itself(self, s):
         """A signer-signed allow for a ledger class executes only on the
         committed record for exactly that request (AR-17): not with no
@@ -352,7 +358,7 @@ class TestLedgerDecision:
         env, sig = s.forged("set_regulator_tap", REG, {"form": "set_tap", "tap": 1.05}, decision_id=did)
         assert s.dispatch(env, sig)["reason"] == "ledger_record_mismatch"
         env, sig = s.forged("set_regulator_tap", "bus-634", RELEASE, decision_id=did)
-        assert s.dispatch(env, sig)["reason"] == "ledger_record_mismatch"
+        assert s.dispatch(env, sig)["reason"] == "unsupported_asset_action"
         env, sig = s.forged("set_regulator_tap", REG, RELEASE, decision_id=did, policy_version="sha256:" + "0" * 64)
         out = s.dispatch(env, sig)
         assert not out["ok"], out
@@ -580,3 +586,15 @@ def test_f_plus_one_lying_validators_cannot_authorize():
             env, sig = s.forged("set_regulator_tap", REG, PIN, decision_id=r["id"])
             assert s.dispatch(env, sig)["reason"] in ("no_ledger_quorum", "ledger_verdict_not_allow")
         assert s.applied() == []
+
+
+@pytest.mark.parametrize("offset, expected", [
+    (-0.001, "approval_token_not_yet_valid"), (0, None), (3599.999, None),
+    (3600, "approval_token_expired"), (3600.001, "approval_token_expired")])
+def test_reqai_approval_interval(offset, expected):
+    from agents.core import approvals
+    operator = approvals.ApprovalAuthority()
+    token = operator.issue("incident", REG)
+    assert approvals.verify_token(operator.private_key.public_key(), token, node_id=REG,
+                                  incident_id="incident", plant_time_s=None, max_ttl_s=3600,
+                                  now=token["issued_at"] + offset) == expected

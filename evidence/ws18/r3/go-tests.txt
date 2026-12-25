@@ -1,0 +1,5 @@
+go version go1.26.5 darwin/arm64
+--- PASS: TestDecideMatchesReferenceAndIsDeterministic (1.27s)
+ok  	github.com/cometbft/cometbft/abci/example/kvstore	1.760s
+ok  	github.com/cometbft/cometbft/proxy	0.393s
+ok  	github.com/cometbft/cometbft/abci/example/kvstore	1.734s

@@ -1,0 +1,15 @@
+{
+  "cells": 37,
+  "records": 296,
+  "fields": [
+    "i",
+    "label",
+    "action",
+    "node",
+    "reference",
+    "reference_tier",
+    "verdict",
+    "executed"
+  ],
+  "differences": []
+}

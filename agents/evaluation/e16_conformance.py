@@ -64,6 +64,15 @@ def cases() -> list[dict]:
     add("regulator", LIFE, "set_regulator_tap", command_kind="release", command=tap[0][1])
     for asset in (NORMAL, HIGH, LIFE):
         add("protection", asset, "change_protection_setting")
+    # Keep C01-C58 stable. Additional negative and boundary controls.
+    for asset in (NORMAL, HIGH, LIFE):
+        add("incident", asset, "reintegrate_node", approval="wrong_incident")
+    for asset in (NORMAL, HIGH):
+        add("repeat_fraction", asset, "isolate_node", confidence=0.99, seconds_since_last_isolation=899.999)
+    add("unsupported_target", NORMAL, "set_regulator_tap", command_kind="release", command=tap[0][1])
+    add("malformed", HIGH, "set_regulator_tap", command_kind="missing_value", command={"form": "set_tap"})
+    add("unsupported_form", HIGH, "set_regulator_tap", command_kind="unknown", command={"form": "unknown"})
+    add("lifetime", NORMAL, "reintegrate_node", approval="overlong")
     return out
 
 
@@ -110,8 +119,9 @@ def run_cases(cs: list[dict]) -> tuple[list[dict], str]:
                 inc = f"inc-{c['id']}"
                 other = HIGH if node == NORMAL else NORMAL
                 kw = {"incident_id": inc, "approval_token": h.approvals.issue(
-                    inc, other if c["approval"] == "wrong_asset" else node,
-                    ttl_s=-1.0 if c["approval"] == "expired" else 3600.0)}
+                    "other-" + inc if c["approval"] == "wrong_incident" else inc,
+                    other if c["approval"] == "wrong_asset" else node,
+                    ttl_s={"expired": -1.0, "overlong": 3601.0}.get(c["approval"], 3600.0))}
             dec, executed, why = ask(node, action, conf, t, cmd, **kw)
             # the policy document alone, for the tier (a proposal the signer
             # refuses before the policy carries none)
@@ -119,7 +129,10 @@ def run_cases(cs: list[dict]) -> tuple[list[dict], str]:
             p = h.signer.governance.decide(action, node, conf, recent_repeat=repeat, command=cmd)
             ref = reqai.reference(reqai.policy_input(action, conf, site.criticality(node), repeat, cmd))
             verdict = "allow" if executed else ("escalate" if dec.get("verdict") == "escalate" else "deny")
-            out.append({**c, "actual_tier": p.tier, "actual_verdict": verdict, "executed": executed,
+            # A capability refusal precedes policy. Retain the separate rating-only probe.
+            tier = "prohibited" if dec.get("reason") == "unsupported_asset_action" else p.tier
+            out.append({**c, "actual_tier": tier, "policy_tier": p.tier,
+                        "actual_verdict": verdict, "executed": executed,
                         "signer_verdict": dec.get("verdict"), "reason": dec.get("reason"), "dispatch_reason": why,
                         "signer_repeat": dec.get("recent_repeat"), "policy_verdict": p.verdict,
                         "reference_tier": ref["tier"], "reference_verdict": ref["verdict"]})
@@ -175,6 +188,10 @@ def set_value(text: str, key: str, value: float) -> str:
 CONFIGS = [
     # (group, name, edit, must start)
     ("unchanged", "site manifest as reported", lambda t: t, True),
+    ("capability", "load without regulator path", lambda t: t.replace(
+        'tap_assets = ["regulator-reg1"]', 'tap_assets = ["load-671"]'), False),
+    ("capability", "no eligible targets", lambda t: t.replace(
+        'tap_assets = ["regulator-reg1"]', 'tap_assets = []'), False),
     ("placement contradicts deadline", "isolation 16 ms declared on the ledger",
      lambda t: set_class(t, "isolate_node", 16.0, "ledger"), False),
     ("placement contradicts deadline", "tap command 30,000 ms declared local",

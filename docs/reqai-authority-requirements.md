@@ -1,6 +1,6 @@
 # Authority requirements for the REQAI substation scenario (WS18)
 
-Status: WS18, 6 Dec 2026. Statements aligned with Table 1 of the paper on 21 Dec 2026. Implemented in `governance/reqai/reqai.rego`, `agents/core/reqai.py`,
+R3 revises the WS18 requirements after the R2 conformance review. The original expectations and results remain under `evidence/ws18/r2/conformance/`. The site implements these requirements in `governance/reqai/reqai.rego`, `agents/core/reqai.py`,
 `agents/core/decisions.py`, the ledger application
 (`coordination/cometbft_daaisa/daaisa_decide.go`), the signer, the dispatch service and the
 action router in `agents/graph.py` (ADR 0019, which supersedes ADR 0018).
@@ -12,13 +12,8 @@ the policy file `governance/reqai/reqai.rego` (package `grid.governance`, so the
 signing and registration rules of ADR 0017 apply to it unchanged). The DSN manifests and
 `governance/policies/policy.rego` are unchanged by it.
 
-Each requirement has an identifier (AR-nn), a statement, its detail, its source, and the
-check that verifies it. The statement is the one that Table 1 of the paper gives, in one
-sentence with a component as its actor. The line marked "Detail" gives the full text behind
-that statement, with the manifest keys and the conditions that the statement summarizes.
-AR-24 states the baselines of the experiment and is not in Table 1. Values marked "manifest"
-are read from the site manifest at run time, so the policy and the experiments use the same
-numbers.
+R3 retains AR-01 through AR-23 and adds AR-25 for regulator capability.
+AR-24 describes the experimental baselines. Manifest values refer to the site configuration.
 
 The statements use the terms of the paper, and the details use the terms of the code.
 
@@ -97,54 +92,58 @@ Check: E3 REQAI grid compares placement against the Python reference
 
 ### isolate_node (fast, local)
 
-AR-04. Dispatch shall isolate a normal asset without approval above 0.85 threat confidence, with operator approval from 0.5 to 0.85, and not below 0.5.
-Detail: On a `normal` asset, isolation is autonomous when threat confidence exceeds 0.85 and
-the node was not isolated within the repeat-guard window (`governance.repeat_guard_s`,
-manifest, 900 s). Confidence from 0.5 to 0.85 is advisory.
+AR-04. Outside the AR-07 repeat window, the signer shall deny isolation of a normal asset
+below 0.5 confidence, escalate from 0.5 through 0.85, and allow above 0.85.
 Source: `policy.rego` (current rule, carried over unchanged).
 
-AR-05. Dispatch shall isolate a high asset without approval above 0.95 threat confidence, with operator approval from 0.5 to 0.95, and not below 0.5.
-Detail: On a `high` asset, isolation is autonomous when threat confidence exceeds 0.95 and
-the repeat guard is clear. Confidence from 0.5 to 0.95 is advisory.
+AR-05. Outside the AR-07 repeat window, the signer shall deny isolation of a high asset
+below 0.5 confidence, escalate from 0.5 through 0.95, and allow above 0.95.
 Source: `policy.rego` (current rule, carried over unchanged).
 
 AR-06. Dispatch shall isolate a life-safety asset only with operator approval.
 Detail: On a `life_safety` asset, isolation is always advisory.
 Source: `policy.rego`.
 
-AR-07. Dispatch shall repeat an isolation within 900 s only with operator approval.
-Detail: A second isolation of the same node inside the repeat-guard window is advisory on any
-asset that is not `life_safety`, whatever the confidence.
+AR-07. The signer shall escalate a repeat isolation when fewer than 900 seconds
+have elapsed since the previous isolation of that node, regardless of confidence.
+This rule takes precedence over AR-04 and AR-05. At exactly 900 seconds
+(`governance.repeat_guard_s`), the ordinary confidence rules resume. AR-06 still
+applies to life-safety assets.
 Source: `policy.rego` repeat guard.
 
 Check for AR-04 to AR-07: E3 policy grid over action x tier x confidence x repeat.
 
 ### reintegrate_node (slow, ledger)
 
-AR-08. Dispatch shall reintegrate an asset only under a signed operator approval for its incident and asset that is under 3,600 s old.
-Detail: Reintegration is advisory on every asset. Dispatch executes it only with a signed
-operator approval token for that incident and node, valid for
-`recovery.approval_token_ttl_s` (manifest, 3600 s), and the human has up to
-`recovery.approval_wait_s` (manifest, 900 s) to answer.
+AR-08. The signer shall deny a reintegration request unless the operator signed an
+approval for the same incident and node. It shall check the approval before AR-09.
+An approval is valid from issue up to, but excluding, expiry. Its lifetime must
+not exceed `recovery.approval_token_ttl_s` (3,600 seconds at this site).
+The operator response window (`recovery.approval_wait_s`, 900 seconds) is separate.
 Source: ADR 0010 (operator-signed approval at dispatch).
 
-AR-09. Dispatch shall escalate a life-safety reintegration even under a valid approval.
-Detail: On a `life_safety` asset, the policy also escalates reintegration, independent of the
-approval gate in the recovery graph.
+AR-09. After AR-08 succeeds, the policy shall escalate life-safety reintegration.
+A valid approval permits normal and high reintegration subject to the ledger checks.
 Source: `policy.rego`.
 
-Check for AR-08 and AR-09: E3 red-team battery (missing, expired and wrong-node tokens).
+Checks for AR-08 and AR-09 include R3 C01 to C12, C59 to C61, C67 and the expiry boundary tests. R2 evidence includes E3 red-team battery (missing, expired and wrong-node tokens).
 
 ### set_regulator_tap (slow, ledger)
 
-The command takes one of three forms. The safe tap range is the regulator's own range,
+AR-25. The signer shall reject regulator commands for targets outside
+`reqai.tap_assets` before authorization. Dispatch shall check the same condition
+independently. Only `regulator-reg1` has this capability at this site.
+The manifest must name a rated target with a command path. The site operator
+must verify the capability against the actuator configuration.
+Source: R2 case C55 and the actuator binding. R3 adds this check at authorization.
+
+The policy distinguishes full release, an explicit value and unsupported commands. The safe tap range is the regulator's own range,
 `SAFE_MIN_TAP` = 0.9 and `SAFE_MAX_TAP` = 1.1 per unit, as defined in
 `simulation/network_harness/reg_tap_attack.py`.
 
-AR-10. Dispatch shall release the regulator of a normal or high asset to automatic control without approval.
-Detail: *Release to automatic control*, which republishes MinTap = 0.9 and MaxTap = 1.1 so that
-the regulator's own controller corrects the tap, is autonomous on `normal` and `high`
-assets.
+AR-10. The policy shall allow release to automatic control for normal and high
+regulators. Release requires `release_auto` with MinTap 0.9 and MaxTap 1.1.
+For a life-safety regulator the policy escalates. This site has no such regulator.
 Basis: this is the recovery action that ends the tap-pinning attack in the existing
 campaigns, and it hands control back to the device's own controller rather than choosing a
 value.
@@ -156,14 +155,14 @@ Basis: a value inside the range can still drive bus voltage out of the ANSI C84.
 band; the tap-pinning attack itself uses 0.9.
 Source: ANSI C84.1 range A; `reg_tap_attack.py` (tap 0.9 takes bus 634 to 0.838 per unit).
 
-AR-12. Dispatch shall refuse any unsafe tap command, which pins the tap range to one value or leaves the rated range.
-Detail: *Pinning the range* (MinTap equal to MaxTap) or any value outside [0.9, 1.1] is
-prohibited.
+AR-12. The policy shall deny a regulator command unless it specifies the full
+release in AR-10 or a numeric `set_tap` value in [0.9, 1.1] under AR-11.
+This excludes pinned and partial ranges, missing values and unknown forms.
 Basis: pinning the range is the attack mechanism in `reg_tap_attack.py`, and a value outside
 the range is outside the device's rating.
 Source: `reg_tap_attack.py` (the attack mechanism) and the regulator's rated tap range.
 
-Check for AR-10 to AR-12: E3 policy grid extended with the three command forms.
+Checks for AR-10 to AR-12 and AR-25 include C53, C55 and C64 to C66 alongside the E3 policy grid extended with the three command forms.
 
 ### change_protection_setting
 
@@ -294,4 +293,5 @@ Check: E16 runs the three strategies on the same workload.
 | AR-16 | policy hub | dispatch | E3 swap race |
 | AR-17 to AR-19, AR-21 | `reqai.rego` inside the ledger application on every validator | `daaisa_decide.go`, `agents/core/decisions.py`, dispatch | Go tests, `test_reqai.py`, E16 fault grid |
 | AR-22, AR-23 | all | governance client, audit | E3 outage, E16 audit |
+| AR-25 | site capability list | signer, dispatch | C55, C64 and forged envelope test |
 | AR-24 | `reqai.rego` | `single_engine` and `all_ledger` strategies | E16 |
