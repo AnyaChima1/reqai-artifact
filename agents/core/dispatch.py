@@ -541,7 +541,11 @@ class DispatchCore:
         action = envelope["action"]
         if reqai.placement(self.manifest, action) == "none":
             return "prohibited_action_class", None
-        if not reqai.supports_action(self.manifest, envelope["node_id"], action):
+        # AR-01 applies at the final gate even when the signer already checked.
+        node = envelope.get("node_id")
+        if not isinstance(node, str) or self.manifest.criticality(node) not in reqai.DECLARED_TIERS:
+            return "undeclared_criticality", None
+        if not reqai.supports_action(self.manifest, node, action):
             return "unsupported_asset_action", None
         expected = reqai.enforcement(self.manifest, action)
         if envelope.get("placement") != expected:

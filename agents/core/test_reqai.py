@@ -332,6 +332,17 @@ class TestLedgerDecision:
             assert r["envelope"] is None
             assert r["decision"]["reason"] == "unsupported_asset_action"
 
+    @pytest.mark.parametrize("action,command", [("isolate_node", None), ("reintegrate_node", None),
+                                               ("set_regulator_tap", RELEASE)])
+    def test_dispatch_requires_declared_rating(self, s, action, command, monkeypatch):
+        before = len(s.applied())
+        for node in ("unlisted-test-asset", REG):
+            if node == REG:
+                monkeypatch.setitem(s.m.raw["criticality"], node, "invalid")
+            out = s.dispatch(*s.forged(action, node, command))
+            assert not out["ok"] and out["reason"] == "undeclared_criticality"
+        assert len(s.applied()) == before
+
     def test_dispatch_reads_the_ledger_itself(self, s):
         """A signer-signed allow for a ledger class executes only on the
         committed record for exactly that request (AR-17): not with no
@@ -598,3 +609,18 @@ def test_reqai_approval_interval(offset, expected):
     assert approvals.verify_token(operator.private_key.public_key(), token, node_id=REG,
                                   incident_id="incident", plant_time_s=None, max_ttl_s=3600,
                                   now=token["issued_at"] + offset) == expected
+
+
+def test_audit_fields_preserve_authority_and_placement():
+    m = load_manifest("reqai-substation")
+    def audit(action, **decision):
+        return reqai.audit_fields(m, action, decision)
+
+    assert audit("isolate_node", verdict="already_isolated")["tier"] == "not_applicable"
+    assert audit("change_protection_setting", tier="prohibited", policy_version="v")["placement"] == "none"
+    assert audit("isolate_node", reason="undeclared_criticality")["version_status"] == "not_evaluated"
+    assert audit("reintegrate_node", reason="approval_token_missing")["tier"] == "advisory"
+    assert audit("set_regulator_tap", reason="unsupported_asset_action")["tier"] == "prohibited"
+    assert audit("set_regulator_tap", tier="autonomous", quorum={"ok": False})["tier"] == "unavailable"
+    assert audit("reintegrate_node", tier="autonomous", quorum={"ok": True, "tier": "advisory"})["tier"] == "advisory"
+    assert reqai.audit_fields(load_manifest("replay"), "isolate_node", {}) == {}

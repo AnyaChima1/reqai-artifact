@@ -393,6 +393,7 @@ def act(state: GridAgentState) -> GridAgentState:
 
 
 def log_to_ledger(state: GridAgentState) -> GridAgentState:
+    from agents.core import reqai
     decision_complete_t = time.perf_counter()
     m = _manifest()
     telemetry = state["telemetry"]
@@ -420,7 +421,8 @@ def log_to_ledger(state: GridAgentState) -> GridAgentState:
         stage_times={"detect_ms": _ms("_detect_t"), "verdict_ms": _ms("_verdict_t"),
                      "dispatch_ms": _ms("_dispatch_t"),
                      "decision_ms": None if start is None else (decision_complete_t - start) * 1e3},
-        extra={"sim_time_s": (telemetry.get("_ground_truth") or {}).get("sim_time_s"),
+        extra={**reqai.audit_fields(m, state.get("proposed_action"), decision),
+               "sim_time_s": (telemetry.get("_ground_truth") or {}).get("sim_time_s"),
                **({"held_incident_id": (state.get("held_isolation") or {}).get("incident_id")}
                   if state.get("policy_verdict") == "already_isolated" else {}),
                **({"enforcement": state["enforcement"], "command": state.get("proposed_command")}

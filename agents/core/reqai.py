@@ -150,6 +150,31 @@ def enforcement(manifest, action: str) -> str:
     return {"bft_decision": place, "single_engine": "local", "all_ledger": "ledger"}[strategy(manifest)]
 
 
+def audit_fields(manifest, action, decision):
+    """AR-23. Keep the assigned path distinct from the step that answered."""
+    if not action or not enabled(manifest):
+        return {}
+    quorum = decision.get("quorum")
+    reason = decision.get("reason") or ""
+    if quorum is not None:
+        stage = "ledger" if quorum.get("ok") else "ledger_unavailable"
+        tier = quorum.get("tier") if quorum.get("ok") else None
+    elif decision.get("policy_version") or decision.get("endpoint"):
+        stage, tier = "site", decision.get("tier")
+    elif decision.get("verdict") == "already_isolated":
+        stage, tier = "held_incident", "not_applicable"
+    elif reason == "unsupported_asset_action":
+        stage, tier = "precheck", "prohibited"
+    elif action == "reintegrate_node" and reason.startswith("approval_"):
+        stage, tier = "precheck", "advisory"
+    else:
+        stage, tier = "precheck" if reason in ("malformed_request", "undeclared_criticality") else "unavailable", None
+    return {"tier": tier or "unavailable", "placement": placement(manifest, action),
+            "evaluation_stage": stage,
+            "version_status": "recorded" if decision.get("policy_version") else
+                              ("not_evaluated" if stage in ("precheck", "held_incident") else "unavailable")}
+
+
 def validators_rpc(manifest) -> list[str]:
     """One RPC endpoint per ledger validator (reqai.validators_rpc)."""
     return [str(e).strip().rstrip("/") for e in (manifest.get("reqai.validators_rpc") or []) if str(e).strip()]
