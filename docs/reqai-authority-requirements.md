@@ -18,7 +18,7 @@ ID | Statement | Source | Check
 AR-04 | For a normal asset, the site shall deny isolation below 0.5 confidence, escalate from 0.5 through 0.85 and allow above 0.85, subject to AR-07. | O | G, T
 AR-05 | For a high-rated asset, the site shall apply AR-04 with 0.95 as the upper threshold. | O | G, F
 AR-06 | The site shall escalate isolation of a life-safety asset at any confidence. | O | G, F
-AR-07 | The signer shall escalate repeat isolation of the same asset if fewer than 900 s have elapsed. At 900 s the ordinary rules resume. | O | G, P
+AR-07 | The signer shall flag repeat isolation of the same asset before 900 s. The site engine shall escalate flagged requests. At 900 s ordinary rules resume. | O | G, P
 
 ## Reintegration (900 s, ledger)
 

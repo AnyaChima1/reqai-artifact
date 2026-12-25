@@ -43,10 +43,14 @@ python -m pytest -o addopts="" -q agents/core/test_reqai.py -rs
 python scripts/reqai/ledger_vectors.py --check
 python -m scripts.reqai.paired
 python -m scripts.reqai.boundary_check
+python -m scripts.reqai.check_ar07 > ar07-live.csv
+diff -u evidence/paper/ar07.csv ar07-live.csv
 python -m agents.evaluation.e16_conformance conformance --cases evidence/paper/cases.json --expected evidence/paper/expected.json --out cases-live.json
 python -m agents.evaluation.e16_conformance placement --out placement-live.json
 python scripts/reqai/r3_regression.py --out replay-live
 ```
+
+The [supplementary AR-07 checks](evidence/paper/ar07.csv) use simulated plant time. The signer flagged repeats at 1 and 899.999 s on both assets. The ordinary engine (none) escalated all four. Under the injected fault (wrong_allow), the engine allowed all four flagged repeats and the recording interface accepted all four signed commands. At 900 and 900.001 s the signer cleared the repeat flag. The 38 rows include 17 initial isolations, 16 timing probes and five controls. They remain separate from the paper’s component and cloud totals.
 
 The ledger vector command regenerates the reference inputs in memory. The Go tests in [the ledger application](coordination/cometbft_daaisa/) evaluate them. The [co-simulation driver](agents/evaluation/e16_cosim.py) requires the full plant environment. The offline checker uses its saved outputs. The recording interface captures a dispatched command and supplies no evidence of physical network isolation.
 
