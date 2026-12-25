@@ -9,7 +9,7 @@ ID | Statement | Source | Check
 ---|---|---|---
 AR-01 | Dispatch shall refuse any action on an asset without a declared rating. | O | G, T
 AR-02 | Dispatch shall refuse any proposal that names no declared action class. | O | G, T
-AR-03 | The site configuration shall give each action class a deadline class and placement. | M2 | G, C
+AR-03 | The site configuration shall assign each executable class a deadline class and placement. | M2 | G, C
 
 ## Isolation (16 ms, local)
 
@@ -24,7 +24,7 @@ AR-07 | The signer shall escalate repeat isolation of the same asset if fewer th
 
 ID | Statement | Source | Check
 ---|---|---|---
-AR-08 | Before AR-09 the signer shall require signed operator approval for this incident and asset, valid from issue until expiry (exclusive) for at most 3,600 s. | O | T, P, F
+AR-08 | Before AR-09, the signer shall deny requests without signed operator approval for this incident and asset, valid from issue until expiry (exclusive) for at most 3,600 s. | O | T, P, F
 AR-09 | The policy shall escalate a life-safety reintegration even under a valid approval. | O | P
 
 ## Regulator tap commands (30 s, ledger)
@@ -50,7 +50,7 @@ ID | Statement | Source | Check
 AR-15 | The site engine shall decide local proposals without a ledger call. | M2 | T, L
 AR-16 | Dispatch shall execute a local action only under a signed, registered policy version. | M1 | T
 AR-17 | Dispatch shall execute a ledger action only on an allow verdict read as committed from 2f+1 validators. | M1 | T
-AR-18 | With timely links, a responsive site engine and at most f faulty validators, dispatch shall execute exactly the allowed ledger actions. | M1 | T, F
+AR-18 | With timely links, a correct site engine and at most f faulty validators, dispatch shall execute exactly the allowed ledger actions. | M1 | T, F
 AR-19 | With f+1 faulty validators, dispatch shall execute no forbidden ledger-path proposal. | M1 | T, F
 AR-20 | The site shall keep the 99th percentile of isolation response times within 16 ms on the local path. | M2 | L
 AR-21 | The site configuration shall set T to at least three times the fault-free 99th-percentile ledger latency at the largest n. | M2 | L
